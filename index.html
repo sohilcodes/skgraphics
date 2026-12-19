@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Terminal Blueprint — 16s Hook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0B0D10;--cyan:#00F0FF;--gold:#FFB800;--red:#FF3B5C;
+    --font:'Space Grotesk','Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:var(--font);color:#fff}
+  #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;background:var(--bg);
+    transform-origin:center center;transform:translate(-50%,-50%) scale(.5)}
+
+  /* ============ BACKGROUND ============ */
+  .glow{position:absolute;inset:0;
+    background:radial-gradient(ellipse 900px 560px at 50% 48%,rgba(0,240,255,.14),transparent 70%),
+               radial-gradient(ellipse 600px 400px at 85% 90%,rgba(255,184,0,.07),transparent 70%);
+    animation:glowPulse 9s ease-in-out infinite}
+  @keyframes glowPulse{0%,100%{opacity:.75}50%{opacity:1}}
+  .grid{position:absolute;inset:-200px;
+    background-image:linear-gradient(rgba(0,240,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.16) 1px,transparent 1px),
+      linear-gradient(rgba(0,240,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.06) 1px,transparent 1px);
+    background-size:200px 200px,200px 200px,40px 40px,40px 40px;animation:gridDrift 40s linear infinite;
+    -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 20%,transparent 100%);
+            mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 20%,transparent 100%)}
+  @keyframes gridDrift{to{background-position:200px 200px,200px 200px,200px 200px,200px 200px}}
+  #dust{position:absolute;inset:0;width:1920px;height:1080px}
+  .vignette{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(circle at 0% 0%,rgba(0,240,255,.12),transparent 34%),
+               radial-gradient(circle at 100% 100%,rgba(255,184,0,.10),transparent 34%),
+               radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65) 100%)}
+  .flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(255,59,92,.55),transparent 62%)}
+  .wipe{position:absolute;top:0;bottom:0;left:0;width:220px;pointer-events:none;opacity:0;z-index:5;filter:blur(2px);
+    background:linear-gradient(90deg,transparent,rgba(0,240,255,.5),#fff 50%,rgba(0,240,255,.5),transparent);box-shadow:0 0 80px 20px rgba(0,240,255,.4)}
+
+  .layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  .glass{background:linear-gradient(160deg,rgba(24,32,40,.8),rgba(12,15,19,.88));
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1.5px solid rgba(0,240,255,.55);border-radius:26px;
+    box-shadow:0 0 30px rgba(0,240,255,.18),inset 0 0 40px rgba(0,240,255,.05)}
+
+  /* ============ SHARED KEYFRAMES ============ */
+  @keyframes pop{0%{opacity:0;transform:scale(.4)}55%{opacity:1;transform:scale(1.14)}78%{transform:scale(.96)}100%{opacity:1;transform:scale(1)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes cyanPulse{0%,100%{border-color:rgba(0,240,255,.55);box-shadow:0 0 26px rgba(0,240,255,.16),inset 0 0 40px rgba(0,240,255,.04)}
+    50%{border-color:rgba(0,240,255,1);box-shadow:0 0 56px rgba(0,240,255,.45),inset 0 0 50px rgba(0,240,255,.09)}}
+  @keyframes goldCyan{0%,100%{border-color:var(--gold);box-shadow:0 0 40px rgba(255,184,0,.4),0 0 100px rgba(255,184,0,.12),inset 0 0 50px rgba(255,184,0,.08)}
+    50%{border-color:var(--cyan);box-shadow:0 0 60px rgba(0,240,255,.55),0 0 130px rgba(0,240,255,.2),inset 0 0 60px rgba(0,240,255,.1)}}
+  @keyframes flow{to{stroke-dashoffset:-18}}
+  @keyframes travel{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(100px);opacity:0}}
+  @keyframes scanY{from{top:-4px}to{top:100%}}
+
+  /* ============ BEAT 1 — PAID TRAP (0 – 5.2s) ============ */
+  .slam,.shake{display:flex;align-items:center;justify-content:center}
+  .slam{opacity:0}
+  .twrap{position:relative;width:1060px;height:540px}
+  .trap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    border-color:rgba(255,59,92,.6);box-shadow:0 0 50px rgba(255,59,92,.25),inset 0 0 50px rgba(255,59,92,.06)}
+  .trap .eyebrow{font-size:40px;font-weight:600;letter-spacing:.24em;color:rgba(255,255,255,.85)}
+  .trap .price{font-size:176px;font-weight:700;letter-spacing:-.02em;line-height:1.05;text-shadow:0 0 40px rgba(255,59,92,.45)}
+  .trap .price small{font-size:76px;font-weight:500;opacity:.85;letter-spacing:0}
+  .slash{position:absolute;left:50%;top:50%;width:1340px;height:18px;margin:-9px 0 0 -670px;border-radius:9px;background:var(--red);
+    box-shadow:0 0 34px 6px rgba(255,59,92,.8);transform:rotate(-27deg);clip-path:inset(0 100% 0 0)}
+  .xmark{position:absolute;top:-46px;right:-46px;width:112px;height:112px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:58px;background:#1a0d12;border:3px solid var(--red);box-shadow:0 0 40px rgba(255,59,92,.8);opacity:0}
+  .stamp{position:absolute;right:30px;bottom:-34px;padding:10px 40px;border:7px solid var(--red);border-radius:14px;
+    font-size:82px;font-weight:700;letter-spacing:.06em;color:var(--red);white-space:nowrap;background:rgba(20,8,12,.92);
+    text-shadow:0 0 26px rgba(255,59,92,.8);box-shadow:0 0 50px rgba(255,59,92,.55),inset 0 0 30px rgba(255,59,92,.18);
+    opacity:0;transform:rotate(-9deg)}
+
+  .run .slam{animation:slam .5s cubic-bezier(.15,.9,.25,1.1) .2s forwards}
+  @keyframes slam{0%{opacity:0;transform:scale(2.5)}55%{opacity:1;transform:scale(.93)}80%{transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}
+  .run .shake{animation:shake .55s linear 3.2s}
+  @keyframes shake{0%,100%{transform:translate(0,0) rotate(0)}15%{transform:translate(-14px,6px) rotate(-.6deg)}30%{transform:translate(12px,-8px) rotate(.5deg)}
+    45%{transform:translate(-9px,5px)}60%{transform:translate(7px,-4px)}80%{transform:translate(-3px,2px)}}
+  .run .trap{animation:dim .4s ease-out 3.25s forwards}
+  @keyframes dim{to{filter:brightness(.42) saturate(.55)}}
+  .run .slash{animation:draw .28s cubic-bezier(.5,0,.2,1) 3.2s forwards}
+  @keyframes draw{to{clip-path:inset(0 0 0 0)}}
+  .run .xmark{animation:pop .5s cubic-bezier(.2,.9,.3,1.3) 3.45s forwards}
+  .run .stamp{animation:stamp .45s cubic-bezier(.2,.9,.3,1.1) 3.65s forwards}
+  @keyframes stamp{0%{opacity:0;transform:rotate(-9deg) scale(3)}60%{opacity:1;transform:rotate(-9deg) scale(.9)}100%{opacity:1;transform:rotate(-9deg) scale(1)}}
+  .run .flash{animation:flash .55s ease-out 3.2s}
+  @keyframes flash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+  .run #b1{animation:dissolve .6s ease-in 5s forwards}
+  @keyframes dissolve{to{opacity:0;transform:scale(.94);filter:blur(12px)}}
+
+  /* ============ BEAT 2 — TOPMATE PAST SALES (5.2 – 10.0s) ============ */
+  .frame{position:relative;width:1200px;height:640px;opacity:0;overflow:hidden;
+    border-color:rgba(0,240,255,.35);box-shadow:0 0 90px rgba(0,240,255,.16),inset 0 0 70px rgba(0,240,255,.05)}
+  .br{position:absolute;width:74px;height:74px;border:0 solid var(--cyan);filter:drop-shadow(0 0 10px var(--cyan))}
+  .br.tl{top:20px;left:20px;border-top-width:5px;border-left-width:5px}
+  .br.tr{top:20px;right:20px;border-top-width:5px;border-right-width:5px}
+  .br.bl{bottom:20px;left:20px;border-bottom-width:5px;border-left-width:5px}
+  .br.brr{bottom:20px;right:20px;border-bottom-width:5px;border-right-width:5px}
+  .scan{position:absolute;left:0;right:0;top:-4px;height:3px;background:linear-gradient(90deg,transparent,var(--cyan) 50%,transparent);
+    box-shadow:0 0 22px 6px rgba(0,240,255,.55);opacity:0}
+  .scan::after{content:"";position:absolute;left:0;right:0;top:3px;height:100px;background:linear-gradient(rgba(0,240,255,.12),transparent)}
+  .dash{position:absolute;inset:0;padding:74px 112px 68px;display:flex;flex-direction:column}
+  .dtitle{display:flex;align-items:center;gap:16px;font-size:38px;font-weight:700;letter-spacing:.16em;color:rgba(255,255,255,.92);opacity:0}
+  .dtitle i{width:14px;height:14px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+  .drow{flex:1;display:flex;align-items:center;justify-content:space-between}
+  .dnum{font-size:178px;font-weight:700;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:#fff;
+    text-shadow:0 0 36px rgba(0,240,255,.65),0 0 90px rgba(0,240,255,.3)}
+  .dsub{margin-top:18px;font-size:32px;font-weight:600;letter-spacing:.1em;color:var(--cyan);opacity:0}
+  .dbars{display:flex;align-items:flex-end;gap:14px;height:210px;padding-bottom:6px;border-bottom:2px solid rgba(0,240,255,.25)}
+  .dbars i{display:block;width:34px;height:var(--h);border-radius:8px 8px 3px 3px;transform:scaleY(0);transform-origin:bottom;
+    background:linear-gradient(to top,rgba(0,240,255,.25),var(--cyan));box-shadow:0 0 16px rgba(0,240,255,.45)}
+  .dbars i:last-child{background:linear-gradient(to top,rgba(255,184,0,.3),var(--gold));box-shadow:0 0 20px rgba(255,184,0,.6)}
+  .dbadge{align-self:flex-start;padding:14px 34px;border-radius:999px;font-size:32px;font-weight:700;letter-spacing:.08em;color:#0B0D10;
+    background:linear-gradient(90deg,var(--gold),#ffd45e);box-shadow:0 0 40px rgba(255,184,0,.6);opacity:0}
+
+  .run .frame{animation:zoomIn .85s cubic-bezier(.2,.9,.3,1.15) 5.3s forwards,zoomOut .5s ease-in 9.5s forwards,cyanPulse 2.2s ease-in-out 6.2s infinite}
+  @keyframes zoomIn{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+  @keyframes zoomOut{to{opacity:0;transform:scale(1.12);filter:blur(8px)}}
+  .run .scan{animation:scanShow .01s linear 6.1s forwards,scanY 2.6s linear 6.1s infinite}
+  @keyframes scanShow{to{opacity:1}}
+  .run .dtitle{animation:fadeUp .6s ease-out 5.9s forwards}
+  .run .dsub{animation:fadeUp .6s ease-out 6.3s forwards}
+  .run .dbars i{animation:grow .7s cubic-bezier(.2,.9,.3,1.1) forwards;animation-delay:calc(6.3s + var(--d))}
+  @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  .run .dbadge{animation:pop .65s cubic-bezier(.2,.9,.3,1.3) 8.5s forwards}
+  .run .wipe{animation:wipe .7s cubic-bezier(.6,0,.4,1) 9.6s forwards}
+  @keyframes wipe{0%{opacity:0;transform:translateX(-300px)}10%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translateX(2100px)}}
+
+  /* ============ BEAT 3 — 2-PROMPT PROMISE (10.0 – 14.5s) ============ */
+  .trio{display:flex;align-items:center;gap:34px}
+  .pcard{position:relative;width:380px;height:270px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;opacity:0}
+  .pcard .eb{font-size:28px;font-weight:700;letter-spacing:.3em;color:var(--gold)}
+  .pcard .bg{font-size:62px;font-weight:700;letter-spacing:.04em;text-shadow:0 0 24px rgba(0,240,255,.5)}
+  .plus{font-size:100px;font-weight:700;color:var(--gold);text-shadow:0 0 30px rgba(255,184,0,.8);opacity:0;line-height:1}
+  .arrowx{width:150px;height:46px;opacity:0;transform-origin:left center;filter:drop-shadow(0 0 10px rgba(255,184,0,.95))}
+  .arrowx svg{width:100%;height:100%;overflow:visible}
+  .arrowx .flow{stroke-dasharray:10 8;animation:flow .8s linear infinite}
+  .arrowx .dot{animation:travel 1.4s ease-in-out infinite}
+  .live{position:relative;width:520px;height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;
+    border-color:var(--gold);background:linear-gradient(160deg,rgba(40,32,14,.8),rgba(12,15,19,.9))}
+  .live .eb{font-size:40px;font-weight:700;letter-spacing:.3em;color:var(--cyan);text-shadow:0 0 20px rgba(0,240,255,.8)}
+  .live .bg{font-size:128px;font-weight:700;line-height:1;color:#fff;text-shadow:0 0 40px rgba(255,184,0,.75)}
+  .sub{position:absolute;top:100%;left:50%;margin-top:34px;transform:translateX(-50%);white-space:nowrap;padding:14px 34px;border-radius:999px;
+    font-size:30px;font-weight:700;letter-spacing:.14em;color:var(--cyan);border:2px solid rgba(0,240,255,.7);background:rgba(0,240,255,.08);
+    box-shadow:0 0 26px rgba(0,240,255,.3);opacity:0}
+  .run .pcard:nth-child(1){animation:pop .7s cubic-bezier(.2,.9,.3,1.25) 10.3s forwards,cyanPulse 2.6s ease-in-out 11.1s infinite}
+  .run .plus{animation:pop .5s cubic-bezier(.2,.9,.3,1.3) 10.85s forwards}
+  .run .pcard:nth-child(3){animation:pop .7s cubic-bezier(.2,.9,.3,1.25) 11.15s forwards,cyanPulse 2.6s ease-in-out 11.9s infinite}
+  .run .arrowx{animation:arrowIn .55s ease-out 11.85s forwards}
+  @keyframes arrowIn{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+  .run .live{animation:pop .85s cubic-bezier(.2,.9,.3,1.3) 12.25s forwards,goldCyan 1.8s ease-in-out 13.1s infinite}
+  .run .sub{animation:subIn .6s cubic-bezier(.2,.9,.3,1.3) 13s forwards}
+  @keyframes subIn{from{opacity:0;transform:translateX(-50%) translateY(20px) scale(.8)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+  .run .trio{animation:trioOut .35s ease-in 14.15s forwards}
+  @keyframes trioOut{to{opacity:0;transform:scale(.9);filter:blur(10px)}}
+
+  /* ============ BEAT 4 — LET'S START (14.5 – 16s) ============ */
+  .lets{position:relative;font-size:156px;font-weight:700;color:var(--cyan);white-space:nowrap;opacity:0;
+    text-shadow:0 0 30px rgba(0,240,255,.9),0 0 90px rgba(0,240,255,.5)}
+  .ringx{position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;
+    border:4px solid var(--cyan);box-shadow:0 0 50px rgba(0,240,255,.6),inset 0 0 50px rgba(0,240,255,.2);opacity:0}
+  .ringx.g{border-color:var(--gold);box-shadow:0 0 50px rgba(255,184,0,.5),inset 0 0 50px rgba(255,184,0,.15)}
+  .run .lets{animation:burst .55s cubic-bezier(.2,.9,.3,1.2) 14.55s forwards}
+  @keyframes burst{0%{opacity:0;transform:scale(.5);letter-spacing:.5em;filter:blur(14px)}60%{opacity:1;transform:scale(1.1);filter:blur(0)}100%{opacity:1;transform:scale(1);letter-spacing:.04em;filter:blur(0)}}
+  .run .ringx{animation:ring 1.3s ease-out 14.5s forwards}
+  .run .ringx.g{animation-delay:14.75s}
+  @keyframes ring{0%{opacity:0;transform:scale(.3)}15%{opacity:.9}100%{opacity:0;transform:scale(3.4)}}
+
+  /* ============ UI ============ */
+  #ui{position:fixed;right:18px;bottom:18px;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(11,13,16,.7);
+    border:1px solid rgba(0,240,255,.25);backdrop-filter:blur(8px);opacity:.35;transition:opacity .25s;z-index:10}
+  #ui:hover{opacity:1}
+  #ui button{font:600 13px var(--font);color:#cfeff2;background:transparent;border:1px solid transparent;height:28px;padding:0 14px;border-radius:999px;cursor:pointer;transition:.2s}
+  #ui button:hover{background:rgba(0,240,255,.15)}
+  body.hide-ui #ui{opacity:0;pointer-events:none}
+  body.hide-ui{cursor:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="glow"></div><div class="grid"></div>
+  <canvas id="dust" width="1920" height="1080"></canvas>
+  <div class="vignette"></div>
+
+  <div id="seq">
+    <div class="flash"></div>
+
+    <!-- BEAT 1 -->
+    <div class="layer" id="b1">
+      <div class="slam"><div class="shake"><div class="twrap">
+        <div class="trap glass">
+          <div class="eyebrow">HOSTING + PAID TOOLS</div>
+          <div class="price">₹3,000+ <small>/ mo</small></div>
+        </div>
+        <div class="slash"></div>
+        <div class="xmark">❌</div>
+        <div class="stamp">NOT NEEDED!</div>
+      </div></div></div>
+    </div>
+
+    <!-- BEAT 2 -->
+    <div class="layer" id="b2">
+      <div class="frame glass">
+        <div class="dash">
+          <div class="dtitle"><i></i>TOPMATE • PAST SALES</div>
+          <div class="drow">
+            <div>
+              <div class="dnum" id="dnum">₹0</div>
+              <div class="dsub">1 Week • ₹0 Hosting Cost</div>
+            </div>
+            <div class="dbars">
+              <i style="--h:60px;--d:0s"></i><i style="--h:95px;--d:.12s"></i><i style="--h:80px;--d:.24s"></i><i style="--h:130px;--d:.36s"></i>
+              <i style="--h:110px;--d:.48s"></i><i style="--h:165px;--d:.6s"></i><i style="--h:200px;--d:.72s"></i>
+            </div>
+          </div>
+          <div class="dbadge">DIGITAL PRODUCT SOLD ✓</div>
+        </div>
+        <span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br brr"></span>
+        <div class="scan"></div>
+      </div>
+    </div>
+
+    <!-- BEAT 3 -->
+    <div class="layer" id="b3">
+      <div class="trio">
+        <div class="pcard glass"><div class="eb">PROMPT 1</div><div class="bg">PRODUCT</div></div>
+        <div class="plus">+</div>
+        <div class="pcard glass"><div class="eb">PROMPT 2</div><div class="bg">WEBSITE</div></div>
+        <div class="arrowx" id="arrowx"></div>
+        <div class="live glass"><div class="eb">LIVE IN</div><div class="bg">5 MIN</div><div class="sub">₹0 COST • NO CODING</div></div>
+      </div>
+    </div>
+
+    <!-- BEAT 4 -->
+    <div class="layer" id="b4">
+      <div class="ringx"></div><div class="ringx g"></div>
+      <div class="lets">LET'S START ➔</div>
+    </div>
+
+    <div class="wipe"></div>
+  </div>
+</div>
+
+<div id="ui"><button id="replay">Replay [Space]</button><button id="hide">Hide UI [H]</button></div>
+
+<script>
+/* scale to fit */
+const stage=document.getElementById('stage');
+function fit(){stage.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1920,innerHeight/1080)})`}
+addEventListener('resize',fit);fit();
+
+/* animated arrow */
+document.getElementById('arrowx').innerHTML=`<svg viewBox="0 0 130 40"><line class="flow" x1="6" y1="20" x2="104" y2="20" stroke="#FFB800" stroke-width="4" stroke-linecap="round"/><polygon points="102,8 124,20 102,32" fill="#FFB800"/><circle class="dot" cx="8" cy="20" r="6" fill="#fff"/></svg>`;
+
+/* dust */
+const cv=document.getElementById('dust'),cx=cv.getContext('2d');
+const P=Array.from({length:80},()=>({x:Math.random()*1920,y:Math.random()*1080,r:Math.random()*2.2+.6,vx:(Math.random()-.5)*.25,vy:-(Math.random()*.35+.08),
+  c:Math.random()<.72?'0,240,255':'255,184,0',ph:Math.random()*6.28,sp:Math.random()*.02+.005}));
+(function loop(){
+  cx.clearRect(0,0,1920,1080);
+  for(const p of P){
+    p.x+=p.vx;p.y+=p.vy;p.ph+=p.sp;
+    if(p.y<-10){p.y=1090;p.x=Math.random()*1920}
+    if(p.x<-10)p.x=1930;if(p.x>1930)p.x=-10;
+    const a=.18+.32*(.5+.5*Math.sin(p.ph));
+    cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fillStyle=`rgba(${p.c},${a})`;cx.shadowColor=`rgba(${p.c},.8)`;cx.shadowBlur=8;cx.fill();
+  }
+  requestAnimationFrame(loop);
+})();
+
+/* Beat 2 counter: ₹0 -> ₹1,257, starts at 6.2s of the sequence */
+const dnum=document.getElementById('dnum');let cRaf=0,cT=0;
+function runCounter(){
+  cancelAnimationFrame(cRaf);clearTimeout(cT);dnum.textContent='₹0';
+  cT=setTimeout(()=>{const t0=performance.now(),D=2300;
+    (function tick(now){const p=Math.min((now-t0)/D,1),e=1-Math.pow(1-p,3);
+      dnum.textContent='₹'+Math.round(1257*e).toLocaleString('en-IN');
+      if(p<1)cRaf=requestAnimationFrame(tick)})(t0)},6200);
+}
+
+/* sequence control: every animation is scoped to .run, so removing/re-adding it restarts at 0s */
+const seq=document.getElementById('seq');
+function play(){seq.classList.remove('run');void stage.offsetWidth;seq.classList.add('run');runCounter()}
+const toggleUI=()=>document.body.classList.toggle('hide-ui');
+document.getElementById('replay').onclick=play;
+document.getElementById('hide').onclick=toggleUI;
+addEventListener('keydown',e=>{
+  if(e.code==='Space'){e.preventDefault();play()}
+  else if(e.key==='h'||e.key==='H')toggleUI();
+});
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(play,150));
+</script>
+</body>
+</html>
