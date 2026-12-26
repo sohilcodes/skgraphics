@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maps to Cafe Hook - Direct Mobile Download</title>
+<title>SubGrow Hub Sponsor - Motion Graphics</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -16,7 +16,7 @@
     justify-content: center;
     min-height: 100vh;
     padding: 12px;
-    gap: 14px;
+    gap: 12px;
   }
   canvas {
     width: 100%;
@@ -24,7 +24,7 @@
     aspect-ratio: 16 / 9;
     border-radius: 14px;
     border: 1px solid rgba(0,240,255,0.35);
-    box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.75);
     background: #0B0D10;
   }
   .controls {
@@ -34,31 +34,32 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    background: rgba(16,21,28,0.92);
+    gap: 8px;
+    background: rgba(16,21,28,0.94);
     border: 1px solid rgba(0,240,255,0.25);
     padding: 12px;
     border-radius: 14px;
   }
   button, label {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.5px;
-    padding: 10px 16px;
+    letter-spacing: 0.4px;
+    padding: 10px 14px;
     border-radius: 10px;
     border: 1px solid rgba(255,255,255,0.18);
     background: rgba(255,255,255,0.08);
     color: #fff;
     cursor: pointer;
   }
-  #playBtn { background: #00F0FF; color: #051317; border: none; }
+  #playBtn { background: #00F0FF; color: #041317; border: none; }
   #dlBtn { background: #00E676; color: #041A0E; border: none; }
   #dlBtn:disabled { opacity: 0.55; }
+  #vidLbl { border-color: rgba(255,184,0,0.6); color: #FFB800; }
   #status {
     width: 100%;
     text-align: center;
     font-size: 12px;
-    color: #FFB800;
+    color: #00F0FF;
     font-family: monospace;
   }
   input[type="file"] { display: none; }
@@ -69,34 +70,35 @@
 <canvas id="c" width="1280" height="720"></canvas>
 
 <div class="controls">
-  <label for="audioFile">🎙 Load MP3</label>
+  <label for="audioFile">🎙 Load Voiceover MP3</label>
   <input id="audioFile" type="file" accept="audio/*">
+  <label id="vidLbl" for="vidFile">📱 Load 9:16 Screen Rec</label>
+  <input id="vidFile" type="file" accept="video/*">
   <button id="playBtn">▶ PLAY</button>
   <button id="dlBtn">⬇ DOWNLOAD VIDEO</button>
   <button id="sfxBtn">SFX: ON</button>
-  <div id="status">Ready • Mobile &amp; PC Direct Export (15s)</div>
+  <div id="status">Ready • Load MP3 &amp; 9:16 screen recording (optional), then Download</div>
 </div>
 
 <audio id="vo" crossorigin="anonymous"></audio>
+<video id="screenVid" muted playsinline loop crossorigin="anonymous" style="display:none"></video>
 
 <script>
 const canvas = document.getElementById('c');
 const ctx = canvas.getContext('2d');
-const W = 1280, H = 720, DUR = 15;
+const W = 1280, H = 720, DUR = 20;
 
 const playBtn = document.getElementById('playBtn');
 const dlBtn = document.getElementById('dlBtn');
 const sfxBtn = document.getElementById('sfxBtn');
 const statusEl = document.getElementById('status');
 const audioFile = document.getElementById('audioFile');
+const vidFile = document.getElementById('vidFile');
 const vo = document.getElementById('vo');
+const screenVid = document.getElementById('screenVid');
 
-let sfxOn = true;
-let playing = false;
-let recording = false;
-let startTime = 0;
-let curT = 0;
-let voReady = false;
+let sfxOn = true, playing = false, recording = false;
+let startTime = 0, curT = 0, voReady = false, vidReady = false;
 let AC = null, masterGain = null, destNode = null, voSource = null;
 let triggered = {};
 
@@ -104,7 +106,6 @@ function initAudio() {
   if (!AC) {
     AC = new (window.AudioContext || window.webkitAudioContext)();
     masterGain = AC.createGain();
-    masterGain.gain.value = 1;
     destNode = AC.createMediaStreamDestination();
     masterGain.connect(AC.destination);
     masterGain.connect(destNode);
@@ -114,40 +115,29 @@ function initAudio() {
   if (AC.state === 'suspended') AC.resume();
 }
 
-function playTone(freq, dur, type = 'sine', vol = 0.14, freqEnd = null) {
+function tone(freq, dur, type = 'sine', vol = 0.13, freqEnd = null) {
   if (!sfxOn || !AC) return;
   const now = AC.currentTime;
-  const o = AC.createOscillator();
-  const g = AC.createGain();
+  const o = AC.createOscillator(), g = AC.createGain();
   o.type = type;
   o.frequency.setValueAtTime(freq, now);
   if (freqEnd) o.frequency.exponentialRampToValueAtTime(freqEnd, now + dur);
   g.gain.setValueAtTime(0.001, now);
   g.gain.exponentialRampToValueAtTime(vol, now + 0.015);
   g.gain.exponentialRampToValueAtTime(0.001, now + dur);
-  o.connect(g);
-  g.connect(masterGain);
-  o.start(now);
-  o.stop(now + dur + 0.05);
+  o.connect(g); g.connect(masterGain);
+  o.start(now); o.stop(now + dur + 0.04);
 }
-
-function once(key, fn) {
-  if (!triggered[key]) { triggered[key] = true; fn(); }
-}
-
+function once(k, fn) { if (!triggered[k]) { triggered[k] = true; fn(); } }
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const easeOut = x => 1 - Math.pow(1 - x, 3);
 const easeBack = x => { const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 
-const particles = Array.from({ length: 45 }, (_, i) => ({
-  x: (i * 97) % W,
-  y: (i * 53) % H,
-  r: 1.5 + (i % 3),
-  s: 15 + (i % 25),
+const pts = Array.from({ length: 40 }, (_, i) => ({
+  x: (i * 113) % W, y: (i * 71) % H, r: 1.5 + (i % 3), s: 14 + (i % 22),
   c: i % 3 === 0 ? '#00F0FF' : (i % 3 === 1 ? '#FFB800' : '#00E676')
 }));
 
-function drawRoundRect(x, y, w, h, r, fill, stroke, lw = 2) {
+function rr(x, y, w, h, r, fill, stroke, lw = 2) {
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, r);
   if (fill) { ctx.fillStyle = fill; ctx.fill(); }
@@ -155,70 +145,105 @@ function drawRoundRect(x, y, w, h, r, fill, stroke, lw = 2) {
 }
 
 function drawMascot(t) {
-  const bob = Math.sin(t * 2.5) * 6;
-  const x = 185, y = 435 + bob;
-  const talking = (t > 0.4 && t < 3.8) || (t > 6.5 && t < 14.5);
-  const mouthOpen = talking ? Math.abs(Math.sin(t * 14)) * 12 : 2;
-  const blink = (t % 3.5) > 3.36;
-  const armUp = easeBack(clamp((t - 6.0) / 0.5));
+  const bob = Math.sin(t * 2.6) * 6;
+  const x = 165, y = 445 + bob;
+  const talk = t > 0.3 && t < DUR - 0.3;
+  const mouth = talk ? Math.abs(Math.sin(t * 14)) * 11 : 2;
+  const blink = (t % 3.6) > 3.45;
+  const point = easeBack(clamp((t - 1.5) / 0.5));
 
   ctx.save();
   ctx.translate(x, y);
 
-  // Glow halo
-  const gr = ctx.createRadialGradient(0, 40, 20, 0, 40, 200);
-  gr.addColorStop(0, 'rgba(0,240,255,0.2)');
-  gr.addColorStop(1, 'rgba(0,240,255,0)');
-  ctx.fillStyle = gr;
-  ctx.beginPath(); ctx.arc(0, 40, 200, 0, Math.PI * 2); ctx.fill();
-
   // Body
-  drawRoundRect(-85, 85, 170, 220, 55, '#141820', '#FFFFFF', 5);
+  rr(-78, 82, 156, 215, 50, '#141820', '#FFFFFF', 5);
   ctx.fillStyle = '#00F0FF';
-  ctx.font = 'bold 28px monospace';
+  ctx.font = 'bold 26px monospace';
   ctx.textAlign = 'center';
-  ctx.fillText('</>', 0, 170);
+  ctx.fillText('</>', 0, 165);
 
-  // Pointing arm
+  // Pointing arm toward center/phone
   ctx.save();
-  ctx.translate(78, 120);
-  ctx.rotate((-0.25 - armUp * 1.1));
-  drawRoundRect(-18, -14, 115, 34, 17, '#141820', '#FFFFFF', 4);
-  ctx.beginPath(); ctx.arc(100, 3, 18, 0, Math.PI * 2); ctx.fillStyle = '#F2C29B'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#fff'; ctx.stroke();
+  ctx.translate(72, 118);
+  ctx.rotate(-0.2 - point * 0.95);
+  rr(-16, -14, 108, 32, 16, '#141820', '#FFFFFF', 4);
+  ctx.beginPath(); ctx.arc(96, 2, 17, 0, Math.PI * 2);
+  ctx.fillStyle = '#F2C29B'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#fff'; ctx.stroke();
   ctx.restore();
 
   // Head
-  ctx.beginPath(); ctx.ellipse(0, 0, 74, 82, 0, 0, Math.PI * 2);
-  ctx.fillStyle = '#F2C29B'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, 0, 68, 76, 0, 0, Math.PI * 2);
+  ctx.fillStyle = '#F2C29B'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#fff'; ctx.stroke();
 
   // Hair
   ctx.fillStyle = '#181620';
   ctx.beginPath();
-  ctx.arc(0, -24, 76, Math.PI, 0);
-  ctx.lineTo(74, -5);
-  ctx.quadraticCurveTo(35, -45, 0, -28);
-  ctx.quadraticCurveTo(-35, -45, -74, -5);
+  ctx.arc(0, -22, 70, Math.PI, 0);
+  ctx.lineTo(68, -4);
+  ctx.quadraticCurveTo(32, -40, 0, -24);
+  ctx.quadraticCurveTo(-32, -40, -68, -4);
   ctx.closePath();
   ctx.fill();
 
   // Eyes
   ctx.fillStyle = '#111';
   if (blink) {
-    ctx.fillRect(-36, -4, 22, 4);
-    ctx.fillRect(14, -4, 22, 4);
+    ctx.fillRect(-32, -4, 20, 4); ctx.fillRect(12, -4, 20, 4);
   } else {
-    ctx.beginPath(); ctx.ellipse(-25, -2, 10, 13, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(25, -2, 10, 13, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(-22, -2, 9, 12, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(22, -2, 9, 12, 0, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#fff';
-    ctx.beginPath(); ctx.arc(-22, -6, 3.5, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(28, -6, 3.5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(-19, -6, 3.2, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(25, -6, 3.2, 0, Math.PI * 2); ctx.fill();
   }
 
   // Mouth
   ctx.fillStyle = '#7A1F26';
+  ctx.beginPath(); ctx.ellipse(0, 31, 16, 4 + mouth, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+function drawPhoneFrame(t) {
+  const px = 885, py = 54, pw = 342, ph = 608; // exact 9:16 screen box
+  ctx.save();
+  // Glow behind phone
+  const g = ctx.createRadialGradient(px + pw / 2, py + ph / 2, 40, px + pw / 2, py + ph / 2, 290);
+  g.addColorStop(0, 'rgba(0,240,255,0.28)');
+  g.addColorStop(1, 'rgba(0,240,255,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(px - 100, py - 40, pw + 200, ph + 80);
+
+  // Outer bezel
+  rr(px - 10, py - 10, pw + 20, ph + 20, 34, '#11161E', '#00F0FF', 3);
+
+  // Screen clip
   ctx.beginPath();
-  ctx.ellipse(0, 34, 18, 4 + mouthOpen, 0, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.roundRect(px, py, pw, ph, 24);
+  ctx.clip();
+
+  if (vidReady && screenVid.readyState >= 2) {
+    // Cover-fit 9:16 video inside phone screen
+    const vr = screenVid.videoWidth / screenVid.videoHeight;
+    const br = pw / ph;
+    let dw = pw, dh = ph, dx = px, dy = py;
+    if (vr > br) { dh = ph; dw = ph * vr; dx = px - (dw - pw) / 2; }
+    else { dw = pw; dh = pw / vr; dy = py - (dh - ph) / 2; }
+    ctx.drawImage(screenVid, dx, dy, dw, dh);
+  } else {
+    ctx.fillStyle = '#0D1219';
+    ctx.fillRect(px, py, pw, ph);
+    ctx.fillStyle = '#00F0FF';
+    ctx.font = 'bold 20px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('9:16 SCREEN BOX', px + pw / 2, py + ph / 2 - 18);
+    ctx.fillStyle = '#8FA3B8';
+    ctx.font = '15px monospace';
+    ctx.fillText('Load your screen recording', px + pw / 2, py + ph / 2 + 12);
+    ctx.fillText('using the button below', px + pw / 2, py + ph / 2 + 34);
+  }
+
+  // Notch
+  rr(px + pw / 2 - 44, py + 8, 88, 18, 9, '#0B0D10', null);
   ctx.restore();
 }
 
@@ -226,19 +251,15 @@ function render(t) {
   ctx.fillStyle = '#0B0D10';
   ctx.fillRect(0, 0, W, H);
 
-  // Grid
-  ctx.strokeStyle = 'rgba(0,240,255,0.08)';
+  // Animated blueprint grid
+  ctx.strokeStyle = 'rgba(0,240,255,0.07)';
   ctx.lineWidth = 1;
-  const off = (t * 24) % 48;
-  for (let x = -48 + off; x < W; x += 48) {
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-  }
-  for (let y = -48 + off; y < H; y += 48) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-  }
+  const off = (t * 22) % 48;
+  for (let x = -48 + off; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = -48 + off; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-  // Particles
-  for (const p of particles) {
+  // Floating particles
+  for (const p of pts) {
     const py = (p.y - t * p.s + H * 10) % H;
     ctx.globalAlpha = 0.35;
     ctx.fillStyle = p.c;
@@ -246,149 +267,78 @@ function render(t) {
   }
   ctx.globalAlpha = 1;
 
-  // Brand tag
-  drawRoundRect(30, 26, 220, 40, 20, 'rgba(11,13,16,0.9)', 'rgba(0,240,255,0.45)', 1.5);
-  ctx.fillStyle = '#00F0FF';
-  ctx.beginPath(); ctx.arc(54, 46, 6, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#fff';
+  // Sponsor badge
+  rr(32, 28, 250, 42, 21, 'rgba(255,184,0,0.14)', '#FFB800', 1.8);
+  ctx.fillStyle = '#FFB800';
   ctx.font = 'bold 16px sans-serif';
-  ctx.textAlign = 'left';
-  ctx.fillText('@PromptSeBanao', 70, 52);
+  ctx.textAlign = 'center';
+  ctx.fillText('★ TODAY\'S SPONSOR', 157, 55);
 
-  // Mascot
-  drawMascot(t);
+  // Center kinetic content
+  const cx = 575;
+  ctx.textAlign = 'center';
 
-  // Phase 1: Terminal card (0.2s - 4.2s)
-  if (t >= 0.2 && t < 4.5) {
-    const pin = easeBack(clamp((t - 0.2) / 0.45));
-    const pout = t > 4.0 ? clamp((t - 4.0) / 0.4) : 0;
-    const sc = (0.7 + 0.3 * pin) * (1 - pout * 0.4);
-    ctx.save();
-    ctx.translate(790, 355);
-    ctx.scale(sc, sc);
-    ctx.globalAlpha = 1 - pout;
+  // Brand title
+  const pTitle = easeBack(clamp((t - 0.3) / 0.5));
+  ctx.save();
+  ctx.translate(cx, 155);
+  ctx.scale(0.6 + 0.4 * pTitle, 0.6 + 0.4 * pTitle);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '900 54px sans-serif';
+  ctx.fillText('SUBGROW', 0, 0);
+  ctx.fillStyle = '#00F0FF';
+  ctx.font = '900 58px sans-serif';
+  ctx.fillText('HUB', 0, 62);
+  ctx.restore();
 
-    // Step Badge
-    drawRoundRect(-175, -185, 350, 48, 24, 'rgba(255,184,0,0.16)', '#FFB800', 2);
-    ctx.fillStyle = '#FFB800';
-    ctx.font = 'bold 19px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('STEP 1: COPY MAPS LINK', 0, -154);
-
-    // Card
-    drawRoundRect(-320, -120, 640, 240, 20, '#10151C', 'rgba(0,240,255,0.6)', 2);
-    ctx.fillStyle = '#FF5F56'; ctx.beginPath(); ctx.arc(-285, -88, 8, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#FEBC2E'; ctx.beginPath(); ctx.arc(-260, -88, 8, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#28C840'; ctx.beginPath(); ctx.arc(-235, -88, 8, 0, Math.PI * 2); ctx.fill();
-
-    ctx.fillStyle = '#6B7A8C';
-    ctx.font = '18px monospace';
-    ctx.textAlign = 'left';
-    ctx.fillText('# Paste Google Maps cafe link', -280, -30);
-
-    const url = 'https://maps.app.goo.gl/cafe...';
-    const n = Math.floor(clamp((t - 0.8) / 2.2) * url.length);
-    const shown = url.slice(0, n);
-    ctx.fillStyle = '#00F0FF';
-    ctx.font = 'bold 26px monospace';
-    ctx.fillText('> ' + shown + (Math.floor(t * 3) % 2 === 0 ? '_' : ''), -280, 26);
-
-    if (t > 3.2) {
-      ctx.fillStyle = '#00E676';
-      ctx.font = 'bold 20px monospace';
-      ctx.fillText('✓ Cafe detected • menu + timings + reviews', -280, 82);
-    }
-    ctx.restore();
-  }
-
-  // Shockwave at 4.0s
-  if (t >= 4.0 && t < 5.4) {
-    const p = (t - 4.0) / 1.4;
-    ctx.save();
-    ctx.strokeStyle = `rgba(0,240,255,${1 - p})`;
-    ctx.lineWidth = 18 * (1 - p);
-    ctx.beginPath();
-    ctx.arc(790, 355, 40 + p * 850, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  // Phase 2: Kinetic Headline
-  if (t >= 5.6) {
-    const p1 = easeOut(clamp((t - 5.6) / 0.35));
-    ctx.save();
-    ctx.translate(790, 175);
-    ctx.scale(1 + (1 - p1) * 0.6, 1 + (1 - p1) * 0.6);
-    ctx.globalAlpha = p1;
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '900 58px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('NO LAPTOP • NO CODING', 0, 0);
-    ctx.restore();
-  }
-  if (t >= 6.6) {
-    const p2 = easeOut(clamp((t - 6.6) / 0.35));
-    ctx.save();
-    ctx.translate(790, 248);
-    ctx.scale(1 + (1 - p2) * 0.6, 1 + (1 - p2) * 0.6);
-    ctx.globalAlpha = p2;
-    ctx.fillStyle = '#FFB800';
-    ctx.font = '900 62px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('ZERO FORM • ZERO API!', 0, 0);
-    ctx.restore();
-  }
-
-  // Feature pills
+  // Feature pills synced to script beats
   const pills = [
-    { t: 8.2, txt: '✓ Filterable Cafe Menu', y: 340 },
-    { t: 9.1, txt: '✓ WhatsApp Order Button', y: 416 },
-    { t: 10.0, txt: '✓ ₹0 Free Hosting', y: 492 }
+    { t: 3.5, txt: '1. Gmail Se Free Sign Up', y: 295, col: '#00F0FF' },
+    { t: 7.5, txt: '2. Subscribe & Earn Coins', y: 375, col: '#FFB800' },
+    { t: 11.5, txt: '3. Video / Subs Campaign', y: 455, col: '#00E676' }
   ];
   for (const pl of pills) {
     if (t >= pl.t) {
       const p = easeBack(clamp((t - pl.t) / 0.4));
       ctx.save();
-      ctx.translate(790 + (1 - p) * -60, pl.y);
-      ctx.scale(0.6 + 0.4 * p, 0.6 + 0.4 * p);
-      ctx.globalAlpha = clamp((t - pl.t) / 0.25);
-      drawRoundRect(-250, -28, 500, 56, 28, 'rgba(0,230,118,0.16)', '#00E676', 2);
-      ctx.fillStyle = '#EAFFF3';
-      ctx.font = 'bold 26px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(pl.txt, 0, 9);
+      ctx.translate(cx + (1 - p) * -40, pl.y);
+      ctx.scale(0.7 + 0.3 * p, 0.7 + 0.3 * p);
+      ctx.globalAlpha = clamp((t - pl.t) / 0.2);
+      rr(-225, -28, 450, 56, 28, 'rgba(16,22,30,0.92)', pl.col, 2);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 23px sans-serif';
+      ctx.fillText(pl.txt, 0, 8);
       ctx.restore();
     }
   }
 
-  // Final Badge
-  if (t >= 11.8) {
-    const p = easeBack(clamp((t - 11.8) / 0.45));
+  // Final CTA badge
+  if (t >= 15.2) {
+    const p = easeBack(clamp((t - 15.2) / 0.45));
+    const pulse = 1 + Math.sin(t * 7) * 0.03;
     ctx.save();
-    ctx.translate(790, 600);
-    ctx.scale(0.5 + 0.5 * p, 0.5 + 0.5 * p);
-    drawRoundRect(-280, -40, 560, 80, 40, '#FFB800', '#FFF3B0', 3);
+    ctx.translate(cx, 575);
+    ctx.scale((0.6 + 0.4 * p) * pulse, (0.6 + 0.4 * p) * pulse);
+    rr(-210, -34, 420, 68, 34, '#FFB800', '#FFF2B2', 3);
     ctx.fillStyle = '#1A1200';
-    ctx.font = '900 34px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('READY IN 2 MINUTES!', 0, 12);
+    ctx.font = '900 25px sans-serif';
+    ctx.fillText('LINK IN DESCRIPTION ↓', 0, 9);
     ctx.restore();
   }
+
+  drawMascot(t);
+  drawPhoneFrame(t);
 }
 
 function handleSfx(t) {
-  if (t > 0.2) once('card', () => playTone(320, 0.16, 'triangle', 0.14, 720));
-  if (t > 3.2) once('found', () => { playTone(880, 0.14); setTimeout(() => playTone(1320, 0.22), 90); });
-  if (t > 4.0) once('boom', () => playTone(160, 0.55, 'sawtooth', 0.18, 38));
-  if (t > 5.6) once('hl1', () => playTone(220, 0.22, 'square', 0.12, 85));
-  if (t > 6.6) once('hl2', () => playTone(260, 0.2, 'triangle', 0.14, 110));
-  if (t > 8.2) once('p1', () => playTone(784, 0.12, 'sine', 0.14));
-  if (t > 9.1) once('p2', () => playTone(988, 0.12, 'sine', 0.14));
-  if (t > 10.0) once('p3', () => playTone(1175, 0.12, 'sine', 0.14));
-  if (t > 11.8) once('done', () => {
-    playTone(1047, 0.28, 'sine', 0.16);
-    setTimeout(() => playTone(1319, 0.35, 'sine', 0.16), 80);
-    setTimeout(() => playTone(1568, 0.45, 'sine', 0.16), 160);
+  if (t > 0.3) once('t', () => tone(360, 0.16, 'triangle', 0.14, 760));
+  if (t > 3.5) once('p1', () => tone(784, 0.12, 'sine', 0.14));
+  if (t > 7.5) once('p2', () => tone(988, 0.12, 'sine', 0.14));
+  if (t > 11.5) once('p3', () => tone(1175, 0.12, 'sine', 0.14));
+  if (t > 15.2) once('cta', () => {
+    tone(1047, 0.25, 'sine', 0.15);
+    setTimeout(() => tone(1319, 0.3, 'sine', 0.15), 90);
+    setTimeout(() => tone(1568, 0.4, 'sine', 0.15), 180);
   });
 }
 
@@ -400,6 +350,7 @@ function loop() {
     if (curT >= DUR) {
       playing = false;
       vo.pause();
+      if (vidReady) screenVid.pause();
       if (recording) finishDownload();
       else statusEl.textContent = 'Finished • Tap PLAY to replay';
       return;
@@ -408,22 +359,27 @@ function loop() {
   }
 }
 
-function startPlay() {
-  initAudio();
+function resetMedia() {
   triggered = {};
   curT = 0;
-  playing = true;
   startTime = performance.now();
   if (voReady) { vo.currentTime = 0; vo.play().catch(() => {}); }
-  statusEl.textContent = 'Playing...';
-  loop();
+  if (vidReady) { screenVid.currentTime = 0; screenVid.play().catch(() => {}); }
 }
 
+playBtn.addEventListener('click', () => {
+  initAudio();
+  playing = true;
+  resetMedia();
+  statusEl.textContent = 'Playing preview...';
+  loop();
+});
+
 let recorder = null, chunks = [];
-function startDownload() {
+dlBtn.addEventListener('click', () => {
   initAudio();
   if (!canvas.captureStream || !window.MediaRecorder) {
-    statusEl.textContent = 'Is browser mein Canvas download supported nahi hai. Chrome use karo.';
+    statusEl.textContent = 'Is browser mein direct download support nahi hai. Chrome use karo.';
     return;
   }
   const vStream = canvas.captureStream(30);
@@ -431,56 +387,54 @@ function startDownload() {
     ...vStream.getVideoTracks(),
     ...destNode.stream.getAudioTracks()
   ]);
-
   const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus')
     ? 'video/webm;codecs=vp8,opus'
     : 'video/webm';
 
   chunks = [];
-  recorder = new MediaRecorder(combined, { mimeType: mime, videoBitsPerSecond: 3500000 });
+  recorder = new MediaRecorder(combined, { mimeType: mime, videoBitsPerSecond: 3800000 });
   recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
   recorder.onstop = () => {
     const blob = new Blob(chunks, { type: mime });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'cafe-hook-promptsebanao.webm';
+    a.download = 'subgrow-hub-sponsor.webm';
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
     dlBtn.disabled = false;
-    statusEl.textContent = 'Downloaded: cafe-hook-promptsebanao.webm ✓';
+    statusEl.textContent = 'Downloaded: subgrow-hub-sponsor.webm ✓';
   };
 
   dlBtn.disabled = true;
   recording = true;
-  triggered = {};
-  curT = 0;
-  startTime = performance.now();
-  if (voReady) { vo.currentTime = 0; vo.play().catch(() => {}); }
+  resetMedia();
   recorder.start();
-  statusEl.textContent = 'Rendering & downloading (15s)... tab mat chhodna!';
+  statusEl.textContent = 'Rendering video (20s)... tab mat chhodna!';
   loop();
-}
+});
 
 function finishDownload() {
   recording = false;
   if (recorder && recorder.state !== 'inactive') recorder.stop();
 }
 
-playBtn.addEventListener('click', startPlay);
-dlBtn.addEventListener('click', startDownload);
 sfxBtn.addEventListener('click', () => {
   sfxOn = !sfxOn;
   sfxBtn.textContent = sfxOn ? 'SFX: ON' : 'SFX: OFF';
 });
 audioFile.addEventListener('change', e => {
-  const f = e.target.files[0];
-  if (!f) return;
-  vo.src = URL.createObjectURL(f);
-  voReady = true;
-  statusEl.textContent = 'MP3 Loaded: ' + f.name;
+  const f = e.target.files[0]; if (!f) return;
+  vo.src = URL.createObjectURL(f); voReady = true;
+  statusEl.textContent = 'Voiceover Loaded: ' + f.name;
+});
+vidFile.addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  screenVid.src = URL.createObjectURL(f);
+  screenVid.onloadeddata = () => { vidReady = true; render(curT); };
+  statusEl.textContent = '9:16 Video Loaded: ' + f.name;
 });
 
 render(0);
