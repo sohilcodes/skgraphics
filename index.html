@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Step 2 — Store Code on GitHub.com (Motion Graphics)</title>
+<title>Step 2 Complete — Like & Subscribe CTA (Motion Graphics)</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -13,6 +13,7 @@
     --cyan: #00F0FF;
     --amber: #FFB800;
     --emerald: #00E676;
+    --ytred: #FF0033;
     --text: #F2F7FA;
     --muted: #8FA3B5;
   }
@@ -52,8 +53,8 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: var(--cyan);
-    box-shadow: 0 0 12px var(--cyan);
+    background: var(--emerald);
+    box-shadow: 0 0 12px var(--emerald);
   }
   .title {
     font-size: 14px;
@@ -225,9 +226,7 @@
     background: rgba(255, 184, 0, 0.09);
     color: #FFE49B;
   }
-  .notice.show {
-    display: block;
-  }
+  .notice.show { display: block; }
   .notice.ok {
     border-color: rgba(0, 230, 118, 0.35);
     background: rgba(0, 230, 118, 0.08);
@@ -257,9 +256,9 @@
   <div class="header">
     <div class="title-wrap">
       <span class="dot"></span>
-      <span class="title">Step 2 &mdash; GitHub.com Motion Scene</span>
+      <span class="title">Step 2 Complete &mdash; Like &amp; Subscribe CTA</span>
     </div>
-    <span class="meta-pill" id="metaPill">1280&times;720 &bull; 30 FPS &bull; 8.0s</span>
+    <span class="meta-pill" id="metaPill">1280&times;720 &bull; 30 FPS &bull; 8.5s</span>
   </div>
 
   <div class="stage-wrap">
@@ -267,8 +266,8 @@
   </div>
 
   <div class="scrubber-row">
-    <span class="time-label" id="timeLabel">0.00 / 8.00s</span>
-    <input type="range" id="scrubber" min="0" max="8" step="0.01" value="0" aria-label="Timeline scrubber" />
+    <span class="time-label" id="timeLabel">0.00 / 8.50s</span>
+    <input type="range" id="scrubber" min="0" max="8.5" step="0.01" value="0" aria-label="Timeline scrubber" />
   </div>
 
   <div class="controls">
@@ -291,47 +290,46 @@
   const W = 1280;
   const H = 720;
   const FPS = 30;
-  const BASE_DURATION = 8.0;
+  const BASE_DURATION = 8.5;
 
   const COLORS = {
     bg: "#0B0D10",
     cyan: "#00F0FF",
     amber: "#FFB800",
     emerald: "#00E676",
+    ytred: "#FF0033",
     white: "#F7FBFF",
-    slate: "#141A24",
-    cardBg: "#11161F",
-    muted: "#8BA2B8"
+    cardBg: "#111620",
+    muted: "#8BA2B8",
+    subDark: "#252A34"
   };
 
-  // Dialogue cue subtitles for subtle visual polish
+  // Synced dialogue captions
   const CAPTIONS = [
-    { start: 0.05, end: 1.50, text: "Step 2." },
-    { start: 1.55, end: 5.10, text: "Step 2 mein hum in codes ko ek code space mein store karenge." },
-    { start: 5.15, end: 7.95, text: "Jiske liye hum use karenge GitHub.com ka." }
+    { start: 0.05, end: 2.75, text: "Done guys, ab hamara Step 2 bhi complete ho gaya!" },
+    { start: 2.82, end: 5.15, text: "Step 3 par badhne se pehle agar aapko video pasand aa rahi hai..." },
+    { start: 5.20, end: 6.72, text: "...toh make sure video ko like karein," },
+    { start: 6.76, end: 8.42, text: "channel pe new hain toh subscribe karein." }
   ];
 
-  // Scripted lip-sync speech bursts when no MP3 is loaded
+  // Scripted lip-sync speech envelope when no MP3 is loaded
   const SPEECH_SEGMENTS = [
-    [0.10, 0.72, 1.0],
-    [1.42, 4.78, 0.92],
-    [5.18, 7.65, 0.95]
+    [0.08, 2.65, 1.0],
+    [2.88, 5.05, 0.94],
+    [5.24, 6.62, 0.95],
+    [6.78, 8.20, 0.98]
   ];
 
-  // SFX schedule (seconds)
+  // Built-in Web Audio SFX timeline
   const SFX_EVENTS = [
     { time: 0.06, type: "slam" },
-    { time: 0.56, type: "pop" },
-    { time: 2.22, type: "whooshIn" },
-    { time: 2.75, type: "whooshFly" },
-    { time: 3.05, type: "beep", pitch: 760 },
-    { time: 3.35, type: "beep", pitch: 880 },
-    { time: 3.65, type: "beep", pitch: 1020 },
-    { time: 3.95, type: "beep", pitch: 1180 },
-    { time: 4.30, type: "storeChime" },
-    { time: 5.22, type: "transformWhoosh" },
-    { time: 5.52, type: "revealChime" },
-    { time: 6.18, type: "pop" }
+    { time: 0.34, type: "celebrationChime" },
+    { time: 2.82, type: "whoosh" },
+    { time: 3.05, type: "pop", pitch: 620 },
+    { time: 5.24, type: "pop", pitch: 540 },
+    { time: 5.42, type: "pop", pitch: 680 },
+    { time: 6.00, type: "likeClick" },
+    { time: 7.00, type: "subscribeBell" }
   ];
 
   // ==================== DOM ====================
@@ -347,7 +345,7 @@
   const metaPill = document.getElementById("metaPill");
   const noticeBox = document.getElementById("noticeBox");
 
-  // Offscreen canvas for crisp mascot die-cut white outline
+  // Offscreen mascot canvases for crisp die-cut white outline
   const mascotBuf = document.createElement("canvas");
   mascotBuf.width = 400;
   mascotBuf.height = 460;
@@ -368,7 +366,7 @@
   let lastPerfTime = 0;
   let firedSfx = new Set();
 
-  // Web Audio
+  // Audio
   let audioCtx = null;
   let masterGain = null;
   let mediaDest = null;
@@ -382,48 +380,66 @@
   let recordedChunks = [];
   let activeMimeType = "";
 
-  // Particles
-  const particles = Array.from({ length: 48 }, (_, i) => ({
+  // Ambient floating particles
+  const particles = Array.from({ length: 50 }, (_, i) => ({
     x: (i * 97.3) % W,
     y: (i * 61.7) % H,
-    r: 1.2 + (i % 4) * 0.85,
-    vx: ((i % 2 === 0 ? 1 : -1) * (8 + (i % 7) * 2.5)),
-    vy: -6 - (i % 5) * 3.5,
-    phase: i * 0.9,
-    color: i % 5 === 0 ? COLORS.amber : i % 7 === 0 ? COLORS.emerald : COLORS.cyan
+    r: 1.2 + (i % 4) * 0.8,
+    vx: (i % 2 === 0 ? 1 : -1) * (8 + (i % 6) * 2.4),
+    vy: -6 - (i % 5) * 3.2,
+    phase: i * 0.85,
+    color:
+      i % 6 === 0
+        ? COLORS.amber
+        : i % 8 === 0
+        ? COLORS.emerald
+        : i % 11 === 0
+        ? COLORS.ytred
+        : COLORS.cyan
   }));
 
-  // Burst sparkles for transitions
-  const bursts = [];
-  function createBurstPoints(cx, cy, count, color, seedOffset) {
+  // Deterministic celebratory confetti behind Phase 1 headline
+  const confettiPalette = [COLORS.amber, COLORS.emerald, COLORS.cyan, COLORS.ytred, "#FFFFFF"];
+  const confettiPieces = Array.from({ length: 64 }, (_, i) => {
+    const seed = Math.sin(i * 78.233) * 43758.5453;
+    const rnd = seed - Math.floor(seed);
+    const angle = (i / 64) * Math.PI * 2 + (rnd - 0.5) * 0.45;
+    const speed = 150 + ((i * 53) % 280);
+    return {
+      angle,
+      speed,
+      rotSpeed: (i % 2 === 0 ? 1 : -1) * (4 + (i % 7) * 1.4),
+      w: 8 + (i % 3) * 4,
+      h: 4 + (i % 2) * 4,
+      circle: i % 5 === 0,
+      color: confettiPalette[i % confettiPalette.length],
+      delay: (i % 8) * 0.015
+    };
+  });
+
+  // Burst sparkles for Like & Subscribe clicks
+  function makeBurst(cx, cy, count, color, seedOffset) {
     const arr = [];
     for (let i = 0; i < count; i++) {
-      const a = (i / count) * Math.PI * 2 + Math.sin(i * 12.9898 + seedOffset) * 0.35;
-      const spd = 90 + ((i * 53 + seedOffset * 17) % 190);
-      arr.push({ cx, cy, angle: a, speed: spd, size: 2 + (i % 3) * 1.4, color });
+      const a = (i / count) * Math.PI * 2 + Math.sin(i * 11.7 + seedOffset) * 0.3;
+      const spd = 75 + ((i * 47 + seedOffset * 19) % 145);
+      arr.push({ cx, cy, angle: a, speed: spd, size: 2.5 + (i % 3) * 1.3, color });
     }
     return arr;
   }
-  const slamBurst = createBurstPoints(640, 325, 22, COLORS.amber, 1);
-  const storeBurst = createBurstPoints(915, 355, 20, COLORS.emerald, 2);
-  const revealBurst = createBurstPoints(790, 345, 28, COLORS.cyan, 3);
-  bursts.push(slamBurst, storeBurst, revealBurst);
+  const likeBurst = makeBurst(595, 355, 22, COLORS.cyan, 11);
+  const subBurst = makeBurst(925, 355, 24, COLORS.amber, 23);
 
-  // ==================== EASING & MATH ====================
+  // ==================== EASING & HELPERS ====================
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const invLerp = (a, b, v) => clamp((v - a) / (b - a), 0, 1);
   const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
   const easeInCubic = (t) => t * t * t;
-  const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  function easeOutBack(t, c1 = 1.70158) {
+  const easeOutBack = (t, c1 = 1.70158) => {
     const c3 = c1 + 1;
     return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-  }
-  function easeOutElastic(t) {
-    if (t === 0 || t === 1) return t;
-    return Math.pow(2, -10 * t) * Math.sin((t * 10 - 0.75) * ((2 * Math.PI) / 3)) + 1;
-  }
+  };
 
   function rr(c, x, y, w, h, r) {
     const rad = Math.min(r, w / 2, h / 2);
@@ -469,12 +485,12 @@
   activeMimeType = detectSupportedMp4Mime();
   if (!activeMimeType) {
     showNotice(
-      "Note: This browser does not support native MP4 recording via MediaRecorder. Please open this file in an updated Chrome, Edge, or Safari browser to download step2-github.mp4 directly (no .webm fallback is used).",
+      "Note: This browser does not support native MP4 recording via MediaRecorder. Please open this file in an updated Chrome, Edge, or Safari browser to download step2-complete-cta.mp4 directly (no .webm fallback is used).",
       "warn"
     );
   }
 
-  // ==================== WEB AUDIO ENGINE ====================
+  // ==================== WEB AUDIO API SFX ====================
   function ensureAudio() {
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -493,7 +509,7 @@
     }
   }
 
-  function makeNoiseBuffer(dur = 0.4) {
+  function makeNoiseBuffer(dur = 0.35) {
     const len = Math.floor(audioCtx.sampleRate * dur);
     const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
     const d = buf.getChannelData(0);
@@ -501,112 +517,129 @@
     return buf;
   }
 
-  function playSfx(type, pitch = 800) {
+  function playSfx(type, pitch = 600) {
     if (!sfxEnabled || !audioCtx || !masterGain) return;
     const now = audioCtx.currentTime;
 
     if (type === "slam") {
-      // Sub impact
       const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+      const g = audioCtx.createGain();
       osc.type = "triangle";
-      osc.frequency.setValueAtTime(165, now);
-      osc.frequency.exponentialRampToValueAtTime(40, now + 0.24);
-      gain.gain.setValueAtTime(0.45, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-      osc.connect(gain);
-      gain.connect(masterGain);
+      osc.frequency.setValueAtTime(175, now);
+      osc.frequency.exponentialRampToValueAtTime(42, now + 0.24);
+      g.gain.setValueAtTime(0.45, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.connect(g);
+      g.connect(masterGain);
       osc.start(now);
       osc.stop(now + 0.3);
-
-      // Punch click
+    } else if (type === "celebrationChime") {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "triangle";
+        const t0 = now + idx * 0.055;
+        osc.frequency.setValueAtTime(f, t0);
+        g.gain.setValueAtTime(0.001, t0);
+        g.gain.linearRampToValueAtTime(0.15, t0 + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.62);
+        osc.connect(g);
+        g.connect(masterGain);
+        osc.start(t0);
+        osc.stop(t0 + 0.65);
+      });
+    } else if (type === "whoosh") {
       const n = audioCtx.createBufferSource();
-      n.buffer = makeNoiseBuffer(0.12);
+      n.buffer = makeNoiseBuffer(0.36);
       const filt = audioCtx.createBiquadFilter();
       filt.type = "bandpass";
-      filt.frequency.setValueAtTime(1400, now);
-      filt.Q.value = 1.2;
+      filt.Q.value = 2.2;
+      filt.frequency.setValueAtTime(280, now);
+      filt.frequency.exponentialRampToValueAtTime(2400, now + 0.18);
+      filt.frequency.exponentialRampToValueAtTime(480, now + 0.35);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.16, now + 0.12);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+      n.connect(filt);
+      filt.connect(g);
+      g.connect(masterGain);
+      n.start(now);
+      n.stop(now + 0.38);
+    } else if (type === "pop") {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(pitch * 0.85, now);
+      osc.frequency.exponentialRampToValueAtTime(pitch * 1.6, now + 0.065);
+      g.gain.setValueAtTime(0.15, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      osc.connect(g);
+      g.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + 0.1);
+    } else if (type === "likeClick") {
+      // Crisp mechanical click
+      const n = audioCtx.createBufferSource();
+      n.buffer = makeNoiseBuffer(0.05);
+      const filt = audioCtx.createBiquadFilter();
+      filt.type = "highpass";
+      filt.frequency.setValueAtTime(1800, now);
       const ng = audioCtx.createGain();
-      ng.gain.setValueAtTime(0.2, now);
-      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      ng.gain.setValueAtTime(0.24, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
       n.connect(filt);
       filt.connect(ng);
       ng.connect(masterGain);
       n.start(now);
-      n.stop(now + 0.12);
-    } else if (type === "pop") {
+      n.stop(now + 0.05);
+
+      // Bright uplifting cyan pop-chime
       const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+      const g = audioCtx.createGain();
       osc.type = "sine";
-      osc.frequency.setValueAtTime(520, now);
-      osc.frequency.exponentialRampToValueAtTime(980, now + 0.07);
-      gain.gain.setValueAtTime(0.16, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-      osc.connect(gain);
-      gain.connect(masterGain);
-      osc.start(now);
-      osc.stop(now + 0.1);
-    } else if (type === "whooshIn" || type === "whooshFly" || type === "transformWhoosh") {
-      const dur = type === "whooshFly" ? 0.55 : type === "transformWhoosh" ? 0.42 : 0.32;
-      const n = audioCtx.createBufferSource();
-      n.buffer = makeNoiseBuffer(dur);
-      const filt = audioCtx.createBiquadFilter();
-      filt.type = "bandpass";
-      filt.Q.value = 2.4;
-      const fStart = type === "whooshFly" ? 320 : 280;
-      const fEnd = type === "transformWhoosh" ? 3200 : 2400;
-      filt.frequency.setValueAtTime(fStart, now);
-      filt.frequency.exponentialRampToValueAtTime(fEnd, now + dur * 0.55);
-      filt.frequency.exponentialRampToValueAtTime(420, now + dur);
-      const gain = audioCtx.createGain();
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.18, now + dur * 0.35);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-      n.connect(filt);
-      filt.connect(gain);
-      gain.connect(masterGain);
-      n.start(now);
-      n.stop(now + dur + 0.02);
-    } else if (type === "beep") {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(pitch, now);
-      gain.gain.setValueAtTime(0.09, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
-      osc.connect(gain);
-      gain.connect(masterGain);
-      osc.start(now);
-      osc.stop(now + 0.095);
-    } else if (type === "storeChime") {
-      const freqs = [523.25, 659.25, 1046.5];
-      freqs.forEach((f, idx) => {
+      osc.frequency.setValueAtTime(740, now + 0.01);
+      osc.frequency.exponentialRampToValueAtTime(1320, now + 0.12);
+      g.gain.setValueAtTime(0.18, now + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.connect(g);
+      g.connect(masterGain);
+      osc.start(now + 0.01);
+      osc.stop(now + 0.3);
+    } else if (type === "subscribeBell") {
+      // Crisp button click
+      const click = audioCtx.createOscillator();
+      const cg = audioCtx.createGain();
+      click.type = "square";
+      click.frequency.setValueAtTime(920, now);
+      click.frequency.exponentialRampToValueAtTime(280, now + 0.04);
+      cg.gain.setValueAtTime(0.12, now);
+      cg.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      click.connect(cg);
+      cg.connect(masterGain);
+      click.start(now);
+      click.stop(now + 0.055);
+
+      // Golden metallic bell ding (two overtones + shimmer)
+      const bellFreqs = [
+        { f: 1174.66, amp: 0.20, dec: 0.95 },
+        { f: 2349.32, amp: 0.12, dec: 0.72 },
+        { f: 3135.96, amp: 0.07, dec: 0.48 }
+      ];
+      bellFreqs.forEach((b) => {
         const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(f, now + idx * 0.045);
-        gain.gain.setValueAtTime(0.14, now + idx * 0.045);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.045 + 0.42);
-        osc.connect(gain);
-        gain.connect(masterGain);
-        osc.start(now + idx * 0.045);
-        osc.stop(now + idx * 0.045 + 0.45);
-      });
-    } else if (type === "revealChime") {
-      const freqs = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-      freqs.forEach((f, idx) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        const g = audioCtx.createGain();
         osc.type = "sine";
-        const t0 = now + idx * 0.055;
-        osc.frequency.setValueAtTime(f, t0);
-        gain.gain.setValueAtTime(0.001, t0);
-        gain.gain.linearRampToValueAtTime(0.13, t0 + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.72);
-        osc.connect(gain);
-        gain.connect(masterGain);
+        const t0 = now + 0.06;
+        osc.frequency.setValueAtTime(b.f, t0);
+        g.gain.setValueAtTime(0.001, t0);
+        g.gain.linearRampToValueAtTime(b.amp, t0 + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + b.dec);
+        osc.connect(g);
+        g.connect(masterGain);
         osc.start(t0);
-        osc.stop(t0 + 0.75);
+        osc.stop(t0 + b.dec + 0.05);
       });
     }
   }
@@ -641,7 +674,6 @@
       const rms = Math.sqrt(sum / voTimeData.length);
       return clamp(rms * 5.8, 0, 1);
     }
-    // Natural scripted syllable lip-sync envelope
     for (const [s, e, amp] of SPEECH_SEGMENTS) {
       if (t >= s && t <= e) {
         const env = Math.min(invLerp(s, s + 0.08, t), invLerp(e, e - 0.1, t));
@@ -656,27 +688,28 @@
     return 0;
   }
 
-  // ==================== VISUAL RENDERERS ====================
+  // ==================== BACKGROUND & GRID ====================
   function drawBackground(t) {
-    // Deep matte black base
     ctx.fillStyle = COLORS.bg;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle atmospheric radial glows
+    // Subtle atmospheric glows
     const g1 = ctx.createRadialGradient(260, 560, 40, 260, 560, 480);
     g1.addColorStop(0, "rgba(0, 240, 255, 0.10)");
     g1.addColorStop(1, "rgba(0, 240, 255, 0)");
     ctx.fillStyle = g1;
     ctx.fillRect(0, 0, W, H);
 
-    const g2 = ctx.createRadialGradient(840, 320, 40, 840, 320, 540);
-    const phaseAccent =
-      t < 2.2
-        ? "rgba(255, 184, 0, 0.09)"
+    const g2 = ctx.createRadialGradient(780, 340, 50, 780, 340, 560);
+    const accentGlow =
+      t < 2.8
+        ? "rgba(0, 230, 118, 0.10)"
         : t < 5.2
         ? "rgba(0, 240, 255, 0.10)"
-        : "rgba(0, 230, 118, 0.11)";
-    g2.addColorStop(0, phaseAccent);
+        : t < 7.0
+        ? "rgba(0, 240, 255, 0.09)"
+        : "rgba(255, 184, 0, 0.10)";
+    g2.addColorStop(0, accentGlow);
     g2.addColorStop(1, "rgba(0, 0, 0, 0)");
     ctx.fillStyle = g2;
     ctx.fillRect(0, 0, W, H);
@@ -700,7 +733,6 @@
     }
     ctx.stroke();
 
-    // Major blueprint lines
     const big = grid * 4;
     const box = (t * 18) % big;
     const boy = (t * 10) % big;
@@ -716,11 +748,11 @@
     }
     ctx.stroke();
 
-    // Glowing drifting particles
+    // Floating glowing particles
     for (const p of particles) {
       const px = ((p.x + p.vx * t) % W + W) % W;
       const py = ((p.y + p.vy * t) % H + H) % H;
-      const alpha = 0.22 + 0.35 * (0.5 + 0.5 * Math.sin(t * 2.4 + p.phase));
+      const alpha = 0.22 + 0.36 * (0.5 + 0.5 * Math.sin(t * 2.4 + p.phase));
       ctx.fillStyle = p.color;
       ctx.globalAlpha = alpha;
       ctx.beginPath();
@@ -729,20 +761,16 @@
     }
     ctx.restore();
 
-    // Blueprint corner framing ticks
+    // Corner framing brackets
     ctx.save();
-    ctx.strokeStyle = "rgba(0, 240, 255, 0.35)";
+    ctx.strokeStyle = "rgba(0, 240, 255, 0.34)";
     ctx.lineWidth = 2;
     const m = 28;
     const s = 26;
     ctx.beginPath();
-    // TL
     ctx.moveTo(m, m + s); ctx.lineTo(m, m); ctx.lineTo(m + s, m);
-    // TR
     ctx.moveTo(W - m - s, m); ctx.lineTo(W - m, m); ctx.lineTo(W - m, m + s);
-    // BL
     ctx.moveTo(m, H - m - s); ctx.lineTo(m, H - m); ctx.lineTo(m + s, H - m);
-    // BR
     ctx.moveTo(W - m - s, H - m); ctx.lineTo(W - m, H - m); ctx.lineTo(W - m, H - m - s);
     ctx.stroke();
     ctx.restore();
@@ -750,7 +778,7 @@
     // Vignette
     const vig = ctx.createRadialGradient(W / 2, H / 2, H * 0.34, W / 2, H / 2, W * 0.68);
     vig.addColorStop(0, "rgba(0,0,0,0)");
-    vig.addColorStop(1, "rgba(0,0,0,0.52)");
+    vig.addColorStop(1, "rgba(0,0,0,0.5)");
     ctx.fillStyle = vig;
     ctx.fillRect(0, 0, W, H);
   }
@@ -775,584 +803,497 @@
     ctx.restore();
   }
 
-  // Persistent compact header pill after Phase 1
-  function drawTopStepBadge(t) {
-    if (t < 2.05) return;
-    const enter = easeOutBack(invLerp(2.05, 2.5, t));
-    const y = lerp(-40, 48, enter);
+  // ==================== PHASE 1: "STEP 2 COMPLETE! ✓" + CONFETTI ====================
+  function drawConfetti(t) {
+    const startT = 0.28;
+    if (t < startT || t > 2.95) return;
+    const cx = 710;
+    const cy = 325;
+
     ctx.save();
-    ctx.translate(W / 2, y);
-    ctx.globalAlpha = invLerp(2.05, 2.35, t);
+    for (const c of confettiPieces) {
+      const localT = t - startT - c.delay;
+      if (localT <= 0 || localT > 2.3) continue;
+      const prog = localT / 2.3;
+      const ease = easeOutCubic(clamp(localT / 1.1, 0, 1));
+      const gravity = 210 * localT * localT;
+      const x = cx + Math.cos(c.angle) * c.speed * ease;
+      const y = cy + Math.sin(c.angle) * c.speed * ease * 0.85 + gravity * 0.42;
+      const alpha = (1 - invLerp(0.55, 1.0, prog)) * 0.9;
+      if (alpha <= 0.01) continue;
 
-    const bw = 360;
-    const bh = 40;
-    ctx.fillStyle = "rgba(17, 22, 31, 0.88)";
-    ctx.strokeStyle = "rgba(255, 184, 0, 0.55)";
-    ctx.lineWidth = 1.6;
-    rr(ctx, -bw / 2, -bh / 2, bw, bh, 20);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.font = "800 15px system-ui, -apple-system, sans-serif";
-    ctx.textBaseline = "middle";
-    ctx.textAlign = "left";
-    ctx.fillStyle = COLORS.amber;
-    ctx.fillText("STEP 2", -bw / 2 + 20, 1);
-
-    ctx.fillStyle = "rgba(255,255,255,0.28)";
-    ctx.fillRect(-bw / 2 + 88, -9, 1.5, 18);
-
-    ctx.fillStyle = "#E6F4FF";
-    ctx.font = "600 14px system-ui, -apple-system, sans-serif";
-    ctx.fillText("Store Your Code Safely", -bw / 2 + 104, 1);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(localT * c.rotSpeed);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = c.color;
+      if (c.circle) {
+        ctx.beginPath();
+        ctx.arc(0, 0, c.w * 0.36, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+      }
+      ctx.restore();
+    }
     ctx.restore();
   }
 
-  // ==================== PHASE 1: "STEP 2" SLAM ====================
   function drawPhase1(t) {
-    if (t > 2.38) return;
-    const exitP = invLerp(1.88, 2.35, t);
+    if (t > 2.95) return;
+    const exitP = invLerp(2.42, 2.90, t);
     const alpha = 1 - easeInCubic(exitP);
+    const slam1 = invLerp(0.02, 0.34, t);
+    const slam2 = invLerp(0.24, 0.62, t);
+    const scale1 = slam1 < 1 ? lerp(2.2, 1.0, easeOutBack(slam1, 1.35)) : 1.0;
+    const scale2 = slam2 < 1 ? lerp(0.35, 1.0, easeOutBack(slam2, 1.65)) : 1.0 + Math.sin(t * 5.2) * 0.012;
 
-    const slamP = invLerp(0.02, 0.34, t);
-    const scale = slamP < 1 ? lerp(2.35, 1.0, easeOutBack(slamP, 1.4)) : 1.0 + Math.sin(t * 5) * 0.008;
-    const subP = easeOutCubic(invLerp(0.48, 0.92, t));
-    const lineP = easeOutCubic(invLerp(0.36, 0.88, t));
+    // Confetti behind text
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    drawConfetti(t);
+    ctx.restore();
 
     ctx.save();
     ctx.globalAlpha = alpha;
-    ctx.translate(W / 2, 330 - easeInCubic(exitP) * 90);
+    ctx.translate(715, 315 - easeInCubic(exitP) * 75);
 
-    // Expanding shockwave ring on slam
-    const ringP = invLerp(0.12, 0.72, t);
+    // Subtle celebration shockwave ring
+    const ringP = invLerp(0.26, 0.92, t);
     if (ringP > 0 && ringP < 1) {
       ctx.save();
-      ctx.strokeStyle = COLORS.amber;
-      ctx.globalAlpha = (1 - ringP) * 0.65 * alpha;
+      ctx.strokeStyle = COLORS.emerald;
+      ctx.globalAlpha = (1 - ringP) * 0.55 * alpha;
       ctx.lineWidth = lerp(8, 1.5, ringP);
       ctx.beginPath();
-      ctx.ellipse(0, 0, lerp(90, 420, easeOutCubic(ringP)), lerp(40, 175, easeOutCubic(ringP)), 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 12, lerp(80, 440, easeOutCubic(ringP)), lerp(45, 200, easeOutCubic(ringP)), 0, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
     }
 
-    // Main Headline: "STEP 2"
+    // Line 1: "STEP 2" (Amber-Gold)
     ctx.save();
-    ctx.scale(scale, scale);
-    ctx.font = "900 132px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    ctx.translate(0, -56);
+    ctx.scale(scale1, scale1);
+    ctx.font = "900 108px system-ui, -apple-system, 'Segoe UI', sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    // Subtle dark extrusion
     ctx.fillStyle = "rgba(0,0,0,0.6)";
-    ctx.fillText("STEP 2", 0, 9);
+    ctx.fillText("STEP 2", 0, 8);
 
-    // Amber-gold gradient with glow
-    const grad = ctx.createLinearGradient(0, -64, 0, 64);
-    grad.addColorStop(0, "#FFE066");
-    grad.addColorStop(0.55, COLORS.amber);
-    grad.addColorStop(1, "#FF8A00");
-    ctx.shadowColor = "rgba(255, 184, 0, 0.75)";
-    ctx.shadowBlur = 34;
-    ctx.fillStyle = grad;
+    const g1 = ctx.createLinearGradient(0, -52, 0, 52);
+    g1.addColorStop(0, "#FFE270");
+    g1.addColorStop(0.55, COLORS.amber);
+    g1.addColorStop(1, "#FF8A00");
+    ctx.shadowColor = "rgba(255, 184, 0, 0.72)";
+    ctx.shadowBlur = 32;
+    ctx.fillStyle = g1;
     ctx.fillText("STEP 2", 0, 0);
     ctx.shadowBlur = 0;
 
-    // Crisp rim highlight stroke
-    ctx.lineWidth = 2.5;
-    ctx.strokeStyle = "rgba(255, 244, 200, 0.65)";
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "rgba(255, 245, 200, 0.6)";
     ctx.strokeText("STEP 2", 0, 0);
     ctx.restore();
 
-    // Glowing cyan accent divider
-    const lw = 380 * lineP;
-    if (lw > 2) {
+    // Line 2: "COMPLETE! ✓" (Emerald-Green)
+    if (slam2 > 0.01) {
       ctx.save();
-      ctx.strokeStyle = COLORS.cyan;
-      ctx.shadowColor = COLORS.cyan;
-      ctx.shadowBlur = 16;
-      ctx.lineWidth = 4;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(-lw / 2, 86);
-      ctx.lineTo(lw / 2, 86);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Subtitle pill: "Store Your Code Safely"
-    if (subP > 0.01) {
-      ctx.save();
-      ctx.globalAlpha = alpha * subP;
-      ctx.translate(0, 134 + (1 - subP) * 28);
-
-      const pw = 450;
-      const ph = 54;
-      ctx.fillStyle = "rgba(17, 22, 31, 0.9)";
-      ctx.strokeStyle = "rgba(0, 240, 255, 0.48)";
-      ctx.lineWidth = 2;
-      rr(ctx, -pw / 2, -ph / 2, pw, ph, 27);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.font = "700 28px system-ui, -apple-system, 'Segoe UI', sans-serif";
+      ctx.translate(0, 58);
+      ctx.scale(scale2, scale2);
+      ctx.font = "900 84px system-ui, -apple-system, 'Segoe UI', sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillStyle = COLORS.white;
-      ctx.fillText("Store Your Code Safely", 0, 1);
+
+      ctx.fillStyle = "rgba(0,0,0,0.6)";
+      ctx.fillText("COMPLETE! ✓", 0, 7);
+
+      const g2 = ctx.createLinearGradient(0, -40, 0, 40);
+      g2.addColorStop(0, "#6BFFB1");
+      g2.addColorStop(0.55, COLORS.emerald);
+      g2.addColorStop(1, "#00B862");
+      ctx.shadowColor = "rgba(0, 230, 118, 0.75)";
+      ctx.shadowBlur = 34;
+      ctx.fillStyle = g2;
+      ctx.fillText("COMPLETE! ✓", 0, 0);
+      ctx.shadowBlur = 0;
+
+      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = "rgba(210, 255, 230, 0.6)";
+      ctx.strokeText("COMPLETE! ✓", 0, 0);
       ctx.restore();
     }
 
     ctx.restore();
-
-    // Burst particles right after slam
-    drawBurst(slamBurst, invLerp(0.14, 0.85, t));
   }
 
-  // ==================== PHASE 2: CODE SPACE VISUAL ====================
-  function drawCodeCard(x, y, scale, alpha, glowStrength = 0.6) {
+  // ==================== PHASE 2: "NEXT: STEP 3 →" PILL ====================
+  function drawPhase2(t) {
+    if (t < 2.75 || t > 5.45) return;
+    const enter = easeOutBack(invLerp(2.80, 3.28, t), 1.45);
+    const exit = invLerp(4.95, 5.40, t);
+    const alpha = clamp(invLerp(2.80, 3.05, t), 0, 1) * (1 - easeInCubic(exit));
+    const slideX = lerp(960, 755, clamp(enter, 0, 1.15)) - easeInCubic(exit) * 80;
+    const y = 340 + Math.sin(t * 3.5) * 4;
+    const pulse = 0.55 + 0.45 * Math.sin(t * 7.5);
+
     ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(scale, scale);
     ctx.globalAlpha = alpha;
+    ctx.translate(slideX, y);
+    ctx.scale(lerp(0.92, 1.0, clamp(enter, 0, 1)) * lerp(1, 0.88, easeInCubic(exit)), lerp(0.92, 1.0, clamp(enter, 0, 1)));
 
-    const cw = 216;
-    const ch = 154;
+    const pw = 540;
+    const ph = 112;
 
-    ctx.shadowColor = `rgba(0, 240, 255, ${0.55 * glowStrength})`;
-    ctx.shadowBlur = 24;
-    ctx.fillStyle = "#101621";
-    ctx.strokeStyle = COLORS.cyan;
-    ctx.lineWidth = 2.5;
-    rr(ctx, -cw / 2, -ch / 2, cw, ch, 16);
+    // Dark neon pill with pulsing cyan border
+    ctx.shadowColor = `rgba(0, 240, 255, ${0.35 + pulse * 0.4})`;
+    ctx.shadowBlur = 28 + pulse * 18;
+    const bg = ctx.createLinearGradient(-pw / 2, -ph / 2, pw / 2, ph / 2);
+    bg.addColorStop(0, "#121A26");
+    bg.addColorStop(1, "#0B1018");
+    ctx.fillStyle = bg;
+    rr(ctx, -pw / 2, -ph / 2, pw, ph, ph / 2);
     ctx.fill();
-    ctx.stroke();
-    ctx.shadowBlur = 0;
 
-    // Top bar
-    ctx.fillStyle = "#172030";
-    rr(ctx, -cw / 2 + 2, -ch / 2 + 2, cw - 4, 34, 14);
-    ctx.fill();
-    ctx.fillRect(-cw / 2 + 2, -ch / 2 + 22, cw - 4, 14);
-
-    // Window dots
-    const dots = ["#FF5F56", "#FFBD2E", "#27C93F"];
-    dots.forEach((c, i) => {
-      ctx.fillStyle = c;
-      ctx.beginPath();
-      ctx.arc(-cw / 2 + 20 + i * 16, -ch / 2 + 19, 4.5, 0, Math.PI * 2);
-      ctx.fill();
-    });
-
-    // Filename label
-    ctx.font = "700 15px ui-monospace, SFMono-Regular, Menlo, monospace";
-    ctx.fillStyle = COLORS.white;
-    ctx.textAlign = "right";
-    ctx.textBaseline = "middle";
-    ctx.fillText("index.html", cw / 2 - 14, -ch / 2 + 19);
-
-    // Simulated syntax-highlighted code lines
-    const codeLines = [
-      { w: 72, c: COLORS.cyan, x: 0 },
-      { w: 120, c: COLORS.amber, x: 14 },
-      { w: 96, c: COLORS.emerald, x: 14 },
-      { w: 138, c: "#6FA8FF", x: 14 },
-      { w: 56, c: COLORS.cyan, x: 0 }
-    ];
-    codeLines.forEach((ln, i) => {
-      const ly = -ch / 2 + 56 + i * 19;
-      ctx.fillStyle = ln.c;
-      ctx.globalAlpha = alpha * 0.9;
-      rr(ctx, -cw / 2 + 22 + ln.x, ly, ln.w, 8, 4);
-      ctx.fill();
-    });
-
-    ctx.restore();
-  }
-
-  function drawVaultBox(x, y, scale, alpha, storedProgress, t) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(scale, scale);
-    ctx.globalAlpha = alpha;
-
-    const vw = 286;
-    const vh = 232;
-    const accent = storedProgress > 0.1 ? COLORS.emerald : COLORS.cyan;
-
-    // Outer glow
-    ctx.shadowColor = storedProgress > 0.1 ? "rgba(0, 230, 118, 0.55)" : "rgba(0, 240, 255, 0.45)";
-    ctx.shadowBlur = 30 + storedProgress * 18;
-    ctx.fillStyle = "rgba(13, 19, 29, 0.94)";
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 3;
-    rr(ctx, -vw / 2, -vh / 2, vw, vh, 24);
-    ctx.fill();
-    ctx.stroke();
-    ctx.shadowBlur = 0;
-
-    // Inner dashed vault frame
-    ctx.save();
-    ctx.setLineDash([8, 6]);
-    ctx.lineDashOffset = -t * 22;
-    ctx.strokeStyle = storedProgress > 0.1 ? "rgba(0, 230, 118, 0.45)" : "rgba(0, 240, 255, 0.35)";
-    ctx.lineWidth = 1.6;
-    rr(ctx, -vw / 2 + 16, -vh / 2 + 16, vw - 32, vh - 32, 16);
-    ctx.stroke();
-    ctx.restore();
-
-    // Cloud + Lock vector icon
-    ctx.save();
-    ctx.translate(0, -28);
-    // Cloud silhouette
-    ctx.fillStyle = storedProgress > 0.1 ? "rgba(0, 230, 118, 0.14)" : "rgba(0, 240, 255, 0.12)";
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 3.2;
-    ctx.beginPath();
-    ctx.moveTo(-48, 28);
-    ctx.lineTo(48, 28);
-    ctx.arc(48, 6, 22, Math.PI * 0.5, -Math.PI * 0.52, true);
-    ctx.arc(16, -14, 30, 0.08, Math.PI * 1.12, true);
-    ctx.arc(-26, -2, 24, -Math.PI * 0.4, Math.PI * 1.1, true);
-    ctx.arc(-48, 10, 18, -Math.PI * 0.65, Math.PI * 0.5, true);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    // Center lock / check badge inside cloud
-    ctx.fillStyle = accent;
-    rr(ctx, -14, -2, 28, 22, 5);
-    ctx.fill();
-    ctx.strokeStyle = accent;
+    ctx.strokeStyle = `rgba(0, 240, 255, ${0.65 + pulse * 0.35})`;
     ctx.lineWidth = 3.5;
-    ctx.beginPath();
-    ctx.arc(0, -2, 8.5, Math.PI, 0);
+    rr(ctx, -pw / 2, -ph / 2, pw, ph, ph / 2);
     ctx.stroke();
+    ctx.shadowBlur = 0;
 
-    if (storedProgress > 0.25) {
-      ctx.strokeStyle = "#08140C";
-      ctx.lineWidth = 3.2;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      ctx.beginPath();
-      ctx.moveTo(-6, 9);
-      ctx.lineTo(-1, 14);
-      ctx.lineTo(7, 4);
-      ctx.stroke();
-    } else {
-      ctx.fillStyle = "#091119";
-      ctx.beginPath();
-      ctx.arc(0, 8, 3, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillRect(-1.5, 9, 3, 6);
-    }
-    ctx.restore();
+    // Small glowing dot indicator
+    ctx.fillStyle = COLORS.amber;
+    ctx.shadowColor = COLORS.amber;
+    ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.arc(-pw / 2 + 48, 0, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
 
-    // Label: "CODE SPACE"
-    ctx.font = "900 28px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    // Text: "NEXT: STEP 3"
+    ctx.font = "900 48px system-ui, -apple-system, 'Segoe UI', sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillStyle = COLORS.white;
-    ctx.fillText("CODE SPACE", 0, 48);
+    ctx.fillText("NEXT: STEP 3", -8, 2);
 
-    // Status pill
-    const pillW = storedProgress > 0.2 ? 154 : 138;
-    ctx.fillStyle = storedProgress > 0.2 ? "rgba(0, 230, 118, 0.18)" : "rgba(0, 240, 255, 0.12)";
-    ctx.strokeStyle = storedProgress > 0.2 ? "rgba(0, 230, 118, 0.7)" : "rgba(0, 240, 255, 0.45)";
-    ctx.lineWidth = 1.5;
-    rr(ctx, -pillW / 2, 74, pillW, 26, 13);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.font = "700 12px ui-monospace, SFMono-Regular, Menlo, monospace";
-    ctx.fillStyle = storedProgress > 0.2 ? COLORS.emerald : COLORS.cyan;
-    ctx.fillText(storedProgress > 0.2 ? "✓ SECURE & SAVED" : "SYNCING VAULT", 0, 88);
+    // Animated cyan arrow "→"
+    const arrowShift = Math.sin(t * 8.0) * 8;
+    ctx.fillStyle = COLORS.cyan;
+    ctx.shadowColor = COLORS.cyan;
+    ctx.shadowBlur = 14;
+    ctx.fillText("→", pw / 2 - 58 + arrowShift, 1);
+    ctx.shadowBlur = 0;
 
     ctx.restore();
   }
 
-  function drawPhase2(t) {
-    if (t < 2.15 || t > 5.65) return;
-
-    const enter = easeOutBack(invLerp(2.18, 2.66, t), 1.3);
-    const exit = invLerp(5.05, 5.48, t);
-    const fadeOut = 1 - easeInCubic(exit);
-
-    const startX = 485;
-    const startY = 360;
-    const vaultX = 955;
-    const vaultY = 355;
-
-    // Transfer curve control point
-    const cpX = 720;
-    const cpY = 215;
-
-    // Draw glowing cyan data-transfer line
-    const lineIn = easeOutCubic(invLerp(2.38, 2.86, t));
-    if (lineIn > 0.01) {
-      ctx.save();
-      ctx.globalAlpha = fadeOut * lineIn;
-      ctx.strokeStyle = "rgba(0, 240, 255, 0.28)";
-      ctx.lineWidth = 6;
-      ctx.setLineDash([12, 10]);
-      ctx.lineDashOffset = -t * 75;
-      ctx.beginPath();
-      ctx.moveTo(startX + 40, startY);
-      ctx.quadraticCurveTo(cpX, cpY, vaultX - 60, vaultY);
-      ctx.stroke();
-
-      ctx.strokeStyle = COLORS.cyan;
-      ctx.shadowColor = COLORS.cyan;
-      ctx.shadowBlur = 14;
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
-      ctx.moveTo(startX + 40, startY);
-      ctx.quadraticCurveTo(cpX, cpY, vaultX - 60, vaultY);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Moving data packets along the curve
-      for (let i = 0; i < 4; i++) {
-        const pt = ((t * 0.95 + i * 0.25) % 1);
-        const omt = 1 - pt;
-        const bx = omt * omt * (startX + 40) + 2 * omt * pt * cpX + pt * pt * (vaultX - 60);
-        const by = omt * omt * startY + 2 * omt * pt * cpY + pt * pt * vaultY;
-        ctx.fillStyle = i % 2 === 0 ? COLORS.cyan : COLORS.amber;
-        ctx.beginPath();
-        ctx.arc(bx, by, 5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-
-    // Stored trigger when card lands in vault
-    const storedP = invLerp(4.26, 4.78, t);
-    const vaultBounce =
-      t >= 4.26 && t <= 4.75 ? 1 + 0.08 * Math.sin(invLerp(4.26, 4.75, t) * Math.PI) : 1;
-    const vaultMorphX = lerp(vaultX, 785, easeInCubic(exit));
-    const vaultScale = enter * vaultBounce * lerp(1, 0.72, easeInCubic(exit));
-
-    drawVaultBox(vaultMorphX, vaultY, vaultScale, fadeOut * clamp(enter, 0, 1), storedP, t);
-
-    // Flying `index.html` code card
-    const flyP = easeInOutCubic(invLerp(2.78, 4.30, t));
-    if (flyP < 0.995) {
-      const omt = 1 - flyP;
-      const cx = omt * omt * startX + 2 * omt * flyP * cpX + flyP * flyP * vaultX;
-      const cy = omt * omt * startY + 2 * omt * flyP * cpY + flyP * flyP * vaultY;
-      const cardScale = enter * lerp(1.0, 0.34, easeInCubic(flyP));
-      const cardAlpha = fadeOut * (1 - invLerp(0.84, 1.0, flyP));
-      drawCodeCard(cx, cy, cardScale, cardAlpha, 0.7 + flyP * 0.6);
-
-      // Motion trail glow behind flying card
-      if (flyP > 0.03 && flyP < 0.92) {
-        ctx.save();
-        for (let k = 1; k <= 3; k++) {
-          const tp = Math.max(0, flyP - k * 0.045);
-          const o = 1 - tp;
-          const tx = o * o * startX + 2 * o * tp * cpX + tp * tp * vaultX;
-          const ty = o * o * startY + 2 * o * tp * cpY + tp * tp * vaultY;
-          ctx.globalAlpha = 0.18 * (1 - k / 4) * fadeOut;
-          ctx.fillStyle = COLORS.cyan;
-          ctx.beginPath();
-          ctx.arc(tx, ty, 28 - k * 6, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.restore();
-      }
-    }
-
-    drawBurst(storeBurst, invLerp(4.28, 4.95, t));
-  }
-
-  // ==================== PHASE 3: GITHUB.COM REVEAL ====================
-  function drawOctocatIcon(cx, cy, r) {
+  // Persistent compact badge at top during Phase 2 & 3
+  function drawTopBadge(t) {
+    if (t < 2.65) return;
+    const enter = easeOutBack(invLerp(2.65, 3.1, t), 1.3);
+    const y = lerp(-36, 48, enter);
     ctx.save();
-    ctx.translate(cx, cy);
+    ctx.translate(W / 2, y);
+    ctx.globalAlpha = invLerp(2.65, 2.95, t);
 
-    // Outer white circle
-    ctx.fillStyle = COLORS.white;
-    ctx.beginPath();
-    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    const bw = 320;
+    const bh = 38;
+    ctx.fillStyle = "rgba(15, 21, 30, 0.88)";
+    ctx.strokeStyle = "rgba(0, 230, 118, 0.55)";
+    ctx.lineWidth = 1.6;
+    rr(ctx, -bw / 2, -bh / 2, bw, bh, 19);
     ctx.fill();
-
-    // Clean dark Octocat-style silhouette cutout
-    ctx.fillStyle = "#0F141D";
-
-    // Body / shoulders
-    ctx.beginPath();
-    ctx.ellipse(0, r * 0.62, r * 0.36, r * 0.44, 0, Math.PI, Math.PI * 2, false);
-    ctx.lineTo(r * 0.32, r * 0.98);
-    ctx.lineTo(-r * 0.32, r * 0.98);
-    ctx.closePath();
-    ctx.fill();
-
-    // Cute side tail curl
-    ctx.strokeStyle = "#0F141D";
-    ctx.lineWidth = r * 0.12;
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(-r * 0.28, r * 0.65);
-    ctx.bezierCurveTo(-r * 0.66, r * 0.68, -r * 0.62, r * 0.34, -r * 0.80, r * 0.30);
     ctx.stroke();
 
-    // Head
-    ctx.beginPath();
-    ctx.ellipse(0, -r * 0.04, r * 0.56, r * 0.44, 0, 0, Math.PI * 2);
+    ctx.font = "800 14px system-ui, -apple-system, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = COLORS.amber;
+    ctx.fillText("STEP 2", -66, 1);
+    ctx.fillStyle = COLORS.emerald;
+    ctx.fillText("COMPLETE ✓", 42, 1);
+    ctx.restore();
+  }
+
+  // ==================== PHASE 3: LIKE & SUBSCRIBE CTA CARDS ====================
+  function drawThumbsUpIcon(cx, cy, s, color) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(s, s);
+    ctx.fillStyle = color;
+
+    // Cuff rectangle
+    rr(ctx, -38, -2, 18, 36, 5);
     ctx.fill();
 
-    // Left ear
+    // Thumb & palm silhouette
     ctx.beginPath();
-    ctx.moveTo(-r * 0.44, -r * 0.22);
-    ctx.lineTo(-r * 0.50, -r * 0.62);
-    ctx.lineTo(-r * 0.14, -r * 0.42);
+    ctx.moveTo(-14, 0);
+    ctx.lineTo(-2, -32);
+    ctx.quadraticCurveTo(4, -38, 10, -32);
+    ctx.quadraticCurveTo(14, -24, 9, -6);
+    ctx.lineTo(28, -6);
+    ctx.quadraticCurveTo(38, -6, 36, 6);
+    ctx.lineTo(31, 26);
+    ctx.quadraticCurveTo(28, 34, 18, 34);
+    ctx.lineTo(-14, 34);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawBellIcon(cx, cy, s, angleRad, color) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angleRad);
+    ctx.scale(s, s);
+
+    ctx.fillStyle = color;
+    ctx.shadowColor = "rgba(255, 184, 0, 0.72)";
+    ctx.shadowBlur = 18;
+
+    // Top ring
+    ctx.beginPath();
+    ctx.arc(0, -24, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Bell dome
+    ctx.beginPath();
+    ctx.moveTo(0, -20);
+    ctx.bezierCurveTo(15, -20, 18, -4, 18, 6);
+    ctx.lineTo(24, 16);
+    ctx.lineTo(-24, 16);
+    ctx.lineTo(-18, 6);
+    ctx.bezierCurveTo(-18, -4, -15, -20, 0, -20);
     ctx.closePath();
     ctx.fill();
 
-    // Right ear
+    // Clapper
     ctx.beginPath();
-    ctx.moveTo(r * 0.44, -r * 0.22);
-    ctx.lineTo(r * 0.50, -r * 0.62);
-    ctx.lineTo(r * 0.14, -r * 0.42);
-    ctx.closePath();
+    ctx.arc(0, 21, 6.2, 0, Math.PI * 2);
     ctx.fill();
 
-    // Friendly inner face cutout visor
-    ctx.fillStyle = COLORS.white;
-    rr(ctx, -r * 0.38, -r * 0.20, r * 0.76, r * 0.34, r * 0.17);
-    ctx.fill();
-
-    // Glowing cyan eyes
-    ctx.fillStyle = "#0F141D";
-    ctx.beginPath();
-    ctx.ellipse(-r * 0.16, -r * 0.03, r * 0.075, r * 0.105, 0, 0, Math.PI * 2);
-    ctx.ellipse(r * 0.16, -r * 0.03, r * 0.075, r * 0.105, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = COLORS.cyan;
-    ctx.beginPath();
-    ctx.arc(-r * 0.14, -r * 0.06, r * 0.028, 0, Math.PI * 2);
-    ctx.arc(r * 0.18, -r * 0.06, r * 0.028, 0, Math.PI * 2);
-    ctx.fill();
-
+    ctx.shadowBlur = 0;
     ctx.restore();
   }
 
   function drawPhase3(t) {
     if (t < 5.15) return;
 
-    const enterP = invLerp(5.22, 5.75, t);
-    const scale = easeOutBack(enterP, 1.55);
-    const bob = Math.sin((t - 5.2) * 2.6) * 5;
-    const cx = 785;
-    const cy = 352 + bob;
+    // Header cue
+    const headAlpha = invLerp(5.18, 5.52, t);
+    ctx.save();
+    ctx.globalAlpha = headAlpha;
+    ctx.font = "800 32px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#E8F6FF";
+    ctx.fillText("SUPPORT THE CHANNEL", 760, 198);
+    ctx.restore();
 
-    // Expanding transformation halo ring
-    const ringP = invLerp(5.22, 6.05, t);
-    if (ringP > 0 && ringP < 1) {
+    // ---------- LIKE CARD (Left side of CTA pair) ----------
+    const likeEnter = easeOutBack(invLerp(5.20, 5.64, t), 1.6);
+    const liked = t >= 6.00;
+    const likeClickBounce =
+      t >= 6.00 && t <= 6.45
+        ? 1 + 0.16 * Math.sin(invLerp(6.00, 6.45, t) * Math.PI)
+        : 1.0;
+    const likeFlash = t >= 6.00 && t <= 6.38 ? 1 - invLerp(6.00, 6.38, t) : 0;
+
+    const lx = 595;
+    const ly = 355 + Math.sin(t * 2.8) * 4;
+
+    // Like pulse ring at 6.0s
+    const likeRingP = invLerp(6.00, 6.62, t);
+    if (likeRingP > 0 && likeRingP < 1) {
       ctx.save();
       ctx.strokeStyle = COLORS.cyan;
-      ctx.globalAlpha = (1 - ringP) * 0.75;
-      ctx.lineWidth = lerp(9, 1.5, ringP);
-      ctx.beginPath();
-      ctx.arc(cx, 352, lerp(65, 315, easeOutCubic(ringP)), 0, Math.PI * 2);
+      ctx.globalAlpha = (1 - likeRingP) * 0.8;
+      ctx.lineWidth = lerp(8, 1.5, likeRingP);
+      rr(
+        ctx,
+        lx - lerp(120, 175, easeOutCubic(likeRingP)),
+        ly - lerp(95, 145, easeOutCubic(likeRingP)),
+        lerp(240, 350, easeOutCubic(likeRingP)),
+        lerp(190, 290, easeOutCubic(likeRingP)),
+        32
+      );
       ctx.stroke();
       ctx.restore();
     }
 
     ctx.save();
-    ctx.translate(cx, cy);
-    ctx.scale(scale, scale);
+    ctx.translate(lx, ly);
+    ctx.scale(likeEnter * likeClickBounce, likeEnter * likeClickBounce);
 
-    const cw = 540;
-    const ch = 310;
+    const lw = 248;
+    const lh = 204;
 
-    // Card glow & shell
-    ctx.shadowColor = "rgba(0, 240, 255, 0.42)";
-    ctx.shadowBlur = 42;
-    const bgGrad = ctx.createLinearGradient(-cw / 2, -ch / 2, cw / 2, ch / 2);
-    bgGrad.addColorStop(0, "#151C28");
-    bgGrad.addColorStop(1, "#0C1018");
-    ctx.fillStyle = bgGrad;
-    rr(ctx, -cw / 2, -ch / 2, cw, ch, 28);
+    // Card background (flashes bright cyan/blue on click)
+    ctx.shadowColor = liked ? "rgba(0, 240, 255, 0.72)" : "rgba(0, 240, 255, 0.34)";
+    ctx.shadowBlur = liked ? 38 : 24;
+
+    if (liked) {
+      const lGrad = ctx.createLinearGradient(-lw / 2, -lh / 2, lw / 2, lh / 2);
+      lGrad.addColorStop(0, "#00F0FF");
+      lGrad.addColorStop(1, "#008CFF");
+      ctx.fillStyle = lGrad;
+    } else {
+      ctx.fillStyle = COLORS.cardBg;
+    }
+    rr(ctx, -lw / 2, -lh / 2, lw, lh, 24);
     ctx.fill();
     ctx.shadowBlur = 0;
 
-    // Gradient neon border
-    const borderGrad = ctx.createLinearGradient(-cw / 2, -ch / 2, cw / 2, ch / 2);
-    borderGrad.addColorStop(0, COLORS.cyan);
-    borderGrad.addColorStop(0.55, "#8EF9FF");
-    borderGrad.addColorStop(1, COLORS.emerald);
-    ctx.strokeStyle = borderGrad;
-    ctx.lineWidth = 3.2;
-    rr(ctx, -cw / 2, -ch / 2, cw, ch, 28);
-    ctx.stroke();
-
-    // Diagonal light sheen sweep
-    const sheenP = invLerp(5.8, 6.75, t);
-    if (sheenP > 0 && sheenP < 1) {
+    // White flash overlay at moment of click
+    if (likeFlash > 0.01) {
       ctx.save();
-      rr(ctx, -cw / 2 + 2, -ch / 2 + 2, cw - 4, ch - 4, 26);
-      ctx.clip();
-      const sx = lerp(-cw * 0.9, cw * 0.9, sheenP);
-      const sg = ctx.createLinearGradient(sx - 60, -ch / 2, sx + 60, ch / 2);
-      sg.addColorStop(0, "rgba(255,255,255,0)");
-      sg.addColorStop(0.5, "rgba(255,255,255,0.14)");
-      sg.addColorStop(1, "rgba(255,255,255,0)");
-      ctx.fillStyle = sg;
-      ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
+      ctx.globalAlpha = likeFlash * 0.55;
+      ctx.fillStyle = "#FFFFFF";
+      rr(ctx, -lw / 2, -lh / 2, lw, lh, 24);
+      ctx.fill();
       ctx.restore();
     }
 
-    // Subtle glowing ring behind Octocat
-    ctx.save();
-    ctx.strokeStyle = "rgba(0, 240, 255, 0.32)";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(0, -68, 62 + Math.sin(t * 4) * 3, 0, Math.PI * 2);
+    ctx.strokeStyle = liked ? "#FFFFFF" : COLORS.cyan;
+    ctx.lineWidth = liked ? 3.5 : 2.6;
+    rr(ctx, -lw / 2, -lh / 2, lw, lh, 24);
     ctx.stroke();
-    ctx.restore();
 
-    // Octocat-style icon
-    drawOctocatIcon(0, -68, 50);
+    // Thumbs-up icon
+    drawThumbsUpIcon(0, -24, 1.08, liked ? "#061420" : COLORS.cyan);
 
-    // Bold white text "GitHub.com"
-    ctx.font = "900 58px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    // Label: "LIKE" / "LIKED!"
+    ctx.font = "900 32px system-ui, -apple-system, 'Segoe UI', sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.shadowColor = "rgba(255,255,255,0.22)";
-    ctx.shadowBlur = 14;
-    ctx.fillStyle = COLORS.white;
-    ctx.fillText("GitHub.com", 0, 28);
+    ctx.fillStyle = liked ? "#061420" : COLORS.white;
+    ctx.fillText(liked ? "LIKED! ✓" : "LIKE", 0, 56);
+    ctx.restore();
+
+    drawBurst(likeBurst, invLerp(6.00, 6.65, t));
+
+    // ---------- SUBSCRIBE CARD (Right side of CTA pair) ----------
+    const subEnter = easeOutBack(invLerp(5.38, 5.82, t), 1.6);
+    const subscribed = t >= 7.00;
+    const subBounce =
+      t >= 7.00 && t <= 7.48
+        ? 1 + 0.14 * Math.sin(invLerp(7.00, 7.48, t) * Math.PI)
+        : 1.0;
+
+    const sx = 925;
+    const sy = 355 + Math.sin(t * 2.8 + 1.1) * 4;
+
+    // Subscribe burst ring at 7.0s
+    const subRingP = invLerp(7.00, 7.62, t);
+    if (subRingP > 0 && subRingP < 1) {
+      ctx.save();
+      ctx.strokeStyle = COLORS.amber;
+      ctx.globalAlpha = (1 - subRingP) * 0.78;
+      ctx.lineWidth = lerp(8, 1.5, subRingP);
+      rr(
+        ctx,
+        sx - lerp(155, 220, easeOutCubic(subRingP)),
+        sy - lerp(95, 145, easeOutCubic(subRingP)),
+        lerp(310, 440, easeOutCubic(subRingP)),
+        lerp(190, 290, easeOutCubic(subRingP)),
+        32
+      );
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    ctx.save();
+    ctx.translate(sx, sy);
+    ctx.scale(subEnter * subBounce, subEnter * subBounce);
+
+    const sw = 330;
+    const sh = 204;
+
+    // Card backing
+    ctx.shadowColor = subscribed ? "rgba(255, 184, 0, 0.35)" : "rgba(255, 0, 51, 0.42)";
+    ctx.shadowBlur = 28;
+    ctx.fillStyle = COLORS.cardBg;
+    rr(ctx, -sw / 2, -sh / 2, sw, sh, 24);
+    ctx.fill();
     ctx.shadowBlur = 0;
 
-    // Emerald-green pill: "✓ Free Code Storage"
-    const pillIn = easeOutBack(invLerp(5.88, 6.32, t), 1.7);
-    if (pillIn > 0.01) {
-      ctx.save();
-      ctx.translate(0, 96);
-      ctx.scale(pillIn, pillIn);
+    ctx.strokeStyle = subscribed ? "rgba(255, 184, 0, 0.72)" : "rgba(255, 0, 51, 0.72)";
+    ctx.lineWidth = 2.6;
+    rr(ctx, -sw / 2, -sh / 2, sw, sh, 24);
+    ctx.stroke();
 
-      const pw = 296;
-      const ph = 48;
-      ctx.shadowColor = "rgba(0, 230, 118, 0.5)";
+    // Subtitle label above pill
+    ctx.font = "700 15px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = subscribed ? COLORS.emerald : COLORS.muted;
+    ctx.fillText(subscribed ? "THANKS FOR JOINING!" : "JOIN THE JOURNEY", 0, -56);
+
+    // Pill button: YouTube-red "SUBSCRIBE" -> dark gray "✓ SUBSCRIBED"
+    const btnW = subscribed ? 228 : 254;
+    const btnH = 66;
+    const btnX = subscribed ? -28 : 0;
+    const btnY = 18;
+
+    ctx.save();
+    ctx.translate(btnX, btnY);
+    if (!subscribed) {
+      ctx.shadowColor = "rgba(255, 0, 51, 0.65)";
       ctx.shadowBlur = 22;
-      ctx.fillStyle = COLORS.emerald;
-      rr(ctx, -pw / 2, -ph / 2, pw, ph, 24);
-      ctx.fill();
-      ctx.shadowBlur = 0;
+      ctx.fillStyle = COLORS.ytred;
+    } else {
+      ctx.fillStyle = COLORS.subDark;
+    }
+    rr(ctx, -btnW / 2, -btnH / 2, btnW, btnH, 33);
+    ctx.fill();
+    ctx.shadowBlur = 0;
 
-      ctx.font = "800 22px system-ui, -apple-system, 'Segoe UI', sans-serif";
-      ctx.fillStyle = "#041A0E";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("✓ Free Code Storage", 0, 1);
-      ctx.restore();
+    ctx.strokeStyle = subscribed ? "rgba(255,255,255,0.22)" : "rgba(255,180,195,0.5)";
+    ctx.lineWidth = 1.8;
+    rr(ctx, -btnW / 2, -btnH / 2, btnW, btnH, 33);
+    ctx.stroke();
+
+    ctx.font = "900 26px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    ctx.fillStyle = COLORS.white;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(subscribed ? "✓ SUBSCRIBED" : "SUBSCRIBE", 0, 1);
+    ctx.restore();
+
+    // Ringing golden bell icon beside subscribed pill
+    if (subscribed) {
+      const bellT = t - 7.00;
+      const bellPop = easeOutBack(invLerp(7.00, 7.28, t), 1.8);
+      const decay = Math.exp(-bellT * 2.1);
+      const ringAngle = Math.sin(bellT * 28.0) * 0.48 * decay;
+      const bx = 122;
+      const by = 18;
+
+      // Animated sound arcs around bell
+      if (bellT < 1.2) {
+        ctx.save();
+        ctx.strokeStyle = COLORS.amber;
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = "round";
+        ctx.globalAlpha = (1 - bellT / 1.2) * 0.85;
+        ctx.beginPath();
+        ctx.arc(bx, by - 2, 32, -0.5, 0.5);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(bx, by - 2, 32, Math.PI - 0.5, Math.PI + 0.5);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      drawBellIcon(bx, by - 2, 0.82 * bellPop, ringAngle, COLORS.amber);
     }
 
     ctx.restore();
 
-    drawBurst(revealBurst, invLerp(5.30, 6.20, t));
+    drawBurst(subBurst, invLerp(7.00, 7.68, t));
   }
 
   // ==================== CHARACTER MASCOT (BOTTOM-LEFT) ====================
@@ -1360,22 +1301,19 @@
     mctx.clearRect(0, 0, mascotBuf.width, mascotBuf.height);
 
     const bob = Math.sin(t * 2.8) * 5.5;
-    // Blink periodically around every 3.4s
     const blinkCycle = t % 3.4;
     const isBlinking = blinkCycle > 3.18 && blinkCycle < 3.34;
-    // Pointing arm angle responds subtly to phases
-    const pointBoost = t < 2.2 ? -0.08 : t < 5.2 ? 0.02 : -0.14;
-    const armBounce = Math.sin(t * 5.2) * 0.045;
+    const pointBoost = t < 2.8 ? -0.10 : t < 5.2 ? 0.02 : -0.05;
+    const armBounce = Math.sin(t * 5.4) * 0.045;
 
     mctx.save();
     mctx.translate(185, 232 + bob);
 
-    // --- BACK / POINTING RIGHT ARM (pointing toward center-right cards) ---
+    // Pointing right arm
     mctx.save();
     mctx.translate(58, 72);
     mctx.rotate(-0.34 + pointBoost + armBounce);
 
-    // Black sleeve
     mctx.fillStyle = "#161B24";
     mctx.strokeStyle = "#2A3446";
     mctx.lineWidth = 2.5;
@@ -1383,27 +1321,23 @@
     mctx.fill();
     mctx.stroke();
 
-    // Forearm skin
     mctx.fillStyle = "#F1C29B";
     rr(mctx, 36, -13, 62, 26, 13);
     mctx.fill();
 
-    // Hand + pointing index finger
-    mctx.fillStyle = "#F1C29B";
     mctx.beginPath();
     mctx.arc(98, 0, 15, 0, Math.PI * 2);
     mctx.fill();
-    // Index finger pointing right
     rr(mctx, 98, -8, 30, 12, 6);
     mctx.fill();
-    // Subtle cyan pointer glow tip
+
     mctx.fillStyle = "rgba(0, 240, 255, 0.25)";
     mctx.beginPath();
     mctx.arc(128, -2, 8 + Math.sin(t * 7) * 2, 0, Math.PI * 2);
     mctx.fill();
     mctx.restore();
 
-    // --- TORSO (Black t-shirt) ---
+    // Torso (Black t-shirt)
     mctx.fillStyle = "#131820";
     mctx.strokeStyle = "#283244";
     mctx.lineWidth = 2.5;
@@ -1418,7 +1352,6 @@
     mctx.fill();
     mctx.stroke();
 
-    // Subtle collar curve
     mctx.strokeStyle = "#2F3A4D";
     mctx.lineWidth = 3;
     mctx.beginPath();
@@ -1437,41 +1370,38 @@
     mctx.restore();
 
     // Left resting arm
-    mctx.save();
     mctx.fillStyle = "#161B24";
     mctx.strokeStyle = "#2A3446";
     mctx.lineWidth = 2;
     rr(mctx, -90, 74, 34, 96, 16);
     mctx.fill();
     mctx.stroke();
-    mctx.restore();
 
-    // --- NECK ---
+    // Neck & Ears
     mctx.fillStyle = "#E4B088";
     rr(mctx, -18, 20, 36, 38, 12);
     mctx.fill();
 
-    // --- EARS ---
     mctx.fillStyle = "#E8B68F";
     mctx.beginPath();
     mctx.ellipse(-66, -24, 14, 19, -0.1, 0, Math.PI * 2);
     mctx.ellipse(66, -24, 14, 19, 0.1, 0, Math.PI * 2);
     mctx.fill();
 
-    // --- HEAD ---
+    // Head
     mctx.fillStyle = "#F3C6A0";
     mctx.beginPath();
     mctx.ellipse(0, -34, 65, 72, 0, 0, Math.PI * 2);
     mctx.fill();
 
-    // Soft blush cheeks
+    // Cheeks
     mctx.fillStyle = "rgba(255, 118, 130, 0.24)";
     mctx.beginPath();
     mctx.ellipse(-34, -12, 12, 7, 0, 0, Math.PI * 2);
     mctx.ellipse(34, -12, 12, 7, 0, 0, Math.PI * 2);
     mctx.fill();
 
-    // --- MESSY DARK HAIR ---
+    // Messy dark hair
     mctx.fillStyle = "#1A1F2B";
     mctx.beginPath();
     mctx.moveTo(-66, -34);
@@ -1479,7 +1409,6 @@
     mctx.quadraticCurveTo(-18, -132, 6, -116);
     mctx.quadraticCurveTo(36, -134, 52, -104);
     mctx.quadraticCurveTo(80, -86, 66, -32);
-    // Front messy bangs
     mctx.quadraticCurveTo(54, -64, 34, -56);
     mctx.quadraticCurveTo(22, -72, 4, -54);
     mctx.quadraticCurveTo(-12, -70, -28, -54);
@@ -1487,7 +1416,6 @@
     mctx.closePath();
     mctx.fill();
 
-    // Hair cyan rim highlight
     mctx.strokeStyle = "rgba(0, 240, 255, 0.55)";
     mctx.lineWidth = 2.6;
     mctx.lineCap = "round";
@@ -1496,11 +1424,11 @@
     mctx.quadraticCurveTo(-6, -116, 18, -106);
     mctx.stroke();
 
-    // --- EYEBROWS ---
+    // Eyebrows
     mctx.strokeStyle = "#1A1F2B";
     mctx.lineWidth = 4.5;
     mctx.lineCap = "round";
-    const browLift = mouthOpen * 3.5;
+    const browLift = mouthOpen * 3.5 + (t < 2.6 ? 2.5 : 0);
     mctx.beginPath();
     mctx.moveTo(-34, -46 - browLift);
     mctx.quadraticCurveTo(-22, -52 - browLift, -12, -46 - browLift);
@@ -1508,7 +1436,7 @@
     mctx.quadraticCurveTo(22, -52 - browLift, 34, -46 - browLift);
     mctx.stroke();
 
-    // --- EYES ---
+    // Eyes
     if (isBlinking) {
       mctx.strokeStyle = "#181D27";
       mctx.lineWidth = 4;
@@ -1523,13 +1451,11 @@
         mctx.ellipse(ex, -26, 10.5, 11.5, 0, 0, Math.PI * 2);
         mctx.fill();
 
-        // Pupil looking slightly toward center-right cards
         mctx.fillStyle = "#121722";
         mctx.beginPath();
         mctx.arc(ex + 2.5, -25.5, 6, 0, Math.PI * 2);
         mctx.fill();
 
-        // Eye sparkle
         mctx.fillStyle = "#FFFFFF";
         mctx.beginPath();
         mctx.arc(ex + 4.5, -28.5, 2.2, 0, Math.PI * 2);
@@ -1546,7 +1472,7 @@
     mctx.quadraticCurveTo(7, -8, 2, -4);
     mctx.stroke();
 
-    // --- TALKING LIP-SYNC MOUTH ---
+    // Talking lip-sync mouth
     mctx.save();
     mctx.translate(0, 12);
     if (mouthOpen > 0.08) {
@@ -1557,24 +1483,20 @@
       mctx.ellipse(0, 0, mw, mh, 0, 0, Math.PI * 2);
       mctx.fill();
 
-      // Upper teeth
       mctx.fillStyle = "#FFFFFF";
-      mctx.beginPath();
       rr(ctx, -mw * 0.62, -mh * 0.85, mw * 1.24, Math.min(5.5, mh * 0.52), 2.5);
       mctx.fill();
 
-      // Tongue
       mctx.fillStyle = "#FF6B7F";
       mctx.beginPath();
       mctx.ellipse(0, mh * 0.55, mw * 0.52, mh * 0.36, 0, Math.PI, Math.PI * 2, false);
       mctx.fill();
     } else {
-      // Friendly confident smile
       mctx.strokeStyle = "#4A2220";
       mctx.lineWidth = 3.5;
       mctx.lineCap = "round";
       mctx.beginPath();
-      mctx.arc(0, -5, 16, 0.22 * Math.PI, 0.78 * Math.PI);
+      mctx.arc(0, -5, 16, 0.2 * Math.PI, 0.8 * Math.PI);
       mctx.stroke();
     }
     mctx.restore();
@@ -1583,12 +1505,10 @@
   }
 
   function drawMascotWithDieCutOutline(t) {
-    // Slide mascot in smoothly during first 0.5s
     const slideIn = easeOutBack(invLerp(0.0, 0.55, t), 1.3);
     const mouthOpen = getMouthOpen(t);
     drawMascotToBuffer(t, mouthOpen);
 
-    // Build solid white silhouette mask in maskBuf
     kctx.clearRect(0, 0, maskBuf.width, maskBuf.height);
     kctx.globalCompositeOperation = "source-over";
     kctx.drawImage(mascotBuf, 0, 0);
@@ -1597,11 +1517,10 @@
     kctx.fillRect(0, 0, maskBuf.width, maskBuf.height);
     kctx.globalCompositeOperation = "source-over";
 
-    const dx = lerp(-240, 26, slideIn);
+    const dx = lerp(-240, 22, slideIn);
     const dy = H - 418;
 
     ctx.save();
-    // Soft white die-cut glow aura
     ctx.shadowColor = "rgba(255, 255, 255, 0.72)";
     ctx.shadowBlur = 18;
     const thickness = 6;
@@ -1611,13 +1530,11 @@
       ctx.drawImage(maskBuf, dx + Math.cos(a) * thickness, dy + Math.sin(a) * thickness);
     }
     ctx.shadowBlur = 0;
-
-    // Draw crisp mascot artwork on top
     ctx.drawImage(mascotBuf, dx, dy);
     ctx.restore();
   }
 
-  // ==================== SUBTLE CAPTION & PROGRESS BAR ====================
+  // ==================== CAPTIONS & PROGRESS BAR ====================
   function drawCaption(t) {
     const active = CAPTIONS.find((c) => t >= c.start && t <= c.end);
     if (!active) return;
@@ -1627,11 +1544,11 @@
 
     ctx.save();
     ctx.globalAlpha = alpha;
-    ctx.font = "600 20px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    ctx.font = "600 19px system-ui, -apple-system, 'Segoe UI', sans-serif";
     const textW = ctx.measureText(active.text).width;
     const pw = Math.min(820, textW + 44);
     const ph = 42;
-    const cx = 770;
+    const cx = 765;
     const cy = H - 54;
 
     ctx.fillStyle = "rgba(9, 12, 18, 0.82)";
@@ -1655,28 +1572,28 @@
     ctx.fillRect(0, H - 5, W, 5);
     const grad = ctx.createLinearGradient(0, 0, W, 0);
     grad.addColorStop(0, COLORS.amber);
-    grad.addColorStop(0.5, COLORS.cyan);
-    grad.addColorStop(1, COLORS.emerald);
+    grad.addColorStop(0.38, COLORS.emerald);
+    grad.addColorStop(0.72, COLORS.cyan);
+    grad.addColorStop(1, COLORS.ytred);
     ctx.fillStyle = grad;
     ctx.fillRect(0, H - 5, W * pct, 5);
     ctx.restore();
   }
 
-  // ==================== MAIN RENDER FRAME ====================
+  // ==================== RENDER FRAME ====================
   function renderFrame(t) {
-    // Subtle micro camera shake on STEP 2 slam impact
     let shakeX = 0;
     let shakeY = 0;
     if (t >= 0.14 && t <= 0.36) {
       const sp = 1 - invLerp(0.14, 0.36, t);
-      shakeX = Math.sin(t * 140) * 6.5 * sp;
-      shakeY = Math.cos(t * 175) * 4.5 * sp;
+      shakeX = Math.sin(t * 140) * 6 * sp;
+      shakeY = Math.cos(t * 175) * 4 * sp;
     }
 
     ctx.save();
     ctx.translate(shakeX, shakeY);
     drawBackground(t);
-    drawTopStepBadge(t);
+    drawTopBadge(t);
     drawPhase1(t);
     drawPhase2(t);
     drawPhase3(t);
@@ -1694,7 +1611,7 @@
     metaPill.textContent = `1280×720 • ${FPS} FPS • ${duration.toFixed(1)}s`;
   }
 
-  // ==================== PLAYBACK LOOP ====================
+  // ==================== PLAYBACK ENGINE ====================
   function checkSfxTriggers(prevT, nowT) {
     for (const ev of SFX_EVENTS) {
       const key = `${ev.time}_${ev.type}`;
@@ -1767,14 +1684,14 @@
     rafId = requestAnimationFrame(tick);
   }
 
-  // ==================== MP4 RECORDING & DOWNLOAD ====================
+  // ==================== DIRECT MP4 EXPORT ====================
   function startMp4Export() {
     if (isRecording) return;
 
     activeMimeType = detectSupportedMp4Mime();
     if (!activeMimeType) {
       showNotice(
-        "Direct MP4 download is not supported by this browser's MediaRecorder. Use an updated Chrome, Edge, or Safari browser to export step2-github.mp4 without falling back to .webm.",
+        "Direct MP4 download is not supported by this browser's MediaRecorder. Use an updated Chrome, Edge, or Safari browser to export step2-complete-cta.mp4 without falling back to .webm.",
         "err"
       );
       return;
@@ -1784,7 +1701,6 @@
     stopPlayback();
     clearNotice();
 
-    // Capture canvas video stream at 30 FPS
     let canvasStream;
     try {
       canvasStream = canvas.captureStream(FPS);
@@ -1793,12 +1709,11 @@
       return;
     }
 
-    // Merge video + Web Audio destination tracks
-    const combinedTracks = [...canvasStream.getVideoTracks()];
+    const tracks = [...canvasStream.getVideoTracks()];
     if (mediaDest && mediaDest.stream) {
-      combinedTracks.push(...mediaDest.stream.getAudioTracks());
+      tracks.push(...mediaDest.stream.getAudioTracks());
     }
-    const mixedStream = new MediaStream(combinedTracks);
+    const mixedStream = new MediaStream(tracks);
 
     recordedChunks = [];
     const options = {
@@ -1842,7 +1757,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "step2-github.mp4";
+      a.download = "step2-complete-cta.mp4";
       document.body.appendChild(a);
       a.click();
       setTimeout(() => {
@@ -1856,23 +1771,22 @@
       downloadBtn.textContent = "⬇ DOWNLOAD MP4";
       playBtn.disabled = false;
       showNotice(
-        `Saved step2-github.mp4 (${(blob.size / (1024 * 1024)).toFixed(2)} MB • ${activeMimeType})`,
+        `Saved step2-complete-cta.mp4 (${(blob.size / (1024 * 1024)).toFixed(2)} MB • ${activeMimeType})`,
         "ok"
       );
     };
 
     recorder.start(100);
     startPlayback(true, () => {
-      // Allow a brief tail so final chime finishes cleanly
       setTimeout(() => {
         if (recorder && recorder.state !== "inactive") {
           recorder.stop();
         }
-      }, 240);
+      }, 260);
     });
   }
 
-  // ==================== EVENT LISTENERS ====================
+  // ==================== EVENTS ====================
   playBtn.addEventListener("click", () => {
     if (isRecording) return;
     if (isPlaying) {
@@ -1918,9 +1832,9 @@
     }
   });
 
-  // Initial poster frame render (Phase 1 hero moment at 0.9s, or start at 0)
+  // Initial crisp preview frame (celebration moment)
   currentTime = 0.0;
-  renderFrame(0.95); // crisp preview frame before hitting PLAY
+  renderFrame(1.1);
   updateUI();
 })();
 </script>
