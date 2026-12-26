@@ -1,325 +1,1928 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Step 1 Complete - Motion Scene</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Step 2 — Store Code on GitHub.com (Motion Graphics)</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#0B0D10;color:#fff;font-family:system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px}
-canvas{width:100%;max-width:1280px;aspect-ratio:16/9;border:1px solid #1d3a42;border-radius:10px}
-.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-button,label,a{font:700 15px system-ui,sans-serif;padding:13px 18px;border-radius:9px;border:1px solid #00F0FF;background:#10151b;color:#00F0FF;cursor:pointer;text-decoration:none}
-#play{background:#00F0FF;color:#0B0D10}
-#dl{background:#FFB800;border-color:#FFB800;color:#0B0D10}
-button:disabled,.off{opacity:.4;pointer-events:none}
-#status{font-size:14px;color:#9fb3bd;text-align:center}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #07090C;
+    --panel: #10141B;
+    --border: rgba(0, 240, 255, 0.22);
+    --cyan: #00F0FF;
+    --amber: #FFB800;
+    --emerald: #00E676;
+    --text: #F2F7FA;
+    --muted: #8FA3B5;
+  }
+  html, body {
+    min-height: 100%;
+    background: radial-gradient(circle at 50% 0%, #101824 0%, var(--bg) 62%);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .studio {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 0 2px;
+  }
+  .title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+  }
+  .title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #DCE8F2;
+  }
+  .meta-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    color: var(--cyan);
+    background: rgba(0, 240, 255, 0.08);
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0B0D10;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(0, 240, 255, 0.08);
+  }
+  canvas#scene {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: manipulation;
+  }
+  .scrubber-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+  .time-label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    min-width: 84px;
+    text-align: center;
+    user-select: none;
+  }
+  input[type="range"]#scrubber {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]#scrubber::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+    border: 2px solid #0B0D10;
+    cursor: pointer;
+  }
+  input[type="range"]#scrubber::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+    border: 2px solid #0B0D10;
+    cursor: pointer;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  button, .file-btn {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #141A23;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 11px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:hover:not(:disabled), .file-btn:hover {
+    transform: translateY(-1px);
+    border-color: rgba(0, 240, 255, 0.5);
+    background: #18202B;
+  }
+  button:active:not(:disabled), .file-btn:active {
+    transform: translateY(0);
+  }
+  button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-play {
+    background: linear-gradient(135deg, #00D9EB, #0098FF);
+    color: #061018;
+    border-color: transparent;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.28);
+    min-width: 116px;
+  }
+  .btn-play:hover:not(:disabled) {
+    background: linear-gradient(135deg, #33F3FF, #1FA6FF);
+    box-shadow: 0 0 26px rgba(0, 240, 255, 0.45);
+  }
+  .btn-play.is-playing {
+    background: linear-gradient(135deg, #FFB800, #FF7A00);
+    color: #140D00;
+    box-shadow: 0 0 20px rgba(255, 184, 0, 0.3);
+  }
+  .btn-download {
+    background: linear-gradient(135deg, #00E676, #00B862);
+    color: #04170C;
+    border-color: transparent;
+    box-shadow: 0 0 20px rgba(0, 230, 118, 0.25);
+    min-width: 170px;
+  }
+  .btn-download:hover:not(:disabled) {
+    background: linear-gradient(135deg, #2FF392, #00CC6D);
+    box-shadow: 0 0 26px rgba(0, 230, 118, 0.42);
+  }
+  .btn-download.is-recording {
+    background: linear-gradient(135deg, #FF4D6A, #D91E43);
+    color: #FFF;
+    box-shadow: 0 0 24px rgba(255, 77, 106, 0.45);
+  }
+  .btn-sfx.is-on {
+    border-color: rgba(0, 240, 255, 0.45);
+    color: var(--cyan);
+  }
+  .btn-sfx.is-off {
+    color: var(--muted);
+  }
+  input[type="file"]#voInput {
+    display: none;
+  }
+  .notice {
+    display: none;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    border: 1px solid rgba(255, 184, 0, 0.4);
+    background: rgba(255, 184, 0, 0.09);
+    color: #FFE49B;
+  }
+  .notice.show {
+    display: block;
+  }
+  .notice.ok {
+    border-color: rgba(0, 230, 118, 0.35);
+    background: rgba(0, 230, 118, 0.08);
+    color: #B9FFD9;
+  }
+  .notice.err {
+    border-color: rgba(255, 82, 112, 0.42);
+    background: rgba(255, 82, 112, 0.1);
+    color: #FFD1D9;
+  }
+  .vo-badge {
+    font-size: 12px;
+    color: var(--emerald);
+    text-align: center;
+    min-height: 18px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  @media (max-width: 640px) {
+    body { padding: 10px; }
+    button, .file-btn { padding: 10px 14px; font-size: 12px; width: calc(50% - 5px); }
+    .btn-download { width: 100%; }
+  }
 </style>
 </head>
 <body>
-<canvas id="c" width="1280" height="720"></canvas>
-<div class="bar">
-  <label id="voLabel">🎙 Load Voiceover MP3<input id="vo" type="file" accept="audio/*" hidden></label>
-  <button id="play">▶ PLAY</button>
-  <button id="dl">⬇ DOWNLOAD VIDEO</button>
-  <button id="sfx">SFX: ON</button>
+<div class="studio">
+  <div class="header">
+    <div class="title-wrap">
+      <span class="dot"></span>
+      <span class="title">Step 2 &mdash; GitHub.com Motion Scene</span>
+    </div>
+    <span class="meta-pill" id="metaPill">1280&times;720 &bull; 30 FPS &bull; 8.0s</span>
+  </div>
+
+  <div class="stage-wrap">
+    <canvas id="scene" width="1280" height="720"></canvas>
+  </div>
+
+  <div class="scrubber-row">
+    <span class="time-label" id="timeLabel">0.00 / 8.00s</span>
+    <input type="range" id="scrubber" min="0" max="8" step="0.01" value="0" aria-label="Timeline scrubber" />
+  </div>
+
+  <div class="controls">
+    <label class="file-btn" for="voInput">Load Voiceover MP3</label>
+    <input type="file" id="voInput" accept="audio/mpeg,audio/mp3,audio/*" />
+    <button type="button" class="btn-play" id="playBtn">&#9654; PLAY</button>
+    <button type="button" class="btn-download" id="downloadBtn">&#11015; DOWNLOAD MP4</button>
+    <button type="button" class="btn-sfx is-on" id="sfxBtn">SFX: ON</button>
+  </div>
+
+  <div class="vo-badge" id="voBadge"></div>
+  <div class="notice" id="noticeBox"></div>
 </div>
-<div id="status">Ready. Tap PLAY to preview.</div>
-<a id="save" hidden>Save step1-complete.webm</a>
+
 <script>
-const $=id=>document.getElementById(id);
-const cv=$('c'),g=cv.getContext('2d');
-const W=1280,H=720,DUR=8,CYAN='#00F0FF',GOLD='#FFB800',GREEN='#00E676';
-const SANS='system-ui,Roboto,sans-serif',MONO='ui-monospace,Menlo,monospace';
-let ac,sfxGain,voGain,analyser,wave,dest,voBuf=null,sfxOn=true;
-let nodes=[],playing=false,busy=false,start=0,rec=null,url='';
+(() => {
+  "use strict";
 
-/* ---------- audio ---------- */
-async function initAudio(){
-  if(!ac){
-    ac=new (window.AudioContext||window.webkitAudioContext)();
-    dest=ac.createMediaStreamDestination();
-    sfxGain=ac.createGain();voGain=ac.createGain();
-    analyser=ac.createAnalyser();analyser.fftSize=256;
-    wave=new Uint8Array(analyser.fftSize);
-    voGain.connect(analyser);
-    [sfxGain,voGain].forEach(n=>{n.connect(ac.destination);n.connect(dest)});
-    sfxGain.gain.value=sfxOn?1:0;
-  }
-  await ac.resume();
-}
-function tone(at,f1,f2,len,vol,type='sine'){
-  const o=ac.createOscillator(),a=ac.createGain();
-  o.type=type;
-  o.frequency.setValueAtTime(f1,at);
-  o.frequency.exponentialRampToValueAtTime(f2,at+len);
-  a.gain.setValueAtTime(.0001,at);
-  a.gain.exponentialRampToValueAtTime(vol,at+.012);
-  a.gain.exponentialRampToValueAtTime(.0001,at+len);
-  o.connect(a);a.connect(sfxGain);
-  o.start(at);o.stop(at+len+.05);
-  nodes.push(o);
-}
-function schedule(t0){
-  tone(t0+.15,160,55,.35,.5);              // slam
-  tone(t0+.17,700,1400,.12,.15,'triangle');
-  tone(t0+1.2,300,900,.14,.35);            // pop
-  tone(t0+2.8,1800,700,.05,.25,'square');  // click
-  [988,1319].forEach((f,i)=>tone(t0+2.87+i*.09,f,f,.4,.2)); // chime
-  tone(t0+4.4,250,1000,.18,.4);            // pop
-  [523,659,784,1047,1568].forEach((f,i)=>tone(t0+4.5+i*.08,f,f,.9,.16,'triangle')); // celebration
-  if(voBuf){
-    const s=ac.createBufferSource();s.buffer=voBuf;
-    s.connect(voGain);s.start(t0);s.stop(t0+DUR);nodes.push(s);
-  }
-}
-function stopAll(){nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];}
+  // ==================== CONFIG ====================
+  const W = 1280;
+  const H = 720;
+  const FPS = 30;
+  const BASE_DURATION = 8.0;
 
-/* ---------- helpers ---------- */
-const clamp=v=>Math.max(0,Math.min(1,v));
-const back=p=>{p=clamp(p)-1;return 1+2.7*p*p*p+1.7*p*p};
-const rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
-function box(x,y,w,h,r,fill,stroke,glow){
-  g.beginPath();
-  g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);
-  g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();
-  g.shadowBlur=glow||0;g.shadowColor=stroke||fill;
-  if(fill){g.fillStyle=fill;g.fill()}
-  if(stroke){g.strokeStyle=stroke;g.lineWidth=3;g.stroke()}
-  g.shadowBlur=0;
-}
-function text(s,x,y,size,color,font=SANS,align='center',weight=800){
-  g.font=`${weight} ${size}px ${font}`;g.textAlign=align;g.textBaseline='middle';
-  g.fillStyle=color;g.fillText(s,x,y);
-}
-function dot(x,y,r,color){g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
-function line(pts,color,w){
-  g.strokeStyle=color;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();
-  pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();
-}
-
-/* ---------- scene ---------- */
-function background(t){
-  g.fillStyle='#0B0D10';g.fillRect(0,0,W,H);
-  const off=(t*16)%40;
-  g.lineWidth=1;
-  for(let x=off;x<W;x+=40)line([[x,0],[x,H]],'rgba(0,240,255,.09)',1);
-  for(let y=off;y<H;y+=40)line([[0,y],[W,y]],'rgba(0,240,255,.09)',1);
-  g.shadowBlur=12;
-  for(let i=0;i<45;i++){
-    const x=rnd(i)*W+Math.sin(t+i)*14;
-    const y=((rnd(i+50)*H-t*(12+rnd(i+9)*28))%H+H)%H;
-    const c=i%5==0?GOLD:CYAN;
-    g.shadowColor=c;g.globalAlpha=.3+.4*Math.abs(Math.sin(t*2+i));
-    dot(x,y,1+rnd(i+3)*2.5,c);
-  }
-  g.globalAlpha=1;g.shadowBlur=0;
-}
-function headline(t){
-  const p=clamp((t-.15)/.3);if(!p)return;
-  const s=1+(1-back(p))*1.8;
-  g.save();
-  g.translate(640+(t<.65&&t>.4?Math.sin(t*90)*(.65-t)*30:0),105);
-  g.scale(s,s);g.globalAlpha=clamp(p*3);
-  g.font=`900 76px ${SANS}`;
-  const a='WEBSITE READY! ',b='✓',wa=g.measureText(a).width,x=-(wa+g.measureText(b).width)/2;
-  g.shadowBlur=24;g.shadowColor=GREEN;
-  text(a,x,0,76,'#fff',SANS,'left',900);
-  text(b,x+wa,0,76,GREEN,SANS,'left',900);
-  g.restore();
-}
-function card(t,at,cx,cy,draw){
-  const p=clamp((t-at)/.45);if(!p)return;
-  g.save();g.translate(cx,cy+Math.sin(t*2+cx)*5);
-  const s=Math.max(.01,back(p));g.scale(s,s);g.globalAlpha=clamp(p*2.5);
-  draw();g.restore();
-}
-function codeCard(t){
-  card(t,1.2,235,405,()=>{
-    box(-190,-170,380,340,18,'#11161d',CYAN,22);
-    ['#ff5f57',GOLD,GREEN].forEach((c,i)=>dot(-162+i*22,-142,6,c));
-    text('index.html',170,-142,19,'#9fb3bd',MONO,'right');
-    line([[-190,-116],[190,-116]],'#263540',2);
-    ['<!DOCTYPE html>','<html>','  <body>','    <h1>Hello!</h1>','  </body>','</html>'].forEach((s,i)=>{
-      const n=Math.floor(clamp((t-1.45-i*.13)/.25)*s.length);
-      text(s.slice(0,n),-160,-86+i*30,21,i==3?GOLD:CYAN,MONO,'left',500);
-    });
-    const done=t>=2.8,press=Math.abs(t-2.8)<.12?.93:1;
-    g.translate(0,126);g.scale(press,press);
-    box(-160,-27,320,54,10,done?GREEN:'#1c2732',done?GREEN:CYAN,done?30:6);
-    text(done?'✓ CODE COPIED!':'COPY CODE',0,1,23,done?'#06130b':'#fff');
-  });
-}
-function doneCard(t){
-  card(t,4.4,1045,405,()=>{
-    box(-190,-125,380,250,22,'#1d1707',GOLD,30+Math.sin(t*6)*10);
-    dot(0,-62,34,GOLD);
-    line([[-15,-62],[-4,-50],[17,-75]],'#1d1707',8);
-    text('STEP 1 COMPLETE!',0,15,33,GOLD,SANS,'center',900);
-    text('✓ Next: Preview & Live',0,73,24,GREEN);
-  });
-}
-function confetti(t){
-  const d=t-4.5;if(d<0)return;
-  const col=[CYAN,GOLD,GREEN,'#fff','#ff4f8b'];
-  for(let i=0;i<170;i++){
-    const a=rnd(i)*6.283,v=220+rnd(i+200)*520,k=(1-Math.exp(-2*d))/2;
-    g.save();
-    g.translate(640+Math.cos(a)*v*k,400+Math.sin(a)*v*k-90*k+90*d*d);
-    g.rotate(d*(rnd(i+7)*12-6));g.scale(1,Math.cos(d*8+i));
-    g.globalAlpha=clamp((3.6-d)/1.2);
-    g.fillStyle=col[i%5];g.fillRect(-6,-3.5,12,7);
-    g.restore();
-  }
-}
-function mouthOpen(t){
-  if(playing&&voBuf){
-    analyser.getByteTimeDomainData(wave);
-    let s=0;for(const v of wave)s+=((v-128)/128)**2;
-    return clamp(Math.sqrt(s/wave.length)*6);
-  }
-  const talk=(t>.5&&t<2.6)||(t>3.1&&t<4.3)||(t>5.3&&t<7.6);
-  return talk?Math.abs(Math.sin(t*13)*Math.sin(t*5.3+1)):0;
-}
-function character(t){
-  const up=back((t-4.5)/.4),y=420+Math.sin(t*2.6)*8;
-  g.save();g.translate(640,y);
-  const arm=side=>{
-    const wig=up?Math.sin(t*12+side)*7*clamp(up):0;
-    return [[side*72,35],[side*(112+8*up),95-70*up],[side*(108+32*up),150-260*up+wig]];
+  const COLORS = {
+    bg: "#0B0D10",
+    cyan: "#00F0FF",
+    amber: "#FFB800",
+    emerald: "#00E676",
+    white: "#F7FBFF",
+    slate: "#141A24",
+    cardBg: "#11161F",
+    muted: "#8BA2B8"
   };
-  const torso=()=>box(-82,10,164,185,42,'#15171c');
-  // die-cut outline: fat white pass under the figure
-  g.shadowColor=CYAN;g.shadowBlur=28;
-  [-1,1].forEach(s=>line(arm(s),'#fff',50));
-  g.shadowBlur=28;g.fillStyle=g.strokeStyle='#fff';g.lineWidth=16;
-  g.beginPath();g.rect(-78,30,156,160);g.stroke();g.fill();
-  dot(0,-76,100,'#fff');
-  g.shadowBlur=0;
-  [-1,1].forEach(s=>{
-    const a=arm(s);
-    line(a,'#1d2027',34);
-    dot(a[2][0],a[2][1],19,'#f2b98f');
-  });
-  torso();
-  g.fillStyle='#f2b98f';g.fillRect(-22,-12,44,36);
-  g.shadowColor=CYAN;g.shadowBlur=18;
-  text('</>',0,95,50,CYAN,MONO,'center',900);
-  g.shadowBlur=0;
-  // head
-  dot(-80,-62,15,'#f2b98f');dot(80,-62,15,'#f2b98f');
-  dot(0,-68,80,'#f8c49b');
-  // messy hair
-  g.fillStyle='#221a1a';g.beginPath();
-  [[-84,-60],[-102,-105],[-76,-112],[-86,-148],[-48,-140],[-36,-174],[-6,-152],[24,-178],[38,-148],[76,-158],[70,-128],[102,-112],[82,-96],[86,-58],[62,-106],[32,-92],[36,-118],[-2,-98],[-14,-118],[-36,-96],[-66,-104]]
-    .forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));
-  g.fill();
-  // eyes (blink every 2.4s)
-  const blink=(t%2.4)>2.26;
-  [-30,30].forEach(x=>{
-    line([[x-13,-84],[x+13,-88]],'#221a1a',5);
-    if(blink||up>.9)line([[x-10,-60],[x,up>.9?-70:-58],[x+10,-60]],'#221a1a',5);
-    else{dot(x,-62,10,'#221a1a');dot(x+3,-66,3.5,'#fff')}
-  });
-  dot(-52,-38,10,'rgba(255,100,100,.35)');dot(52,-38,10,'rgba(255,100,100,.35)');
-  // mouth
-  const m=mouthOpen(t);
-  g.fillStyle='#5a1d22';g.beginPath();
-  g.ellipse(0,-28,22-m*5,3+m*18,0,0,7);g.fill();
-  g.restore();
-}
-function draw(t){
-  background(t);
-  confetti(t);
-  character(t);
-  codeCard(t);
-  doneCard(t);
-  headline(t);
-}
 
-/* ---------- playback + export ---------- */
-function setBusy(b){
-  busy=b;
-  $('play').disabled=$('dl').disabled=b;
-  $('voLabel').classList.toggle('off',b);
-}
-async function run(record){
-  if(busy)return;
-  setBusy(true);
-  try{
-    await initAudio();
-    stopAll();
-    $('save').hidden=true;
-    if(record){
-      if(!window.MediaRecorder||!cv.captureStream)throw new Error('Recording is not supported in this browser. Use Chrome.');
-      const type=['video/webm;codecs=vp8,opus','video/webm;codecs=vp9,opus','video/webm','video/mp4'].find(m=>MediaRecorder.isTypeSupported(m));
-      if(!type)throw new Error('No supported video format found.');
-      draw(0);
-      const stream=new MediaStream([...cv.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks().map(x=>x.clone())]);
-      const chunks=[],r=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:6e6,audioBitsPerSecond:128e3});
-      r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-      r.onstop=()=>{
-        stream.getTracks().forEach(x=>x.stop());
-        if(!r.cancelled)save(new Blob(chunks,{type}),type.includes('mp4')?'mp4':'webm');
-        rec=null;setBusy(false);
-      };
-      rec=r;r.start(250);
+  // Dialogue cue subtitles for subtle visual polish
+  const CAPTIONS = [
+    { start: 0.05, end: 1.50, text: "Step 2." },
+    { start: 1.55, end: 5.10, text: "Step 2 mein hum in codes ko ek code space mein store karenge." },
+    { start: 5.15, end: 7.95, text: "Jiske liye hum use karenge GitHub.com ka." }
+  ];
+
+  // Scripted lip-sync speech bursts when no MP3 is loaded
+  const SPEECH_SEGMENTS = [
+    [0.10, 0.72, 1.0],
+    [1.42, 4.78, 0.92],
+    [5.18, 7.65, 0.95]
+  ];
+
+  // SFX schedule (seconds)
+  const SFX_EVENTS = [
+    { time: 0.06, type: "slam" },
+    { time: 0.56, type: "pop" },
+    { time: 2.22, type: "whooshIn" },
+    { time: 2.75, type: "whooshFly" },
+    { time: 3.05, type: "beep", pitch: 760 },
+    { time: 3.35, type: "beep", pitch: 880 },
+    { time: 3.65, type: "beep", pitch: 1020 },
+    { time: 3.95, type: "beep", pitch: 1180 },
+    { time: 4.30, type: "storeChime" },
+    { time: 5.22, type: "transformWhoosh" },
+    { time: 5.52, type: "revealChime" },
+    { time: 6.18, type: "pop" }
+  ];
+
+  // ==================== DOM ====================
+  const canvas = document.getElementById("scene");
+  const ctx = canvas.getContext("2d", { alpha: false });
+  const playBtn = document.getElementById("playBtn");
+  const downloadBtn = document.getElementById("downloadBtn");
+  const sfxBtn = document.getElementById("sfxBtn");
+  const voInput = document.getElementById("voInput");
+  const voBadge = document.getElementById("voBadge");
+  const scrubber = document.getElementById("scrubber");
+  const timeLabel = document.getElementById("timeLabel");
+  const metaPill = document.getElementById("metaPill");
+  const noticeBox = document.getElementById("noticeBox");
+
+  // Offscreen canvas for crisp mascot die-cut white outline
+  const mascotBuf = document.createElement("canvas");
+  mascotBuf.width = 400;
+  mascotBuf.height = 460;
+  const mctx = mascotBuf.getContext("2d");
+
+  const maskBuf = document.createElement("canvas");
+  maskBuf.width = 400;
+  maskBuf.height = 460;
+  const kctx = maskBuf.getContext("2d");
+
+  // ==================== STATE ====================
+  let duration = BASE_DURATION;
+  let currentTime = 0;
+  let isPlaying = false;
+  let isRecording = false;
+  let sfxEnabled = true;
+  let rafId = null;
+  let lastPerfTime = 0;
+  let firedSfx = new Set();
+
+  // Web Audio
+  let audioCtx = null;
+  let masterGain = null;
+  let mediaDest = null;
+  let voBuffer = null;
+  let voSource = null;
+  let voAnalyser = null;
+  let voTimeData = null;
+
+  // Recorder
+  let recorder = null;
+  let recordedChunks = [];
+  let activeMimeType = "";
+
+  // Particles
+  const particles = Array.from({ length: 48 }, (_, i) => ({
+    x: (i * 97.3) % W,
+    y: (i * 61.7) % H,
+    r: 1.2 + (i % 4) * 0.85,
+    vx: ((i % 2 === 0 ? 1 : -1) * (8 + (i % 7) * 2.5)),
+    vy: -6 - (i % 5) * 3.5,
+    phase: i * 0.9,
+    color: i % 5 === 0 ? COLORS.amber : i % 7 === 0 ? COLORS.emerald : COLORS.cyan
+  }));
+
+  // Burst sparkles for transitions
+  const bursts = [];
+  function createBurstPoints(cx, cy, count, color, seedOffset) {
+    const arr = [];
+    for (let i = 0; i < count; i++) {
+      const a = (i / count) * Math.PI * 2 + Math.sin(i * 12.9898 + seedOffset) * 0.35;
+      const spd = 90 + ((i * 53 + seedOffset * 17) % 190);
+      arr.push({ cx, cy, angle: a, speed: spd, size: 2 + (i % 3) * 1.4, color });
     }
-    start=ac.currentTime+.1;
-    schedule(start);
-    playing=true;
-    $('status').textContent=record?'Recording 8 seconds. Keep this tab open.':'Playing...';
-  }catch(e){
-    $('status').textContent=e.message;
-    setBusy(false);
+    return arr;
   }
-}
-function save(blob,ext){
-  if(url)URL.revokeObjectURL(url);
-  url=URL.createObjectURL(blob);
-  const a=$('save');
-  a.href=url;a.download='step1-complete.'+ext;
-  a.textContent='Save '+a.download;a.hidden=false;
-  a.click();
-  $('status').textContent='Video ready. If the download did not start, tap the Save button.';
-}
-function loop(){
-  let t=7; // poster frame while idle
-  if(playing){
-    t=Math.max(0,ac.currentTime-start);
-    if(t>=DUR){
-      t=DUR;playing=false;stopAll();
-      if(rec){draw(t);const r=rec;setTimeout(()=>r.stop(),150)}
-      else{setBusy(false);$('status').textContent='Done. Tap PLAY to replay.'}
+  const slamBurst = createBurstPoints(640, 325, 22, COLORS.amber, 1);
+  const storeBurst = createBurstPoints(915, 355, 20, COLORS.emerald, 2);
+  const revealBurst = createBurstPoints(790, 345, 28, COLORS.cyan, 3);
+  bursts.push(slamBurst, storeBurst, revealBurst);
+
+  // ==================== EASING & MATH ====================
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const invLerp = (a, b, v) => clamp((v - a) / (b - a), 0, 1);
+  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+  const easeInCubic = (t) => t * t * t;
+  const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  function easeOutBack(t, c1 = 1.70158) {
+    const c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  }
+  function easeOutElastic(t) {
+    if (t === 0 || t === 1) return t;
+    return Math.pow(2, -10 * t) * Math.sin((t * 10 - 0.75) * ((2 * Math.PI) / 3)) + 1;
+  }
+
+  function rr(c, x, y, w, h, r) {
+    const rad = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + rad, y);
+    c.arcTo(x + w, y, x + w, y + h, rad);
+    c.arcTo(x + w, y + h, x, y + h, rad);
+    c.arcTo(x, y + h, x, y, rad);
+    c.arcTo(x, y, x + w, y, rad);
+    c.closePath();
+  }
+
+  function showNotice(msg, kind = "warn") {
+    noticeBox.textContent = msg;
+    noticeBox.className = "notice show" + (kind === "ok" ? " ok" : kind === "err" ? " err" : "");
+  }
+
+  function clearNotice() {
+    noticeBox.className = "notice";
+    noticeBox.textContent = "";
+  }
+
+  // ==================== MP4 SUPPORT CHECK ====================
+  function detectSupportedMp4Mime() {
+    if (typeof MediaRecorder === "undefined" || typeof MediaRecorder.isTypeSupported !== "function") {
+      return "";
     }
-    draw(t);
-  }else if(!busy)draw(t);
-  requestAnimationFrame(loop);
-}
-document.addEventListener('visibilitychange',()=>{
-  if(document.hidden&&busy){
-    if(rec){rec.cancelled=true;rec.stop()}else setBusy(false);
-    playing=false;stopAll();
-    $('status').textContent='Stopped because the tab was hidden. Try again.';
+    const candidates = [
+      "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
+      "video/mp4;codecs=avc1,mp4a.40.2",
+      "video/mp4;codecs=avc1.42E01E",
+      "video/mp4;codecs=h264,aac",
+      "video/mp4"
+    ];
+    for (const mime of candidates) {
+      try {
+        if (MediaRecorder.isTypeSupported(mime)) return mime;
+      } catch (_) {}
+    }
+    return "";
   }
-});
-$('play').onclick=()=>run(false);
-$('dl').onclick=()=>run(true);
-$('sfx').onclick=()=>{
-  sfxOn=!sfxOn;
-  if(sfxGain)sfxGain.gain.value=sfxOn?1:0;
-  $('sfx').textContent='SFX: '+(sfxOn?'ON':'OFF');
-};
-$('vo').onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;
-  try{
-    await initAudio();
-    voBuf=await ac.decodeAudioData(await f.arrayBuffer());
-    $('status').textContent=`Voiceover loaded: ${f.name} (${voBuf.duration.toFixed(1)}s${voBuf.duration>DUR?', trimmed to 8s':''})`;
-  }catch(err){voBuf=null;$('status').textContent='Could not read that audio file. Try another MP3.'}
-  e.target.value='';
-};
-requestAnimationFrame(loop);
+
+  activeMimeType = detectSupportedMp4Mime();
+  if (!activeMimeType) {
+    showNotice(
+      "Note: This browser does not support native MP4 recording via MediaRecorder. Please open this file in an updated Chrome, Edge, or Safari browser to download step2-github.mp4 directly (no .webm fallback is used).",
+      "warn"
+    );
+  }
+
+  // ==================== WEB AUDIO ENGINE ====================
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 1.0;
+      masterGain.connect(audioCtx.destination);
+      mediaDest = audioCtx.createMediaStreamDestination();
+      masterGain.connect(mediaDest);
+      voAnalyser = audioCtx.createAnalyser();
+      voAnalyser.fftSize = 256;
+      voTimeData = new Uint8Array(voAnalyser.frequencyBinCount);
+    }
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+  }
+
+  function makeNoiseBuffer(dur = 0.4) {
+    const len = Math.floor(audioCtx.sampleRate * dur);
+    const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return buf;
+  }
+
+  function playSfx(type, pitch = 800) {
+    if (!sfxEnabled || !audioCtx || !masterGain) return;
+    const now = audioCtx.currentTime;
+
+    if (type === "slam") {
+      // Sub impact
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(165, now);
+      osc.frequency.exponentialRampToValueAtTime(40, now + 0.24);
+      gain.gain.setValueAtTime(0.45, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + 0.3);
+
+      // Punch click
+      const n = audioCtx.createBufferSource();
+      n.buffer = makeNoiseBuffer(0.12);
+      const filt = audioCtx.createBiquadFilter();
+      filt.type = "bandpass";
+      filt.frequency.setValueAtTime(1400, now);
+      filt.Q.value = 1.2;
+      const ng = audioCtx.createGain();
+      ng.gain.setValueAtTime(0.2, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      n.connect(filt);
+      filt.connect(ng);
+      ng.connect(masterGain);
+      n.start(now);
+      n.stop(now + 0.12);
+    } else if (type === "pop") {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(980, now + 0.07);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + 0.1);
+    } else if (type === "whooshIn" || type === "whooshFly" || type === "transformWhoosh") {
+      const dur = type === "whooshFly" ? 0.55 : type === "transformWhoosh" ? 0.42 : 0.32;
+      const n = audioCtx.createBufferSource();
+      n.buffer = makeNoiseBuffer(dur);
+      const filt = audioCtx.createBiquadFilter();
+      filt.type = "bandpass";
+      filt.Q.value = 2.4;
+      const fStart = type === "whooshFly" ? 320 : 280;
+      const fEnd = type === "transformWhoosh" ? 3200 : 2400;
+      filt.frequency.setValueAtTime(fStart, now);
+      filt.frequency.exponentialRampToValueAtTime(fEnd, now + dur * 0.55);
+      filt.frequency.exponentialRampToValueAtTime(420, now + dur);
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.18, now + dur * 0.35);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      n.connect(filt);
+      filt.connect(gain);
+      gain.connect(masterGain);
+      n.start(now);
+      n.stop(now + dur + 0.02);
+    } else if (type === "beep") {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(pitch, now);
+      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + 0.095);
+    } else if (type === "storeChime") {
+      const freqs = [523.25, 659.25, 1046.5];
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(f, now + idx * 0.045);
+        gain.gain.setValueAtTime(0.14, now + idx * 0.045);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.045 + 0.42);
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(now + idx * 0.045);
+        osc.stop(now + idx * 0.045 + 0.45);
+      });
+    } else if (type === "revealChime") {
+      const freqs = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        const t0 = now + idx * 0.055;
+        osc.frequency.setValueAtTime(f, t0);
+        gain.gain.setValueAtTime(0.001, t0);
+        gain.gain.linearRampToValueAtTime(0.13, t0 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.72);
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(t0);
+        osc.stop(t0 + 0.75);
+      });
+    }
+  }
+
+  function startVoiceover(offsetSec = 0) {
+    stopVoiceover();
+    if (!voBuffer || !audioCtx || !masterGain) return;
+    if (offsetSec >= voBuffer.duration) return;
+    voSource = audioCtx.createBufferSource();
+    voSource.buffer = voBuffer;
+    voSource.connect(voAnalyser);
+    voAnalyser.connect(masterGain);
+    voSource.start(0, offsetSec);
+  }
+
+  function stopVoiceover() {
+    if (voSource) {
+      try { voSource.stop(); } catch (_) {}
+      try { voSource.disconnect(); } catch (_) {}
+      voSource = null;
+    }
+  }
+
+  function getMouthOpen(t) {
+    if (isPlaying && voSource && voAnalyser && voTimeData) {
+      voAnalyser.getByteTimeDomainData(voTimeData);
+      let sum = 0;
+      for (let i = 0; i < voTimeData.length; i++) {
+        const v = (voTimeData[i] - 128) / 128;
+        sum += v * v;
+      }
+      const rms = Math.sqrt(sum / voTimeData.length);
+      return clamp(rms * 5.8, 0, 1);
+    }
+    // Natural scripted syllable lip-sync envelope
+    for (const [s, e, amp] of SPEECH_SEGMENTS) {
+      if (t >= s && t <= e) {
+        const env = Math.min(invLerp(s, s + 0.08, t), invLerp(e, e - 0.1, t));
+        const mod =
+          0.5 +
+          0.32 * Math.sin(t * 25.0) +
+          0.22 * Math.sin(t * 14.3 + 1.1) +
+          0.16 * Math.sin(t * 37.7 + 0.4);
+        return clamp(mod * env * amp, 0, 1);
+      }
+    }
+    return 0;
+  }
+
+  // ==================== VISUAL RENDERERS ====================
+  function drawBackground(t) {
+    // Deep matte black base
+    ctx.fillStyle = COLORS.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle atmospheric radial glows
+    const g1 = ctx.createRadialGradient(260, 560, 40, 260, 560, 480);
+    g1.addColorStop(0, "rgba(0, 240, 255, 0.10)");
+    g1.addColorStop(1, "rgba(0, 240, 255, 0)");
+    ctx.fillStyle = g1;
+    ctx.fillRect(0, 0, W, H);
+
+    const g2 = ctx.createRadialGradient(840, 320, 40, 840, 320, 540);
+    const phaseAccent =
+      t < 2.2
+        ? "rgba(255, 184, 0, 0.09)"
+        : t < 5.2
+        ? "rgba(0, 240, 255, 0.10)"
+        : "rgba(0, 230, 118, 0.11)";
+    g2.addColorStop(0, phaseAccent);
+    g2.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = g2;
+    ctx.fillRect(0, 0, W, H);
+
+    // Animated electric-cyan blueprint grid
+    const grid = 48;
+    const ox = (t * 18) % grid;
+    const oy = (t * 10) % grid;
+
+    ctx.save();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(0, 240, 255, 0.065)";
+    ctx.beginPath();
+    for (let x = -grid + ox; x < W + grid; x += grid) {
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, H);
+    }
+    for (let y = -grid + oy; y < H + grid; y += grid) {
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+    }
+    ctx.stroke();
+
+    // Major blueprint lines
+    const big = grid * 4;
+    const box = (t * 18) % big;
+    const boy = (t * 10) % big;
+    ctx.strokeStyle = "rgba(0, 240, 255, 0.11)";
+    ctx.beginPath();
+    for (let x = -big + box; x < W + big; x += big) {
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, H);
+    }
+    for (let y = -big + boy; y < H + big; y += big) {
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+    }
+    ctx.stroke();
+
+    // Glowing drifting particles
+    for (const p of particles) {
+      const px = ((p.x + p.vx * t) % W + W) % W;
+      const py = ((p.y + p.vy * t) % H + H) % H;
+      const alpha = 0.22 + 0.35 * (0.5 + 0.5 * Math.sin(t * 2.4 + p.phase));
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      ctx.arc(px, py, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // Blueprint corner framing ticks
+    ctx.save();
+    ctx.strokeStyle = "rgba(0, 240, 255, 0.35)";
+    ctx.lineWidth = 2;
+    const m = 28;
+    const s = 26;
+    ctx.beginPath();
+    // TL
+    ctx.moveTo(m, m + s); ctx.lineTo(m, m); ctx.lineTo(m + s, m);
+    // TR
+    ctx.moveTo(W - m - s, m); ctx.lineTo(W - m, m); ctx.lineTo(W - m, m + s);
+    // BL
+    ctx.moveTo(m, H - m - s); ctx.lineTo(m, H - m); ctx.lineTo(m + s, H - m);
+    // BR
+    ctx.moveTo(W - m - s, H - m); ctx.lineTo(W - m, H - m); ctx.lineTo(W - m, H - m - s);
+    ctx.stroke();
+    ctx.restore();
+
+    // Vignette
+    const vig = ctx.createRadialGradient(W / 2, H / 2, H * 0.34, W / 2, H / 2, W * 0.68);
+    vig.addColorStop(0, "rgba(0,0,0,0)");
+    vig.addColorStop(1, "rgba(0,0,0,0.52)");
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function drawBurst(pts, progress) {
+    if (progress <= 0 || progress >= 1) return;
+    const ease = easeOutCubic(progress);
+    const alpha = (1 - progress) * 0.95;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    for (const p of pts) {
+      const dist = p.speed * ease;
+      const x = p.cx + Math.cos(p.angle) * dist;
+      const y = p.cy + Math.sin(p.angle) * dist;
+      ctx.fillStyle = p.color;
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.arc(x, y, p.size * (1 - progress * 0.65), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // Persistent compact header pill after Phase 1
+  function drawTopStepBadge(t) {
+    if (t < 2.05) return;
+    const enter = easeOutBack(invLerp(2.05, 2.5, t));
+    const y = lerp(-40, 48, enter);
+    ctx.save();
+    ctx.translate(W / 2, y);
+    ctx.globalAlpha = invLerp(2.05, 2.35, t);
+
+    const bw = 360;
+    const bh = 40;
+    ctx.fillStyle = "rgba(17, 22, 31, 0.88)";
+    ctx.strokeStyle = "rgba(255, 184, 0, 0.55)";
+    ctx.lineWidth = 1.6;
+    rr(ctx, -bw / 2, -bh / 2, bw, bh, 20);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.font = "800 15px system-ui, -apple-system, sans-serif";
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+    ctx.fillStyle = COLORS.amber;
+    ctx.fillText("STEP 2", -bw / 2 + 20, 1);
+
+    ctx.fillStyle = "rgba(255,255,255,0.28)";
+    ctx.fillRect(-bw / 2 + 88, -9, 1.5, 18);
+
+    ctx.fillStyle = "#E6F4FF";
+    ctx.font = "600 14px system-ui, -apple-system, sans-serif";
+    ctx.fillText("Store Your Code Safely", -bw / 2 + 104, 1);
+    ctx.restore();
+  }
+
+  // ==================== PHASE 1: "STEP 2" SLAM ====================
+  function drawPhase1(t) {
+    if (t > 2.38) return;
+    const exitP = invLerp(1.88, 2.35, t);
+    const alpha = 1 - easeInCubic(exitP);
+
+    const slamP = invLerp(0.02, 0.34, t);
+    const scale = slamP < 1 ? lerp(2.35, 1.0, easeOutBack(slamP, 1.4)) : 1.0 + Math.sin(t * 5) * 0.008;
+    const subP = easeOutCubic(invLerp(0.48, 0.92, t));
+    const lineP = easeOutCubic(invLerp(0.36, 0.88, t));
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(W / 2, 330 - easeInCubic(exitP) * 90);
+
+    // Expanding shockwave ring on slam
+    const ringP = invLerp(0.12, 0.72, t);
+    if (ringP > 0 && ringP < 1) {
+      ctx.save();
+      ctx.strokeStyle = COLORS.amber;
+      ctx.globalAlpha = (1 - ringP) * 0.65 * alpha;
+      ctx.lineWidth = lerp(8, 1.5, ringP);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, lerp(90, 420, easeOutCubic(ringP)), lerp(40, 175, easeOutCubic(ringP)), 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Main Headline: "STEP 2"
+    ctx.save();
+    ctx.scale(scale, scale);
+    ctx.font = "900 132px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    // Subtle dark extrusion
+    ctx.fillStyle = "rgba(0,0,0,0.6)";
+    ctx.fillText("STEP 2", 0, 9);
+
+    // Amber-gold gradient with glow
+    const grad = ctx.createLinearGradient(0, -64, 0, 64);
+    grad.addColorStop(0, "#FFE066");
+    grad.addColorStop(0.55, COLORS.amber);
+    grad.addColorStop(1, "#FF8A00");
+    ctx.shadowColor = "rgba(255, 184, 0, 0.75)";
+    ctx.shadowBlur = 34;
+    ctx.fillStyle = grad;
+    ctx.fillText("STEP 2", 0, 0);
+    ctx.shadowBlur = 0;
+
+    // Crisp rim highlight stroke
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "rgba(255, 244, 200, 0.65)";
+    ctx.strokeText("STEP 2", 0, 0);
+    ctx.restore();
+
+    // Glowing cyan accent divider
+    const lw = 380 * lineP;
+    if (lw > 2) {
+      ctx.save();
+      ctx.strokeStyle = COLORS.cyan;
+      ctx.shadowColor = COLORS.cyan;
+      ctx.shadowBlur = 16;
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-lw / 2, 86);
+      ctx.lineTo(lw / 2, 86);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Subtitle pill: "Store Your Code Safely"
+    if (subP > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = alpha * subP;
+      ctx.translate(0, 134 + (1 - subP) * 28);
+
+      const pw = 450;
+      const ph = 54;
+      ctx.fillStyle = "rgba(17, 22, 31, 0.9)";
+      ctx.strokeStyle = "rgba(0, 240, 255, 0.48)";
+      ctx.lineWidth = 2;
+      rr(ctx, -pw / 2, -ph / 2, pw, ph, 27);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.font = "700 28px system-ui, -apple-system, 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = COLORS.white;
+      ctx.fillText("Store Your Code Safely", 0, 1);
+      ctx.restore();
+    }
+
+    ctx.restore();
+
+    // Burst particles right after slam
+    drawBurst(slamBurst, invLerp(0.14, 0.85, t));
+  }
+
+  // ==================== PHASE 2: CODE SPACE VISUAL ====================
+  function drawCodeCard(x, y, scale, alpha, glowStrength = 0.6) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.globalAlpha = alpha;
+
+    const cw = 216;
+    const ch = 154;
+
+    ctx.shadowColor = `rgba(0, 240, 255, ${0.55 * glowStrength})`;
+    ctx.shadowBlur = 24;
+    ctx.fillStyle = "#101621";
+    ctx.strokeStyle = COLORS.cyan;
+    ctx.lineWidth = 2.5;
+    rr(ctx, -cw / 2, -ch / 2, cw, ch, 16);
+    ctx.fill();
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // Top bar
+    ctx.fillStyle = "#172030";
+    rr(ctx, -cw / 2 + 2, -ch / 2 + 2, cw - 4, 34, 14);
+    ctx.fill();
+    ctx.fillRect(-cw / 2 + 2, -ch / 2 + 22, cw - 4, 14);
+
+    // Window dots
+    const dots = ["#FF5F56", "#FFBD2E", "#27C93F"];
+    dots.forEach((c, i) => {
+      ctx.fillStyle = c;
+      ctx.beginPath();
+      ctx.arc(-cw / 2 + 20 + i * 16, -ch / 2 + 19, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Filename label
+    ctx.font = "700 15px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.fillStyle = COLORS.white;
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    ctx.fillText("index.html", cw / 2 - 14, -ch / 2 + 19);
+
+    // Simulated syntax-highlighted code lines
+    const codeLines = [
+      { w: 72, c: COLORS.cyan, x: 0 },
+      { w: 120, c: COLORS.amber, x: 14 },
+      { w: 96, c: COLORS.emerald, x: 14 },
+      { w: 138, c: "#6FA8FF", x: 14 },
+      { w: 56, c: COLORS.cyan, x: 0 }
+    ];
+    codeLines.forEach((ln, i) => {
+      const ly = -ch / 2 + 56 + i * 19;
+      ctx.fillStyle = ln.c;
+      ctx.globalAlpha = alpha * 0.9;
+      rr(ctx, -cw / 2 + 22 + ln.x, ly, ln.w, 8, 4);
+      ctx.fill();
+    });
+
+    ctx.restore();
+  }
+
+  function drawVaultBox(x, y, scale, alpha, storedProgress, t) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.globalAlpha = alpha;
+
+    const vw = 286;
+    const vh = 232;
+    const accent = storedProgress > 0.1 ? COLORS.emerald : COLORS.cyan;
+
+    // Outer glow
+    ctx.shadowColor = storedProgress > 0.1 ? "rgba(0, 230, 118, 0.55)" : "rgba(0, 240, 255, 0.45)";
+    ctx.shadowBlur = 30 + storedProgress * 18;
+    ctx.fillStyle = "rgba(13, 19, 29, 0.94)";
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 3;
+    rr(ctx, -vw / 2, -vh / 2, vw, vh, 24);
+    ctx.fill();
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // Inner dashed vault frame
+    ctx.save();
+    ctx.setLineDash([8, 6]);
+    ctx.lineDashOffset = -t * 22;
+    ctx.strokeStyle = storedProgress > 0.1 ? "rgba(0, 230, 118, 0.45)" : "rgba(0, 240, 255, 0.35)";
+    ctx.lineWidth = 1.6;
+    rr(ctx, -vw / 2 + 16, -vh / 2 + 16, vw - 32, vh - 32, 16);
+    ctx.stroke();
+    ctx.restore();
+
+    // Cloud + Lock vector icon
+    ctx.save();
+    ctx.translate(0, -28);
+    // Cloud silhouette
+    ctx.fillStyle = storedProgress > 0.1 ? "rgba(0, 230, 118, 0.14)" : "rgba(0, 240, 255, 0.12)";
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.moveTo(-48, 28);
+    ctx.lineTo(48, 28);
+    ctx.arc(48, 6, 22, Math.PI * 0.5, -Math.PI * 0.52, true);
+    ctx.arc(16, -14, 30, 0.08, Math.PI * 1.12, true);
+    ctx.arc(-26, -2, 24, -Math.PI * 0.4, Math.PI * 1.1, true);
+    ctx.arc(-48, 10, 18, -Math.PI * 0.65, Math.PI * 0.5, true);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Center lock / check badge inside cloud
+    ctx.fillStyle = accent;
+    rr(ctx, -14, -2, 28, 22, 5);
+    ctx.fill();
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.arc(0, -2, 8.5, Math.PI, 0);
+    ctx.stroke();
+
+    if (storedProgress > 0.25) {
+      ctx.strokeStyle = "#08140C";
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(-6, 9);
+      ctx.lineTo(-1, 14);
+      ctx.lineTo(7, 4);
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = "#091119";
+      ctx.beginPath();
+      ctx.arc(0, 8, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillRect(-1.5, 9, 3, 6);
+    }
+    ctx.restore();
+
+    // Label: "CODE SPACE"
+    ctx.font = "900 28px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = COLORS.white;
+    ctx.fillText("CODE SPACE", 0, 48);
+
+    // Status pill
+    const pillW = storedProgress > 0.2 ? 154 : 138;
+    ctx.fillStyle = storedProgress > 0.2 ? "rgba(0, 230, 118, 0.18)" : "rgba(0, 240, 255, 0.12)";
+    ctx.strokeStyle = storedProgress > 0.2 ? "rgba(0, 230, 118, 0.7)" : "rgba(0, 240, 255, 0.45)";
+    ctx.lineWidth = 1.5;
+    rr(ctx, -pillW / 2, 74, pillW, 26, 13);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.font = "700 12px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.fillStyle = storedProgress > 0.2 ? COLORS.emerald : COLORS.cyan;
+    ctx.fillText(storedProgress > 0.2 ? "✓ SECURE & SAVED" : "SYNCING VAULT", 0, 88);
+
+    ctx.restore();
+  }
+
+  function drawPhase2(t) {
+    if (t < 2.15 || t > 5.65) return;
+
+    const enter = easeOutBack(invLerp(2.18, 2.66, t), 1.3);
+    const exit = invLerp(5.05, 5.48, t);
+    const fadeOut = 1 - easeInCubic(exit);
+
+    const startX = 485;
+    const startY = 360;
+    const vaultX = 955;
+    const vaultY = 355;
+
+    // Transfer curve control point
+    const cpX = 720;
+    const cpY = 215;
+
+    // Draw glowing cyan data-transfer line
+    const lineIn = easeOutCubic(invLerp(2.38, 2.86, t));
+    if (lineIn > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = fadeOut * lineIn;
+      ctx.strokeStyle = "rgba(0, 240, 255, 0.28)";
+      ctx.lineWidth = 6;
+      ctx.setLineDash([12, 10]);
+      ctx.lineDashOffset = -t * 75;
+      ctx.beginPath();
+      ctx.moveTo(startX + 40, startY);
+      ctx.quadraticCurveTo(cpX, cpY, vaultX - 60, vaultY);
+      ctx.stroke();
+
+      ctx.strokeStyle = COLORS.cyan;
+      ctx.shadowColor = COLORS.cyan;
+      ctx.shadowBlur = 14;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(startX + 40, startY);
+      ctx.quadraticCurveTo(cpX, cpY, vaultX - 60, vaultY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Moving data packets along the curve
+      for (let i = 0; i < 4; i++) {
+        const pt = ((t * 0.95 + i * 0.25) % 1);
+        const omt = 1 - pt;
+        const bx = omt * omt * (startX + 40) + 2 * omt * pt * cpX + pt * pt * (vaultX - 60);
+        const by = omt * omt * startY + 2 * omt * pt * cpY + pt * pt * vaultY;
+        ctx.fillStyle = i % 2 === 0 ? COLORS.cyan : COLORS.amber;
+        ctx.beginPath();
+        ctx.arc(bx, by, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Stored trigger when card lands in vault
+    const storedP = invLerp(4.26, 4.78, t);
+    const vaultBounce =
+      t >= 4.26 && t <= 4.75 ? 1 + 0.08 * Math.sin(invLerp(4.26, 4.75, t) * Math.PI) : 1;
+    const vaultMorphX = lerp(vaultX, 785, easeInCubic(exit));
+    const vaultScale = enter * vaultBounce * lerp(1, 0.72, easeInCubic(exit));
+
+    drawVaultBox(vaultMorphX, vaultY, vaultScale, fadeOut * clamp(enter, 0, 1), storedP, t);
+
+    // Flying `index.html` code card
+    const flyP = easeInOutCubic(invLerp(2.78, 4.30, t));
+    if (flyP < 0.995) {
+      const omt = 1 - flyP;
+      const cx = omt * omt * startX + 2 * omt * flyP * cpX + flyP * flyP * vaultX;
+      const cy = omt * omt * startY + 2 * omt * flyP * cpY + flyP * flyP * vaultY;
+      const cardScale = enter * lerp(1.0, 0.34, easeInCubic(flyP));
+      const cardAlpha = fadeOut * (1 - invLerp(0.84, 1.0, flyP));
+      drawCodeCard(cx, cy, cardScale, cardAlpha, 0.7 + flyP * 0.6);
+
+      // Motion trail glow behind flying card
+      if (flyP > 0.03 && flyP < 0.92) {
+        ctx.save();
+        for (let k = 1; k <= 3; k++) {
+          const tp = Math.max(0, flyP - k * 0.045);
+          const o = 1 - tp;
+          const tx = o * o * startX + 2 * o * tp * cpX + tp * tp * vaultX;
+          const ty = o * o * startY + 2 * o * tp * cpY + tp * tp * vaultY;
+          ctx.globalAlpha = 0.18 * (1 - k / 4) * fadeOut;
+          ctx.fillStyle = COLORS.cyan;
+          ctx.beginPath();
+          ctx.arc(tx, ty, 28 - k * 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    drawBurst(storeBurst, invLerp(4.28, 4.95, t));
+  }
+
+  // ==================== PHASE 3: GITHUB.COM REVEAL ====================
+  function drawOctocatIcon(cx, cy, r) {
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    // Outer white circle
+    ctx.fillStyle = COLORS.white;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Clean dark Octocat-style silhouette cutout
+    ctx.fillStyle = "#0F141D";
+
+    // Body / shoulders
+    ctx.beginPath();
+    ctx.ellipse(0, r * 0.62, r * 0.36, r * 0.44, 0, Math.PI, Math.PI * 2, false);
+    ctx.lineTo(r * 0.32, r * 0.98);
+    ctx.lineTo(-r * 0.32, r * 0.98);
+    ctx.closePath();
+    ctx.fill();
+
+    // Cute side tail curl
+    ctx.strokeStyle = "#0F141D";
+    ctx.lineWidth = r * 0.12;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(-r * 0.28, r * 0.65);
+    ctx.bezierCurveTo(-r * 0.66, r * 0.68, -r * 0.62, r * 0.34, -r * 0.80, r * 0.30);
+    ctx.stroke();
+
+    // Head
+    ctx.beginPath();
+    ctx.ellipse(0, -r * 0.04, r * 0.56, r * 0.44, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Left ear
+    ctx.beginPath();
+    ctx.moveTo(-r * 0.44, -r * 0.22);
+    ctx.lineTo(-r * 0.50, -r * 0.62);
+    ctx.lineTo(-r * 0.14, -r * 0.42);
+    ctx.closePath();
+    ctx.fill();
+
+    // Right ear
+    ctx.beginPath();
+    ctx.moveTo(r * 0.44, -r * 0.22);
+    ctx.lineTo(r * 0.50, -r * 0.62);
+    ctx.lineTo(r * 0.14, -r * 0.42);
+    ctx.closePath();
+    ctx.fill();
+
+    // Friendly inner face cutout visor
+    ctx.fillStyle = COLORS.white;
+    rr(ctx, -r * 0.38, -r * 0.20, r * 0.76, r * 0.34, r * 0.17);
+    ctx.fill();
+
+    // Glowing cyan eyes
+    ctx.fillStyle = "#0F141D";
+    ctx.beginPath();
+    ctx.ellipse(-r * 0.16, -r * 0.03, r * 0.075, r * 0.105, 0, 0, Math.PI * 2);
+    ctx.ellipse(r * 0.16, -r * 0.03, r * 0.075, r * 0.105, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = COLORS.cyan;
+    ctx.beginPath();
+    ctx.arc(-r * 0.14, -r * 0.06, r * 0.028, 0, Math.PI * 2);
+    ctx.arc(r * 0.18, -r * 0.06, r * 0.028, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawPhase3(t) {
+    if (t < 5.15) return;
+
+    const enterP = invLerp(5.22, 5.75, t);
+    const scale = easeOutBack(enterP, 1.55);
+    const bob = Math.sin((t - 5.2) * 2.6) * 5;
+    const cx = 785;
+    const cy = 352 + bob;
+
+    // Expanding transformation halo ring
+    const ringP = invLerp(5.22, 6.05, t);
+    if (ringP > 0 && ringP < 1) {
+      ctx.save();
+      ctx.strokeStyle = COLORS.cyan;
+      ctx.globalAlpha = (1 - ringP) * 0.75;
+      ctx.lineWidth = lerp(9, 1.5, ringP);
+      ctx.beginPath();
+      ctx.arc(cx, 352, lerp(65, 315, easeOutCubic(ringP)), 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+
+    const cw = 540;
+    const ch = 310;
+
+    // Card glow & shell
+    ctx.shadowColor = "rgba(0, 240, 255, 0.42)";
+    ctx.shadowBlur = 42;
+    const bgGrad = ctx.createLinearGradient(-cw / 2, -ch / 2, cw / 2, ch / 2);
+    bgGrad.addColorStop(0, "#151C28");
+    bgGrad.addColorStop(1, "#0C1018");
+    ctx.fillStyle = bgGrad;
+    rr(ctx, -cw / 2, -ch / 2, cw, ch, 28);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    // Gradient neon border
+    const borderGrad = ctx.createLinearGradient(-cw / 2, -ch / 2, cw / 2, ch / 2);
+    borderGrad.addColorStop(0, COLORS.cyan);
+    borderGrad.addColorStop(0.55, "#8EF9FF");
+    borderGrad.addColorStop(1, COLORS.emerald);
+    ctx.strokeStyle = borderGrad;
+    ctx.lineWidth = 3.2;
+    rr(ctx, -cw / 2, -ch / 2, cw, ch, 28);
+    ctx.stroke();
+
+    // Diagonal light sheen sweep
+    const sheenP = invLerp(5.8, 6.75, t);
+    if (sheenP > 0 && sheenP < 1) {
+      ctx.save();
+      rr(ctx, -cw / 2 + 2, -ch / 2 + 2, cw - 4, ch - 4, 26);
+      ctx.clip();
+      const sx = lerp(-cw * 0.9, cw * 0.9, sheenP);
+      const sg = ctx.createLinearGradient(sx - 60, -ch / 2, sx + 60, ch / 2);
+      sg.addColorStop(0, "rgba(255,255,255,0)");
+      sg.addColorStop(0.5, "rgba(255,255,255,0.14)");
+      sg.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = sg;
+      ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
+      ctx.restore();
+    }
+
+    // Subtle glowing ring behind Octocat
+    ctx.save();
+    ctx.strokeStyle = "rgba(0, 240, 255, 0.32)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(0, -68, 62 + Math.sin(t * 4) * 3, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    // Octocat-style icon
+    drawOctocatIcon(0, -68, 50);
+
+    // Bold white text "GitHub.com"
+    ctx.font = "900 58px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.shadowColor = "rgba(255,255,255,0.22)";
+    ctx.shadowBlur = 14;
+    ctx.fillStyle = COLORS.white;
+    ctx.fillText("GitHub.com", 0, 28);
+    ctx.shadowBlur = 0;
+
+    // Emerald-green pill: "✓ Free Code Storage"
+    const pillIn = easeOutBack(invLerp(5.88, 6.32, t), 1.7);
+    if (pillIn > 0.01) {
+      ctx.save();
+      ctx.translate(0, 96);
+      ctx.scale(pillIn, pillIn);
+
+      const pw = 296;
+      const ph = 48;
+      ctx.shadowColor = "rgba(0, 230, 118, 0.5)";
+      ctx.shadowBlur = 22;
+      ctx.fillStyle = COLORS.emerald;
+      rr(ctx, -pw / 2, -ph / 2, pw, ph, 24);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      ctx.font = "800 22px system-ui, -apple-system, 'Segoe UI', sans-serif";
+      ctx.fillStyle = "#041A0E";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✓ Free Code Storage", 0, 1);
+      ctx.restore();
+    }
+
+    ctx.restore();
+
+    drawBurst(revealBurst, invLerp(5.30, 6.20, t));
+  }
+
+  // ==================== CHARACTER MASCOT (BOTTOM-LEFT) ====================
+  function drawMascotToBuffer(t, mouthOpen) {
+    mctx.clearRect(0, 0, mascotBuf.width, mascotBuf.height);
+
+    const bob = Math.sin(t * 2.8) * 5.5;
+    // Blink periodically around every 3.4s
+    const blinkCycle = t % 3.4;
+    const isBlinking = blinkCycle > 3.18 && blinkCycle < 3.34;
+    // Pointing arm angle responds subtly to phases
+    const pointBoost = t < 2.2 ? -0.08 : t < 5.2 ? 0.02 : -0.14;
+    const armBounce = Math.sin(t * 5.2) * 0.045;
+
+    mctx.save();
+    mctx.translate(185, 232 + bob);
+
+    // --- BACK / POINTING RIGHT ARM (pointing toward center-right cards) ---
+    mctx.save();
+    mctx.translate(58, 72);
+    mctx.rotate(-0.34 + pointBoost + armBounce);
+
+    // Black sleeve
+    mctx.fillStyle = "#161B24";
+    mctx.strokeStyle = "#2A3446";
+    mctx.lineWidth = 2.5;
+    rr(mctx, -6, -18, 56, 36, 16);
+    mctx.fill();
+    mctx.stroke();
+
+    // Forearm skin
+    mctx.fillStyle = "#F1C29B";
+    rr(mctx, 36, -13, 62, 26, 13);
+    mctx.fill();
+
+    // Hand + pointing index finger
+    mctx.fillStyle = "#F1C29B";
+    mctx.beginPath();
+    mctx.arc(98, 0, 15, 0, Math.PI * 2);
+    mctx.fill();
+    // Index finger pointing right
+    rr(mctx, 98, -8, 30, 12, 6);
+    mctx.fill();
+    // Subtle cyan pointer glow tip
+    mctx.fillStyle = "rgba(0, 240, 255, 0.25)";
+    mctx.beginPath();
+    mctx.arc(128, -2, 8 + Math.sin(t * 7) * 2, 0, Math.PI * 2);
+    mctx.fill();
+    mctx.restore();
+
+    // --- TORSO (Black t-shirt) ---
+    mctx.fillStyle = "#131820";
+    mctx.strokeStyle = "#283244";
+    mctx.lineWidth = 2.5;
+    mctx.beginPath();
+    mctx.moveTo(-66, 212);
+    mctx.lineTo(-68, 92);
+    mctx.quadraticCurveTo(-66, 52, -24, 48);
+    mctx.lineTo(24, 48);
+    mctx.quadraticCurveTo(66, 52, 68, 92);
+    mctx.lineTo(66, 212);
+    mctx.closePath();
+    mctx.fill();
+    mctx.stroke();
+
+    // Subtle collar curve
+    mctx.strokeStyle = "#2F3A4D";
+    mctx.lineWidth = 3;
+    mctx.beginPath();
+    mctx.arc(0, 48, 28, 0.15, Math.PI - 0.15);
+    mctx.stroke();
+
+    // Glowing cyan `</>` logo on t-shirt
+    mctx.save();
+    mctx.font = "900 31px ui-monospace, SFMono-Regular, Menlo, monospace";
+    mctx.textAlign = "center";
+    mctx.textBaseline = "middle";
+    mctx.shadowColor = COLORS.cyan;
+    mctx.shadowBlur = 16;
+    mctx.fillStyle = COLORS.cyan;
+    mctx.fillText("</>", 0, 126);
+    mctx.restore();
+
+    // Left resting arm
+    mctx.save();
+    mctx.fillStyle = "#161B24";
+    mctx.strokeStyle = "#2A3446";
+    mctx.lineWidth = 2;
+    rr(mctx, -90, 74, 34, 96, 16);
+    mctx.fill();
+    mctx.stroke();
+    mctx.restore();
+
+    // --- NECK ---
+    mctx.fillStyle = "#E4B088";
+    rr(mctx, -18, 20, 36, 38, 12);
+    mctx.fill();
+
+    // --- EARS ---
+    mctx.fillStyle = "#E8B68F";
+    mctx.beginPath();
+    mctx.ellipse(-66, -24, 14, 19, -0.1, 0, Math.PI * 2);
+    mctx.ellipse(66, -24, 14, 19, 0.1, 0, Math.PI * 2);
+    mctx.fill();
+
+    // --- HEAD ---
+    mctx.fillStyle = "#F3C6A0";
+    mctx.beginPath();
+    mctx.ellipse(0, -34, 65, 72, 0, 0, Math.PI * 2);
+    mctx.fill();
+
+    // Soft blush cheeks
+    mctx.fillStyle = "rgba(255, 118, 130, 0.24)";
+    mctx.beginPath();
+    mctx.ellipse(-34, -12, 12, 7, 0, 0, Math.PI * 2);
+    mctx.ellipse(34, -12, 12, 7, 0, 0, Math.PI * 2);
+    mctx.fill();
+
+    // --- MESSY DARK HAIR ---
+    mctx.fillStyle = "#1A1F2B";
+    mctx.beginPath();
+    mctx.moveTo(-66, -34);
+    mctx.quadraticCurveTo(-78, -94, -36, -110);
+    mctx.quadraticCurveTo(-18, -132, 6, -116);
+    mctx.quadraticCurveTo(36, -134, 52, -104);
+    mctx.quadraticCurveTo(80, -86, 66, -32);
+    // Front messy bangs
+    mctx.quadraticCurveTo(54, -64, 34, -56);
+    mctx.quadraticCurveTo(22, -72, 4, -54);
+    mctx.quadraticCurveTo(-12, -70, -28, -54);
+    mctx.quadraticCurveTo(-48, -68, -66, -34);
+    mctx.closePath();
+    mctx.fill();
+
+    // Hair cyan rim highlight
+    mctx.strokeStyle = "rgba(0, 240, 255, 0.55)";
+    mctx.lineWidth = 2.6;
+    mctx.lineCap = "round";
+    mctx.beginPath();
+    mctx.moveTo(-26, -104);
+    mctx.quadraticCurveTo(-6, -116, 18, -106);
+    mctx.stroke();
+
+    // --- EYEBROWS ---
+    mctx.strokeStyle = "#1A1F2B";
+    mctx.lineWidth = 4.5;
+    mctx.lineCap = "round";
+    const browLift = mouthOpen * 3.5;
+    mctx.beginPath();
+    mctx.moveTo(-34, -46 - browLift);
+    mctx.quadraticCurveTo(-22, -52 - browLift, -12, -46 - browLift);
+    mctx.moveTo(12, -46 - browLift);
+    mctx.quadraticCurveTo(22, -52 - browLift, 34, -46 - browLift);
+    mctx.stroke();
+
+    // --- EYES ---
+    if (isBlinking) {
+      mctx.strokeStyle = "#181D27";
+      mctx.lineWidth = 4;
+      mctx.beginPath();
+      mctx.moveTo(-32, -26); mctx.lineTo(-14, -26);
+      mctx.moveTo(14, -26); mctx.lineTo(32, -26);
+      mctx.stroke();
+    } else {
+      [-23, 23].forEach((ex) => {
+        mctx.fillStyle = "#FFFFFF";
+        mctx.beginPath();
+        mctx.ellipse(ex, -26, 10.5, 11.5, 0, 0, Math.PI * 2);
+        mctx.fill();
+
+        // Pupil looking slightly toward center-right cards
+        mctx.fillStyle = "#121722";
+        mctx.beginPath();
+        mctx.arc(ex + 2.5, -25.5, 6, 0, Math.PI * 2);
+        mctx.fill();
+
+        // Eye sparkle
+        mctx.fillStyle = "#FFFFFF";
+        mctx.beginPath();
+        mctx.arc(ex + 4.5, -28.5, 2.2, 0, Math.PI * 2);
+        mctx.fill();
+      });
+    }
+
+    // Nose
+    mctx.strokeStyle = "#D49B72";
+    mctx.lineWidth = 2.8;
+    mctx.lineCap = "round";
+    mctx.beginPath();
+    mctx.moveTo(2, -16);
+    mctx.quadraticCurveTo(7, -8, 2, -4);
+    mctx.stroke();
+
+    // --- TALKING LIP-SYNC MOUTH ---
+    mctx.save();
+    mctx.translate(0, 12);
+    if (mouthOpen > 0.08) {
+      const mw = 14 + mouthOpen * 8;
+      const mh = 4 + mouthOpen * 12;
+      mctx.fillStyle = "#3B1018";
+      mctx.beginPath();
+      mctx.ellipse(0, 0, mw, mh, 0, 0, Math.PI * 2);
+      mctx.fill();
+
+      // Upper teeth
+      mctx.fillStyle = "#FFFFFF";
+      mctx.beginPath();
+      rr(ctx, -mw * 0.62, -mh * 0.85, mw * 1.24, Math.min(5.5, mh * 0.52), 2.5);
+      mctx.fill();
+
+      // Tongue
+      mctx.fillStyle = "#FF6B7F";
+      mctx.beginPath();
+      mctx.ellipse(0, mh * 0.55, mw * 0.52, mh * 0.36, 0, Math.PI, Math.PI * 2, false);
+      mctx.fill();
+    } else {
+      // Friendly confident smile
+      mctx.strokeStyle = "#4A2220";
+      mctx.lineWidth = 3.5;
+      mctx.lineCap = "round";
+      mctx.beginPath();
+      mctx.arc(0, -5, 16, 0.22 * Math.PI, 0.78 * Math.PI);
+      mctx.stroke();
+    }
+    mctx.restore();
+
+    mctx.restore();
+  }
+
+  function drawMascotWithDieCutOutline(t) {
+    // Slide mascot in smoothly during first 0.5s
+    const slideIn = easeOutBack(invLerp(0.0, 0.55, t), 1.3);
+    const mouthOpen = getMouthOpen(t);
+    drawMascotToBuffer(t, mouthOpen);
+
+    // Build solid white silhouette mask in maskBuf
+    kctx.clearRect(0, 0, maskBuf.width, maskBuf.height);
+    kctx.globalCompositeOperation = "source-over";
+    kctx.drawImage(mascotBuf, 0, 0);
+    kctx.globalCompositeOperation = "source-in";
+    kctx.fillStyle = "#FFFFFF";
+    kctx.fillRect(0, 0, maskBuf.width, maskBuf.height);
+    kctx.globalCompositeOperation = "source-over";
+
+    const dx = lerp(-240, 26, slideIn);
+    const dy = H - 418;
+
+    ctx.save();
+    // Soft white die-cut glow aura
+    ctx.shadowColor = "rgba(255, 255, 255, 0.72)";
+    ctx.shadowBlur = 18;
+    const thickness = 6;
+    const angles = 12;
+    for (let i = 0; i < angles; i++) {
+      const a = (i / angles) * Math.PI * 2;
+      ctx.drawImage(maskBuf, dx + Math.cos(a) * thickness, dy + Math.sin(a) * thickness);
+    }
+    ctx.shadowBlur = 0;
+
+    // Draw crisp mascot artwork on top
+    ctx.drawImage(mascotBuf, dx, dy);
+    ctx.restore();
+  }
+
+  // ==================== SUBTLE CAPTION & PROGRESS BAR ====================
+  function drawCaption(t) {
+    const active = CAPTIONS.find((c) => t >= c.start && t <= c.end);
+    if (!active) return;
+    const fadeIn = invLerp(active.start, active.start + 0.14, t);
+    const fadeOut = invLerp(active.end, active.end - 0.14, t);
+    const alpha = Math.min(fadeIn, fadeOut);
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.font = "600 20px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    const textW = ctx.measureText(active.text).width;
+    const pw = Math.min(820, textW + 44);
+    const ph = 42;
+    const cx = 770;
+    const cy = H - 54;
+
+    ctx.fillStyle = "rgba(9, 12, 18, 0.82)";
+    ctx.strokeStyle = "rgba(0, 240, 255, 0.25)";
+    ctx.lineWidth = 1.4;
+    rr(ctx, cx - pw / 2, cy - ph / 2, pw, ph, 21);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#EAF6FF";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(active.text, cx, cy + 1);
+    ctx.restore();
+  }
+
+  function drawProgressBar(t) {
+    const pct = clamp(t / duration, 0, 1);
+    ctx.save();
+    ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+    ctx.fillRect(0, H - 5, W, 5);
+    const grad = ctx.createLinearGradient(0, 0, W, 0);
+    grad.addColorStop(0, COLORS.amber);
+    grad.addColorStop(0.5, COLORS.cyan);
+    grad.addColorStop(1, COLORS.emerald);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, H - 5, W * pct, 5);
+    ctx.restore();
+  }
+
+  // ==================== MAIN RENDER FRAME ====================
+  function renderFrame(t) {
+    // Subtle micro camera shake on STEP 2 slam impact
+    let shakeX = 0;
+    let shakeY = 0;
+    if (t >= 0.14 && t <= 0.36) {
+      const sp = 1 - invLerp(0.14, 0.36, t);
+      shakeX = Math.sin(t * 140) * 6.5 * sp;
+      shakeY = Math.cos(t * 175) * 4.5 * sp;
+    }
+
+    ctx.save();
+    ctx.translate(shakeX, shakeY);
+    drawBackground(t);
+    drawTopStepBadge(t);
+    drawPhase1(t);
+    drawPhase2(t);
+    drawPhase3(t);
+    drawMascotWithDieCutOutline(t);
+    drawCaption(t);
+    ctx.restore();
+
+    drawProgressBar(t);
+  }
+
+  function updateUI() {
+    scrubber.max = duration.toFixed(2);
+    scrubber.value = currentTime.toFixed(2);
+    timeLabel.textContent = `${currentTime.toFixed(2)} / ${duration.toFixed(2)}s`;
+    metaPill.textContent = `1280×720 • ${FPS} FPS • ${duration.toFixed(1)}s`;
+  }
+
+  // ==================== PLAYBACK LOOP ====================
+  function checkSfxTriggers(prevT, nowT) {
+    for (const ev of SFX_EVENTS) {
+      const key = `${ev.time}_${ev.type}`;
+      if (!firedSfx.has(key) && nowT >= ev.time && prevT <= ev.time + 0.18) {
+        firedSfx.add(key);
+        playSfx(ev.type, ev.pitch);
+      }
+    }
+  }
+
+  function stopPlayback() {
+    isPlaying = false;
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    stopVoiceover();
+    playBtn.textContent = "▶ PLAY";
+    playBtn.classList.remove("is-playing");
+  }
+
+  function startPlayback(fromStart = false, onComplete = null) {
+    ensureAudio();
+    if (fromStart || currentTime >= duration - 0.02) {
+      currentTime = 0;
+      firedSfx.clear();
+    } else {
+      firedSfx = new Set(
+        SFX_EVENTS.filter((e) => e.time < currentTime).map((e) => `${e.time}_${e.type}`)
+      );
+    }
+
+    isPlaying = true;
+    playBtn.textContent = "⏸ STOP";
+    playBtn.classList.add("is-playing");
+
+    startVoiceover(currentTime);
+    lastPerfTime = performance.now();
+
+    const tick = (now) => {
+      if (!isPlaying) return;
+      const dt = Math.min(0.1, (now - lastPerfTime) / 1000);
+      lastPerfTime = now;
+      const prevT = currentTime;
+      currentTime += dt;
+
+      checkSfxTriggers(prevT, currentTime);
+
+      if (currentTime >= duration) {
+        currentTime = duration;
+        renderFrame(currentTime);
+        updateUI();
+        stopPlayback();
+        if (typeof onComplete === "function") onComplete();
+        return;
+      }
+
+      if (isRecording) {
+        const pct = Math.min(99, Math.round((currentTime / duration) * 100));
+        downloadBtn.textContent = `● REC ${pct}%`;
+      }
+
+      renderFrame(currentTime);
+      updateUI();
+      rafId = requestAnimationFrame(tick);
+    };
+
+    renderFrame(currentTime);
+    updateUI();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  // ==================== MP4 RECORDING & DOWNLOAD ====================
+  function startMp4Export() {
+    if (isRecording) return;
+
+    activeMimeType = detectSupportedMp4Mime();
+    if (!activeMimeType) {
+      showNotice(
+        "Direct MP4 download is not supported by this browser's MediaRecorder. Use an updated Chrome, Edge, or Safari browser to export step2-github.mp4 without falling back to .webm.",
+        "err"
+      );
+      return;
+    }
+
+    ensureAudio();
+    stopPlayback();
+    clearNotice();
+
+    // Capture canvas video stream at 30 FPS
+    let canvasStream;
+    try {
+      canvasStream = canvas.captureStream(FPS);
+    } catch (err) {
+      showNotice("Unable to capture canvas stream on this device: " + err.message, "err");
+      return;
+    }
+
+    // Merge video + Web Audio destination tracks
+    const combinedTracks = [...canvasStream.getVideoTracks()];
+    if (mediaDest && mediaDest.stream) {
+      combinedTracks.push(...mediaDest.stream.getAudioTracks());
+    }
+    const mixedStream = new MediaStream(combinedTracks);
+
+    recordedChunks = [];
+    const options = {
+      mimeType: activeMimeType,
+      videoBitsPerSecond: 6000000,
+      audioBitsPerSecond: 128000
+    };
+
+    try {
+      recorder = new MediaRecorder(mixedStream, options);
+    } catch (_) {
+      try {
+        recorder = new MediaRecorder(mixedStream, { mimeType: activeMimeType });
+      } catch (err2) {
+        showNotice("Failed to initialize MP4 MediaRecorder: " + err2.message, "err");
+        return;
+      }
+    }
+
+    isRecording = true;
+    downloadBtn.disabled = true;
+    downloadBtn.classList.add("is-recording");
+    downloadBtn.textContent = "● REC 0%";
+    playBtn.disabled = true;
+
+    recorder.ondataavailable = (ev) => {
+      if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
+    };
+
+    recorder.onerror = (ev) => {
+      isRecording = false;
+      downloadBtn.disabled = false;
+      downloadBtn.classList.remove("is-recording");
+      downloadBtn.textContent = "⬇ DOWNLOAD MP4";
+      playBtn.disabled = false;
+      showNotice("Recording error: " + (ev.error?.message || "Unknown error"), "err");
+    };
+
+    recorder.onstop = () => {
+      const blob = new Blob(recordedChunks, { type: activeMimeType || "video/mp4" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "step2-github.mp4";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        a.remove();
+        URL.revokeObjectURL(url);
+      }, 2000);
+
+      isRecording = false;
+      downloadBtn.disabled = false;
+      downloadBtn.classList.remove("is-recording");
+      downloadBtn.textContent = "⬇ DOWNLOAD MP4";
+      playBtn.disabled = false;
+      showNotice(
+        `Saved step2-github.mp4 (${(blob.size / (1024 * 1024)).toFixed(2)} MB • ${activeMimeType})`,
+        "ok"
+      );
+    };
+
+    recorder.start(100);
+    startPlayback(true, () => {
+      // Allow a brief tail so final chime finishes cleanly
+      setTimeout(() => {
+        if (recorder && recorder.state !== "inactive") {
+          recorder.stop();
+        }
+      }, 240);
+    });
+  }
+
+  // ==================== EVENT LISTENERS ====================
+  playBtn.addEventListener("click", () => {
+    if (isRecording) return;
+    if (isPlaying) {
+      stopPlayback();
+    } else {
+      startPlayback(currentTime >= duration - 0.02);
+    }
+  });
+
+  downloadBtn.addEventListener("click", startMp4Export);
+
+  sfxBtn.addEventListener("click", () => {
+    sfxEnabled = !sfxEnabled;
+    sfxBtn.textContent = sfxEnabled ? "SFX: ON" : "SFX: OFF";
+    sfxBtn.classList.toggle("is-on", sfxEnabled);
+    sfxBtn.classList.toggle("is-off", !sfxEnabled);
+  });
+
+  scrubber.addEventListener("input", () => {
+    if (isRecording) return;
+    if (isPlaying) stopPlayback();
+    currentTime = clamp(parseFloat(scrubber.value) || 0, 0, duration);
+    renderFrame(currentTime);
+    updateUI();
+  });
+
+  voInput.addEventListener("change", async (ev) => {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    ensureAudio();
+    try {
+      const ab = await file.arrayBuffer();
+      voBuffer = await audioCtx.decodeAudioData(ab);
+      duration = Math.max(BASE_DURATION, Number(voBuffer.duration.toFixed(2)));
+      currentTime = 0;
+      voBadge.textContent = `Voiceover loaded: ${file.name} (${voBuffer.duration.toFixed(2)}s)`;
+      renderFrame(0);
+      updateUI();
+    } catch (err) {
+      voBuffer = null;
+      voBadge.textContent = "";
+      showNotice("Could not decode audio file: " + err.message, "err");
+    }
+  });
+
+  // Initial poster frame render (Phase 1 hero moment at 0.9s, or start at 0)
+  currentTime = 0.0;
+  renderFrame(0.95); // crisp preview frame before hitting PLAY
+  updateUI();
+})();
 </script>
 </body>
 </html>
