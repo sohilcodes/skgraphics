@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Step 2 Complete — Like & Subscribe CTA (Motion Graphics)</title>
+<title>Step 3 — Deploy Live Website with vercel.com (Motion Graphics)</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -13,7 +13,6 @@
     --cyan: #00F0FF;
     --amber: #FFB800;
     --emerald: #00E676;
-    --ytred: #FF0033;
     --text: #F2F7FA;
     --muted: #8FA3B5;
   }
@@ -53,8 +52,8 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: var(--emerald);
-    box-shadow: 0 0 12px var(--emerald);
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
   }
   .title {
     font-size: 14px;
@@ -256,9 +255,9 @@
   <div class="header">
     <div class="title-wrap">
       <span class="dot"></span>
-      <span class="title">Step 2 Complete &mdash; Like &amp; Subscribe CTA</span>
+      <span class="title">Step 3 &mdash; vercel.com Live Hosting Intro</span>
     </div>
-    <span class="meta-pill" id="metaPill">1280&times;720 &bull; 30 FPS &bull; 8.5s</span>
+    <span class="meta-pill" id="metaPill">1280&times;720 &bull; 30 FPS &bull; 7.0s</span>
   </div>
 
   <div class="stage-wrap">
@@ -266,12 +265,12 @@
   </div>
 
   <div class="scrubber-row">
-    <span class="time-label" id="timeLabel">0.00 / 8.50s</span>
-    <input type="range" id="scrubber" min="0" max="8.5" step="0.01" value="0" aria-label="Timeline scrubber" />
+    <span class="time-label" id="timeLabel">0.00 / 7.00s</span>
+    <input type="range" id="scrubber" min="0" max="7" step="0.01" value="0" aria-label="Timeline scrubber" />
   </div>
 
   <div class="controls">
-    <label class="file-btn" for="voInput">Load Voiceover MP3</label>
+    <label class="file-btn" for="voInput">&#127897; Load Voiceover MP3</label>
     <input type="file" id="voInput" accept="audio/mpeg,audio/mp3,audio/*" />
     <button type="button" class="btn-play" id="playBtn">&#9654; PLAY</button>
     <button type="button" class="btn-download" id="downloadBtn">&#11015; DOWNLOAD MP4</button>
@@ -290,46 +289,42 @@
   const W = 1280;
   const H = 720;
   const FPS = 30;
-  const BASE_DURATION = 8.5;
+  const BASE_DURATION = 7.0;
 
   const COLORS = {
     bg: "#0B0D10",
     cyan: "#00F0FF",
     amber: "#FFB800",
     emerald: "#00E676",
-    ytred: "#FF0033",
-    white: "#F7FBFF",
-    cardBg: "#111620",
-    muted: "#8BA2B8",
-    subDark: "#252A34"
+    white: "#FFFFFF",
+    cardBg: "#10151E",
+    muted: "#8FA3B5"
   };
 
-  // Synced dialogue captions
+  // Synced dialogue captions (~7 seconds)
   const CAPTIONS = [
-    { start: 0.05, end: 2.75, text: "Done guys, ab hamara Step 2 bhi complete ho gaya!" },
-    { start: 2.82, end: 5.15, text: "Step 3 par badhne se pehle agar aapko video pasand aa rahi hai..." },
-    { start: 5.20, end: 6.72, text: "...toh make sure video ko like karein," },
-    { start: 6.76, end: 8.42, text: "channel pe new hain toh subscribe karein." }
+    { start: 0.05, end: 1.45, text: "Step 3." },
+    { start: 1.50, end: 4.72, text: "Step 3 mein hum in codes ko ek website mein convert karenge," },
+    { start: 4.76, end: 6.94, text: "jiske liye hum use karne wale hain vercel.com ka." }
   ];
 
   // Scripted lip-sync speech envelope when no MP3 is loaded
   const SPEECH_SEGMENTS = [
-    [0.08, 2.65, 1.0],
-    [2.88, 5.05, 0.94],
-    [5.24, 6.62, 0.95],
-    [6.78, 8.20, 0.98]
+    [0.08, 0.72, 1.0],
+    [1.38, 4.55, 0.94],
+    [4.82, 6.72, 0.98]
   ];
 
-  // Built-in Web Audio SFX timeline
+  // Built-in Web Audio API SFX schedule
   const SFX_EVENTS = [
     { time: 0.06, type: "slam" },
-    { time: 0.34, type: "celebrationChime" },
-    { time: 2.82, type: "whoosh" },
-    { time: 3.05, type: "pop", pitch: 620 },
-    { time: 5.24, type: "pop", pitch: 540 },
-    { time: 5.42, type: "pop", pitch: 680 },
-    { time: 6.00, type: "likeClick" },
-    { time: 7.00, type: "subscribeBell" }
+    { time: 0.50, type: "pop", pitch: 580 },
+    { time: 2.22, type: "whoosh" },
+    { time: 2.75, type: "energySweep" },
+    { time: 3.44, type: "liveChime" },
+    { time: 4.82, type: "whoosh" },
+    { time: 5.06, type: "revealChime" },
+    { time: 5.58, type: "pop", pitch: 760 }
   ];
 
   // ==================== DOM ====================
@@ -345,7 +340,7 @@
   const metaPill = document.getElementById("metaPill");
   const noticeBox = document.getElementById("noticeBox");
 
-  // Offscreen mascot canvases for crisp die-cut white outline
+  // Offscreen canvases for crisp mascot die-cut white outline
   const mascotBuf = document.createElement("canvas");
   mascotBuf.width = 400;
   mascotBuf.height = 460;
@@ -381,54 +376,28 @@
   let activeMimeType = "";
 
   // Ambient floating particles
-  const particles = Array.from({ length: 50 }, (_, i) => ({
+  const particles = Array.from({ length: 48 }, (_, i) => ({
     x: (i * 97.3) % W,
     y: (i * 61.7) % H,
-    r: 1.2 + (i % 4) * 0.8,
+    r: 1.2 + (i % 4) * 0.85,
     vx: (i % 2 === 0 ? 1 : -1) * (8 + (i % 6) * 2.4),
-    vy: -6 - (i % 5) * 3.2,
-    phase: i * 0.85,
-    color:
-      i % 6 === 0
-        ? COLORS.amber
-        : i % 8 === 0
-        ? COLORS.emerald
-        : i % 11 === 0
-        ? COLORS.ytred
-        : COLORS.cyan
+    vy: -6 - (i % 5) * 3.4,
+    phase: i * 0.9,
+    color: i % 5 === 0 ? COLORS.amber : i % 7 === 0 ? COLORS.emerald : i % 11 === 0 ? COLORS.white : COLORS.cyan
   }));
 
-  // Deterministic celebratory confetti behind Phase 1 headline
-  const confettiPalette = [COLORS.amber, COLORS.emerald, COLORS.cyan, COLORS.ytred, "#FFFFFF"];
-  const confettiPieces = Array.from({ length: 64 }, (_, i) => {
-    const seed = Math.sin(i * 78.233) * 43758.5453;
-    const rnd = seed - Math.floor(seed);
-    const angle = (i / 64) * Math.PI * 2 + (rnd - 0.5) * 0.45;
-    const speed = 150 + ((i * 53) % 280);
-    return {
-      angle,
-      speed,
-      rotSpeed: (i % 2 === 0 ? 1 : -1) * (4 + (i % 7) * 1.4),
-      w: 8 + (i % 3) * 4,
-      h: 4 + (i % 2) * 4,
-      circle: i % 5 === 0,
-      color: confettiPalette[i % confettiPalette.length],
-      delay: (i % 8) * 0.015
-    };
-  });
-
-  // Burst sparkles for Like & Subscribe clicks
   function makeBurst(cx, cy, count, color, seedOffset) {
     const arr = [];
     for (let i = 0; i < count; i++) {
-      const a = (i / count) * Math.PI * 2 + Math.sin(i * 11.7 + seedOffset) * 0.3;
-      const spd = 75 + ((i * 47 + seedOffset * 19) % 145);
-      arr.push({ cx, cy, angle: a, speed: spd, size: 2.5 + (i % 3) * 1.3, color });
+      const a = (i / count) * Math.PI * 2 + Math.sin(i * 12.1 + seedOffset) * 0.35;
+      const spd = 85 + ((i * 51 + seedOffset * 17) % 165);
+      arr.push({ cx, cy, angle: a, speed: spd, size: 2.2 + (i % 3) * 1.3, color });
     }
     return arr;
   }
-  const likeBurst = makeBurst(595, 355, 22, COLORS.cyan, 11);
-  const subBurst = makeBurst(925, 355, 24, COLORS.amber, 23);
+  const slamBurst = makeBurst(715, 320, 22, COLORS.amber, 5);
+  const liveBurst = makeBurst(935, 355, 22, COLORS.emerald, 14);
+  const vercelBurst = makeBurst(775, 345, 28, COLORS.white, 27);
 
   // ==================== EASING & HELPERS ====================
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -436,6 +405,7 @@
   const invLerp = (a, b, v) => clamp((v - a) / (b - a), 0, 1);
   const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
   const easeInCubic = (t) => t * t * t;
+  const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const easeOutBack = (t, c1 = 1.70158) => {
     const c3 = c1 + 1;
     return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
@@ -485,7 +455,7 @@
   activeMimeType = detectSupportedMp4Mime();
   if (!activeMimeType) {
     showNotice(
-      "Note: This browser does not support native MP4 recording via MediaRecorder. Please open this file in an updated Chrome, Edge, or Safari browser to download step2-complete-cta.mp4 directly (no .webm fallback is used).",
+      "Note: This browser does not support native MP4 recording via MediaRecorder. Please open this file in an updated Chrome, Edge, or Safari browser to download step3-vercel-intro.mp4 directly (no .webm fallback is used).",
       "warn"
     );
   }
@@ -509,7 +479,7 @@
     }
   }
 
-  function makeNoiseBuffer(dur = 0.35) {
+  function makeNoiseBuffer(dur = 0.4) {
     const len = Math.floor(audioCtx.sampleRate * dur);
     const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
     const d = buf.getChannelData(0);
@@ -527,119 +497,110 @@
       osc.type = "triangle";
       osc.frequency.setValueAtTime(175, now);
       osc.frequency.exponentialRampToValueAtTime(42, now + 0.24);
-      g.gain.setValueAtTime(0.45, now);
+      g.gain.setValueAtTime(0.44, now);
       g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
       osc.connect(g);
       g.connect(masterGain);
       osc.start(now);
       osc.stop(now + 0.3);
-    } else if (type === "celebrationChime") {
-      const notes = [523.25, 659.25, 783.99, 1046.5];
-      notes.forEach((f, idx) => {
-        const osc = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        osc.type = "triangle";
-        const t0 = now + idx * 0.055;
-        osc.frequency.setValueAtTime(f, t0);
-        g.gain.setValueAtTime(0.001, t0);
-        g.gain.linearRampToValueAtTime(0.15, t0 + 0.015);
-        g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.62);
-        osc.connect(g);
-        g.connect(masterGain);
-        osc.start(t0);
-        osc.stop(t0 + 0.65);
-      });
-    } else if (type === "whoosh") {
+
       const n = audioCtx.createBufferSource();
-      n.buffer = makeNoiseBuffer(0.36);
+      n.buffer = makeNoiseBuffer(0.11);
       const filt = audioCtx.createBiquadFilter();
       filt.type = "bandpass";
-      filt.Q.value = 2.2;
-      filt.frequency.setValueAtTime(280, now);
-      filt.frequency.exponentialRampToValueAtTime(2400, now + 0.18);
-      filt.frequency.exponentialRampToValueAtTime(480, now + 0.35);
-      const g = audioCtx.createGain();
-      g.gain.setValueAtTime(0.001, now);
-      g.gain.linearRampToValueAtTime(0.16, now + 0.12);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+      filt.frequency.setValueAtTime(1350, now);
+      filt.Q.value = 1.2;
+      const ng = audioCtx.createGain();
+      ng.gain.setValueAtTime(0.18, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
       n.connect(filt);
-      filt.connect(g);
-      g.connect(masterGain);
+      filt.connect(ng);
+      ng.connect(masterGain);
       n.start(now);
-      n.stop(now + 0.38);
+      n.stop(now + 0.11);
     } else if (type === "pop") {
       const osc = audioCtx.createOscillator();
       const g = audioCtx.createGain();
       osc.type = "sine";
       osc.frequency.setValueAtTime(pitch * 0.85, now);
-      osc.frequency.exponentialRampToValueAtTime(pitch * 1.6, now + 0.065);
+      osc.frequency.exponentialRampToValueAtTime(pitch * 1.65, now + 0.065);
       g.gain.setValueAtTime(0.15, now);
       g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
       osc.connect(g);
       g.connect(masterGain);
       osc.start(now);
       osc.stop(now + 0.1);
-    } else if (type === "likeClick") {
-      // Crisp mechanical click
+    } else if (type === "whoosh") {
       const n = audioCtx.createBufferSource();
-      n.buffer = makeNoiseBuffer(0.05);
+      n.buffer = makeNoiseBuffer(0.36);
       const filt = audioCtx.createBiquadFilter();
-      filt.type = "highpass";
-      filt.frequency.setValueAtTime(1800, now);
-      const ng = audioCtx.createGain();
-      ng.gain.setValueAtTime(0.24, now);
-      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+      filt.type = "bandpass";
+      filt.Q.value = 2.3;
+      filt.frequency.setValueAtTime(280, now);
+      filt.frequency.exponentialRampToValueAtTime(2600, now + 0.18);
+      filt.frequency.exponentialRampToValueAtTime(480, now + 0.35);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.17, now + 0.12);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
       n.connect(filt);
-      filt.connect(ng);
-      ng.connect(masterGain);
+      filt.connect(g);
+      g.connect(masterGain);
       n.start(now);
-      n.stop(now + 0.05);
-
-      // Bright uplifting cyan pop-chime
+      n.stop(now + 0.38);
+    } else if (type === "energySweep") {
+      // Rising synth beam sweep
       const osc = audioCtx.createOscillator();
       const g = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(740, now + 0.01);
-      osc.frequency.exponentialRampToValueAtTime(1320, now + 0.12);
-      g.gain.setValueAtTime(0.18, now + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-      osc.connect(g);
-      g.connect(masterGain);
-      osc.start(now + 0.01);
-      osc.stop(now + 0.3);
-    } else if (type === "subscribeBell") {
-      // Crisp button click
-      const click = audioCtx.createOscillator();
-      const cg = audioCtx.createGain();
-      click.type = "square";
-      click.frequency.setValueAtTime(920, now);
-      click.frequency.exponentialRampToValueAtTime(280, now + 0.04);
-      cg.gain.setValueAtTime(0.12, now);
-      cg.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-      click.connect(cg);
-      cg.connect(masterGain);
-      click.start(now);
-      click.stop(now + 0.055);
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(1180, now + 0.62);
 
-      // Golden metallic bell ding (two overtones + shimmer)
-      const bellFreqs = [
-        { f: 1174.66, amp: 0.20, dec: 0.95 },
-        { f: 2349.32, amp: 0.12, dec: 0.72 },
-        { f: 3135.96, amp: 0.07, dec: 0.48 }
-      ];
-      bellFreqs.forEach((b) => {
+      const filt = audioCtx.createBiquadFilter();
+      filt.type = "bandpass";
+      filt.frequency.setValueAtTime(600, now);
+      filt.frequency.exponentialRampToValueAtTime(3400, now + 0.62);
+      filt.Q.value = 3.2;
+
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.16, now + 0.15);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
+
+      osc.connect(filt);
+      filt.connect(g);
+      g.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + 0.72);
+    } else if (type === "liveChime") {
+      const notes = [587.33, 880.0, 1174.66];
+      notes.forEach((f, idx) => {
         const osc = audioCtx.createOscillator();
         const g = audioCtx.createGain();
-        osc.type = "sine";
-        const t0 = now + 0.06;
-        osc.frequency.setValueAtTime(b.f, t0);
-        g.gain.setValueAtTime(0.001, t0);
-        g.gain.linearRampToValueAtTime(b.amp, t0 + 0.01);
-        g.gain.exponentialRampToValueAtTime(0.001, t0 + b.dec);
+        osc.type = "triangle";
+        const t0 = now + idx * 0.045;
+        osc.frequency.setValueAtTime(f, t0);
+        g.gain.setValueAtTime(0.14, t0);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.48);
         osc.connect(g);
         g.connect(masterGain);
         osc.start(t0);
-        osc.stop(t0 + b.dec + 0.05);
+        osc.stop(t0 + 0.5);
+      });
+    } else if (type === "revealChime") {
+      const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+      notes.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "sine";
+        const t0 = now + idx * 0.05;
+        osc.frequency.setValueAtTime(f, t0);
+        g.gain.setValueAtTime(0.001, t0);
+        g.gain.linearRampToValueAtTime(0.13, t0 + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.75);
+        osc.connect(g);
+        g.connect(masterGain);
+        osc.start(t0);
+        osc.stop(t0 + 0.78);
       });
     }
   }
@@ -693,23 +654,21 @@
     ctx.fillStyle = COLORS.bg;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle atmospheric glows
+    // Atmospheric radial glows
     const g1 = ctx.createRadialGradient(260, 560, 40, 260, 560, 480);
     g1.addColorStop(0, "rgba(0, 240, 255, 0.10)");
     g1.addColorStop(1, "rgba(0, 240, 255, 0)");
     ctx.fillStyle = g1;
     ctx.fillRect(0, 0, W, H);
 
-    const g2 = ctx.createRadialGradient(780, 340, 50, 780, 340, 560);
-    const accentGlow =
-      t < 2.8
-        ? "rgba(0, 230, 118, 0.10)"
-        : t < 5.2
+    const g2 = ctx.createRadialGradient(800, 340, 50, 800, 340, 560);
+    const accent =
+      t < 2.2
+        ? "rgba(255, 184, 0, 0.09)"
+        : t < 4.8
         ? "rgba(0, 240, 255, 0.10)"
-        : t < 7.0
-        ? "rgba(0, 240, 255, 0.09)"
-        : "rgba(255, 184, 0, 0.10)";
-    g2.addColorStop(0, accentGlow);
+        : "rgba(255, 255, 255, 0.08)";
+    g2.addColorStop(0, accent);
     g2.addColorStop(1, "rgba(0, 0, 0, 0)");
     ctx.fillStyle = g2;
     ctx.fillRect(0, 0, W, H);
@@ -748,7 +707,7 @@
     }
     ctx.stroke();
 
-    // Floating glowing particles
+    // Glowing floating particles
     for (const p of particles) {
       const px = ((p.x + p.vx * t) % W + W) % W;
       const py = ((p.y + p.vy * t) % H + H) % H;
@@ -761,7 +720,7 @@
     }
     ctx.restore();
 
-    // Corner framing brackets
+    // Blueprint corner framing ticks
     ctx.save();
     ctx.strokeStyle = "rgba(0, 240, 255, 0.34)";
     ctx.lineWidth = 2;
@@ -778,7 +737,7 @@
     // Vignette
     const vig = ctx.createRadialGradient(W / 2, H / 2, H * 0.34, W / 2, H / 2, W * 0.68);
     vig.addColorStop(0, "rgba(0,0,0,0)");
-    vig.addColorStop(1, "rgba(0,0,0,0.5)");
+    vig.addColorStop(1, "rgba(0,0,0,0.52)");
     ctx.fillStyle = vig;
     ctx.fillRect(0, 0, W, H);
   }
@@ -803,497 +762,479 @@
     ctx.restore();
   }
 
-  // ==================== PHASE 1: "STEP 2 COMPLETE! ✓" + CONFETTI ====================
-  function drawConfetti(t) {
-    const startT = 0.28;
-    if (t < startT || t > 2.95) return;
-    const cx = 710;
-    const cy = 325;
-
-    ctx.save();
-    for (const c of confettiPieces) {
-      const localT = t - startT - c.delay;
-      if (localT <= 0 || localT > 2.3) continue;
-      const prog = localT / 2.3;
-      const ease = easeOutCubic(clamp(localT / 1.1, 0, 1));
-      const gravity = 210 * localT * localT;
-      const x = cx + Math.cos(c.angle) * c.speed * ease;
-      const y = cy + Math.sin(c.angle) * c.speed * ease * 0.85 + gravity * 0.42;
-      const alpha = (1 - invLerp(0.55, 1.0, prog)) * 0.9;
-      if (alpha <= 0.01) continue;
-
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(localT * c.rotSpeed);
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = c.color;
-      if (c.circle) {
-        ctx.beginPath();
-        ctx.arc(0, 0, c.w * 0.36, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
-      }
-      ctx.restore();
-    }
-    ctx.restore();
-  }
-
-  function drawPhase1(t) {
-    if (t > 2.95) return;
-    const exitP = invLerp(2.42, 2.90, t);
-    const alpha = 1 - easeInCubic(exitP);
-    const slam1 = invLerp(0.02, 0.34, t);
-    const slam2 = invLerp(0.24, 0.62, t);
-    const scale1 = slam1 < 1 ? lerp(2.2, 1.0, easeOutBack(slam1, 1.35)) : 1.0;
-    const scale2 = slam2 < 1 ? lerp(0.35, 1.0, easeOutBack(slam2, 1.65)) : 1.0 + Math.sin(t * 5.2) * 0.012;
-
-    // Confetti behind text
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    drawConfetti(t);
-    ctx.restore();
-
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    ctx.translate(715, 315 - easeInCubic(exitP) * 75);
-
-    // Subtle celebration shockwave ring
-    const ringP = invLerp(0.26, 0.92, t);
-    if (ringP > 0 && ringP < 1) {
-      ctx.save();
-      ctx.strokeStyle = COLORS.emerald;
-      ctx.globalAlpha = (1 - ringP) * 0.55 * alpha;
-      ctx.lineWidth = lerp(8, 1.5, ringP);
-      ctx.beginPath();
-      ctx.ellipse(0, 12, lerp(80, 440, easeOutCubic(ringP)), lerp(45, 200, easeOutCubic(ringP)), 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Line 1: "STEP 2" (Amber-Gold)
-    ctx.save();
-    ctx.translate(0, -56);
-    ctx.scale(scale1, scale1);
-    ctx.font = "900 108px system-ui, -apple-system, 'Segoe UI', sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-
-    ctx.fillStyle = "rgba(0,0,0,0.6)";
-    ctx.fillText("STEP 2", 0, 8);
-
-    const g1 = ctx.createLinearGradient(0, -52, 0, 52);
-    g1.addColorStop(0, "#FFE270");
-    g1.addColorStop(0.55, COLORS.amber);
-    g1.addColorStop(1, "#FF8A00");
-    ctx.shadowColor = "rgba(255, 184, 0, 0.72)";
-    ctx.shadowBlur = 32;
-    ctx.fillStyle = g1;
-    ctx.fillText("STEP 2", 0, 0);
-    ctx.shadowBlur = 0;
-
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = "rgba(255, 245, 200, 0.6)";
-    ctx.strokeText("STEP 2", 0, 0);
-    ctx.restore();
-
-    // Line 2: "COMPLETE! ✓" (Emerald-Green)
-    if (slam2 > 0.01) {
-      ctx.save();
-      ctx.translate(0, 58);
-      ctx.scale(scale2, scale2);
-      ctx.font = "900 84px system-ui, -apple-system, 'Segoe UI', sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-
-      ctx.fillStyle = "rgba(0,0,0,0.6)";
-      ctx.fillText("COMPLETE! ✓", 0, 7);
-
-      const g2 = ctx.createLinearGradient(0, -40, 0, 40);
-      g2.addColorStop(0, "#6BFFB1");
-      g2.addColorStop(0.55, COLORS.emerald);
-      g2.addColorStop(1, "#00B862");
-      ctx.shadowColor = "rgba(0, 230, 118, 0.75)";
-      ctx.shadowBlur = 34;
-      ctx.fillStyle = g2;
-      ctx.fillText("COMPLETE! ✓", 0, 0);
-      ctx.shadowBlur = 0;
-
-      ctx.lineWidth = 1.8;
-      ctx.strokeStyle = "rgba(210, 255, 230, 0.6)";
-      ctx.strokeText("COMPLETE! ✓", 0, 0);
-      ctx.restore();
-    }
-
-    ctx.restore();
-  }
-
-  // ==================== PHASE 2: "NEXT: STEP 3 →" PILL ====================
-  function drawPhase2(t) {
-    if (t < 2.75 || t > 5.45) return;
-    const enter = easeOutBack(invLerp(2.80, 3.28, t), 1.45);
-    const exit = invLerp(4.95, 5.40, t);
-    const alpha = clamp(invLerp(2.80, 3.05, t), 0, 1) * (1 - easeInCubic(exit));
-    const slideX = lerp(960, 755, clamp(enter, 0, 1.15)) - easeInCubic(exit) * 80;
-    const y = 340 + Math.sin(t * 3.5) * 4;
-    const pulse = 0.55 + 0.45 * Math.sin(t * 7.5);
-
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    ctx.translate(slideX, y);
-    ctx.scale(lerp(0.92, 1.0, clamp(enter, 0, 1)) * lerp(1, 0.88, easeInCubic(exit)), lerp(0.92, 1.0, clamp(enter, 0, 1)));
-
-    const pw = 540;
-    const ph = 112;
-
-    // Dark neon pill with pulsing cyan border
-    ctx.shadowColor = `rgba(0, 240, 255, ${0.35 + pulse * 0.4})`;
-    ctx.shadowBlur = 28 + pulse * 18;
-    const bg = ctx.createLinearGradient(-pw / 2, -ph / 2, pw / 2, ph / 2);
-    bg.addColorStop(0, "#121A26");
-    bg.addColorStop(1, "#0B1018");
-    ctx.fillStyle = bg;
-    rr(ctx, -pw / 2, -ph / 2, pw, ph, ph / 2);
-    ctx.fill();
-
-    ctx.strokeStyle = `rgba(0, 240, 255, ${0.65 + pulse * 0.35})`;
-    ctx.lineWidth = 3.5;
-    rr(ctx, -pw / 2, -ph / 2, pw, ph, ph / 2);
-    ctx.stroke();
-    ctx.shadowBlur = 0;
-
-    // Small glowing dot indicator
-    ctx.fillStyle = COLORS.amber;
-    ctx.shadowColor = COLORS.amber;
-    ctx.shadowBlur = 12;
-    ctx.beginPath();
-    ctx.arc(-pw / 2 + 48, 0, 8, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.shadowBlur = 0;
-
-    // Text: "NEXT: STEP 3"
-    ctx.font = "900 48px system-ui, -apple-system, 'Segoe UI', sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = COLORS.white;
-    ctx.fillText("NEXT: STEP 3", -8, 2);
-
-    // Animated cyan arrow "→"
-    const arrowShift = Math.sin(t * 8.0) * 8;
-    ctx.fillStyle = COLORS.cyan;
-    ctx.shadowColor = COLORS.cyan;
-    ctx.shadowBlur = 14;
-    ctx.fillText("→", pw / 2 - 58 + arrowShift, 1);
-    ctx.shadowBlur = 0;
-
-    ctx.restore();
-  }
-
-  // Persistent compact badge at top during Phase 2 & 3
-  function drawTopBadge(t) {
-    if (t < 2.65) return;
-    const enter = easeOutBack(invLerp(2.65, 3.1, t), 1.3);
+  function drawTopStepBadge(t) {
+    if (t < 2.05) return;
+    const enter = easeOutBack(invLerp(2.05, 2.5, t), 1.3);
     const y = lerp(-36, 48, enter);
     ctx.save();
     ctx.translate(W / 2, y);
-    ctx.globalAlpha = invLerp(2.65, 2.95, t);
+    ctx.globalAlpha = invLerp(2.05, 2.35, t);
 
-    const bw = 320;
+    const bw = 340;
     const bh = 38;
     ctx.fillStyle = "rgba(15, 21, 30, 0.88)";
-    ctx.strokeStyle = "rgba(0, 230, 118, 0.55)";
+    ctx.strokeStyle = "rgba(255, 184, 0, 0.55)";
     ctx.lineWidth = 1.6;
     rr(ctx, -bw / 2, -bh / 2, bw, bh, 19);
     ctx.fill();
     ctx.stroke();
 
     ctx.font = "800 14px system-ui, -apple-system, sans-serif";
-    ctx.textAlign = "center";
+    ctx.textAlign = "left";
     ctx.textBaseline = "middle";
     ctx.fillStyle = COLORS.amber;
-    ctx.fillText("STEP 2", -66, 1);
-    ctx.fillStyle = COLORS.emerald;
-    ctx.fillText("COMPLETE ✓", 42, 1);
-    ctx.restore();
-  }
+    ctx.fillText("STEP 3", -bw / 2 + 22, 1);
 
-  // ==================== PHASE 3: LIKE & SUBSCRIBE CTA CARDS ====================
-  function drawThumbsUpIcon(cx, cy, s, color) {
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.scale(s, s);
-    ctx.fillStyle = color;
+    ctx.fillStyle = "rgba(255,255,255,0.28)";
+    ctx.fillRect(-bw / 2 + 88, -9, 1.5, 18);
 
-    // Cuff rectangle
-    rr(ctx, -38, -2, 18, 36, 5);
-    ctx.fill();
-
-    // Thumb & palm silhouette
-    ctx.beginPath();
-    ctx.moveTo(-14, 0);
-    ctx.lineTo(-2, -32);
-    ctx.quadraticCurveTo(4, -38, 10, -32);
-    ctx.quadraticCurveTo(14, -24, 9, -6);
-    ctx.lineTo(28, -6);
-    ctx.quadraticCurveTo(38, -6, 36, 6);
-    ctx.lineTo(31, 26);
-    ctx.quadraticCurveTo(28, 34, 18, 34);
-    ctx.lineTo(-14, 34);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function drawBellIcon(cx, cy, s, angleRad, color) {
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(angleRad);
-    ctx.scale(s, s);
-
-    ctx.fillStyle = color;
-    ctx.shadowColor = "rgba(255, 184, 0, 0.72)";
-    ctx.shadowBlur = 18;
-
-    // Top ring
-    ctx.beginPath();
-    ctx.arc(0, -24, 5, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Bell dome
-    ctx.beginPath();
-    ctx.moveTo(0, -20);
-    ctx.bezierCurveTo(15, -20, 18, -4, 18, 6);
-    ctx.lineTo(24, 16);
-    ctx.lineTo(-24, 16);
-    ctx.lineTo(-18, 6);
-    ctx.bezierCurveTo(-18, -4, -15, -20, 0, -20);
-    ctx.closePath();
-    ctx.fill();
-
-    // Clapper
-    ctx.beginPath();
-    ctx.arc(0, 21, 6.2, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.shadowBlur = 0;
-    ctx.restore();
-  }
-
-  function drawPhase3(t) {
-    if (t < 5.15) return;
-
-    // Header cue
-    const headAlpha = invLerp(5.18, 5.52, t);
-    ctx.save();
-    ctx.globalAlpha = headAlpha;
-    ctx.font = "800 32px system-ui, -apple-system, 'Segoe UI', sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
     ctx.fillStyle = "#E8F6FF";
-    ctx.fillText("SUPPORT THE CHANNEL", 760, 198);
+    ctx.font = "600 14px system-ui, -apple-system, sans-serif";
+    ctx.fillText("Code → Live Website", -bw / 2 + 104, 1);
     ctx.restore();
+  }
 
-    // ---------- LIKE CARD (Left side of CTA pair) ----------
-    const likeEnter = easeOutBack(invLerp(5.20, 5.64, t), 1.6);
-    const liked = t >= 6.00;
-    const likeClickBounce =
-      t >= 6.00 && t <= 6.45
-        ? 1 + 0.16 * Math.sin(invLerp(6.00, 6.45, t) * Math.PI)
-        : 1.0;
-    const likeFlash = t >= 6.00 && t <= 6.38 ? 1 - invLerp(6.00, 6.38, t) : 0;
-
-    const lx = 595;
-    const ly = 355 + Math.sin(t * 2.8) * 4;
-
-    // Like pulse ring at 6.0s
-    const likeRingP = invLerp(6.00, 6.62, t);
-    if (likeRingP > 0 && likeRingP < 1) {
-      ctx.save();
-      ctx.strokeStyle = COLORS.cyan;
-      ctx.globalAlpha = (1 - likeRingP) * 0.8;
-      ctx.lineWidth = lerp(8, 1.5, likeRingP);
-      rr(
-        ctx,
-        lx - lerp(120, 175, easeOutCubic(likeRingP)),
-        ly - lerp(95, 145, easeOutCubic(likeRingP)),
-        lerp(240, 350, easeOutCubic(likeRingP)),
-        lerp(190, 290, easeOutCubic(likeRingP)),
-        32
-      );
-      ctx.stroke();
-      ctx.restore();
-    }
+  // ==================== PHASE 1: "STEP 3" SLAM ====================
+  function drawPhase1(t) {
+    if (t > 2.38) return;
+    const exitP = invLerp(1.88, 2.35, t);
+    const alpha = 1 - easeInCubic(exitP);
+    const slamP = invLerp(0.02, 0.34, t);
+    const scale = slamP < 1 ? lerp(2.3, 1.0, easeOutBack(slamP, 1.4)) : 1.0 + Math.sin(t * 5) * 0.008;
+    const subP = easeOutCubic(invLerp(0.44, 0.88, t));
+    const lineP = easeOutCubic(invLerp(0.32, 0.84, t));
 
     ctx.save();
-    ctx.translate(lx, ly);
-    ctx.scale(likeEnter * likeClickBounce, likeEnter * likeClickBounce);
+    ctx.globalAlpha = alpha;
+    ctx.translate(715, 325 - easeInCubic(exitP) * 85);
 
-    const lw = 248;
-    const lh = 204;
-
-    // Card background (flashes bright cyan/blue on click)
-    ctx.shadowColor = liked ? "rgba(0, 240, 255, 0.72)" : "rgba(0, 240, 255, 0.34)";
-    ctx.shadowBlur = liked ? 38 : 24;
-
-    if (liked) {
-      const lGrad = ctx.createLinearGradient(-lw / 2, -lh / 2, lw / 2, lh / 2);
-      lGrad.addColorStop(0, "#00F0FF");
-      lGrad.addColorStop(1, "#008CFF");
-      ctx.fillStyle = lGrad;
-    } else {
-      ctx.fillStyle = COLORS.cardBg;
-    }
-    rr(ctx, -lw / 2, -lh / 2, lw, lh, 24);
-    ctx.fill();
-    ctx.shadowBlur = 0;
-
-    // White flash overlay at moment of click
-    if (likeFlash > 0.01) {
-      ctx.save();
-      ctx.globalAlpha = likeFlash * 0.55;
-      ctx.fillStyle = "#FFFFFF";
-      rr(ctx, -lw / 2, -lh / 2, lw, lh, 24);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    ctx.strokeStyle = liked ? "#FFFFFF" : COLORS.cyan;
-    ctx.lineWidth = liked ? 3.5 : 2.6;
-    rr(ctx, -lw / 2, -lh / 2, lw, lh, 24);
-    ctx.stroke();
-
-    // Thumbs-up icon
-    drawThumbsUpIcon(0, -24, 1.08, liked ? "#061420" : COLORS.cyan);
-
-    // Label: "LIKE" / "LIKED!"
-    ctx.font = "900 32px system-ui, -apple-system, 'Segoe UI', sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = liked ? "#061420" : COLORS.white;
-    ctx.fillText(liked ? "LIKED! ✓" : "LIKE", 0, 56);
-    ctx.restore();
-
-    drawBurst(likeBurst, invLerp(6.00, 6.65, t));
-
-    // ---------- SUBSCRIBE CARD (Right side of CTA pair) ----------
-    const subEnter = easeOutBack(invLerp(5.38, 5.82, t), 1.6);
-    const subscribed = t >= 7.00;
-    const subBounce =
-      t >= 7.00 && t <= 7.48
-        ? 1 + 0.14 * Math.sin(invLerp(7.00, 7.48, t) * Math.PI)
-        : 1.0;
-
-    const sx = 925;
-    const sy = 355 + Math.sin(t * 2.8 + 1.1) * 4;
-
-    // Subscribe burst ring at 7.0s
-    const subRingP = invLerp(7.00, 7.62, t);
-    if (subRingP > 0 && subRingP < 1) {
+    // Shockwave ring
+    const ringP = invLerp(0.12, 0.72, t);
+    if (ringP > 0 && ringP < 1) {
       ctx.save();
       ctx.strokeStyle = COLORS.amber;
-      ctx.globalAlpha = (1 - subRingP) * 0.78;
-      ctx.lineWidth = lerp(8, 1.5, subRingP);
-      rr(
-        ctx,
-        sx - lerp(155, 220, easeOutCubic(subRingP)),
-        sy - lerp(95, 145, easeOutCubic(subRingP)),
-        lerp(310, 440, easeOutCubic(subRingP)),
-        lerp(190, 290, easeOutCubic(subRingP)),
-        32
-      );
+      ctx.globalAlpha = (1 - ringP) * 0.65 * alpha;
+      ctx.lineWidth = lerp(8, 1.5, ringP);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, lerp(90, 420, easeOutCubic(ringP)), lerp(40, 175, easeOutCubic(ringP)), 0, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
     }
 
+    // "STEP 3" headline
     ctx.save();
-    ctx.translate(sx, sy);
-    ctx.scale(subEnter * subBounce, subEnter * subBounce);
-
-    const sw = 330;
-    const sh = 204;
-
-    // Card backing
-    ctx.shadowColor = subscribed ? "rgba(255, 184, 0, 0.35)" : "rgba(255, 0, 51, 0.42)";
-    ctx.shadowBlur = 28;
-    ctx.fillStyle = COLORS.cardBg;
-    rr(ctx, -sw / 2, -sh / 2, sw, sh, 24);
-    ctx.fill();
-    ctx.shadowBlur = 0;
-
-    ctx.strokeStyle = subscribed ? "rgba(255, 184, 0, 0.72)" : "rgba(255, 0, 51, 0.72)";
-    ctx.lineWidth = 2.6;
-    rr(ctx, -sw / 2, -sh / 2, sw, sh, 24);
-    ctx.stroke();
-
-    // Subtitle label above pill
-    ctx.font = "700 15px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.scale(scale, scale);
+    ctx.font = "900 132px system-ui, -apple-system, 'Segoe UI', sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillStyle = subscribed ? COLORS.emerald : COLORS.muted;
-    ctx.fillText(subscribed ? "THANKS FOR JOINING!" : "JOIN THE JOURNEY", 0, -56);
 
-    // Pill button: YouTube-red "SUBSCRIBE" -> dark gray "✓ SUBSCRIBED"
-    const btnW = subscribed ? 228 : 254;
-    const btnH = 66;
-    const btnX = subscribed ? -28 : 0;
-    const btnY = 18;
+    ctx.fillStyle = "rgba(0,0,0,0.6)";
+    ctx.fillText("STEP 3", 0, 9);
 
-    ctx.save();
-    ctx.translate(btnX, btnY);
-    if (!subscribed) {
-      ctx.shadowColor = "rgba(255, 0, 51, 0.65)";
-      ctx.shadowBlur = 22;
-      ctx.fillStyle = COLORS.ytred;
-    } else {
-      ctx.fillStyle = COLORS.subDark;
-    }
-    rr(ctx, -btnW / 2, -btnH / 2, btnW, btnH, 33);
-    ctx.fill();
+    const grad = ctx.createLinearGradient(0, -64, 0, 64);
+    grad.addColorStop(0, "#FFE270");
+    grad.addColorStop(0.55, COLORS.amber);
+    grad.addColorStop(1, "#FF8A00");
+    ctx.shadowColor = "rgba(255, 184, 0, 0.75)";
+    ctx.shadowBlur = 34;
+    ctx.fillStyle = grad;
+    ctx.fillText("STEP 3", 0, 0);
     ctx.shadowBlur = 0;
 
-    ctx.strokeStyle = subscribed ? "rgba(255,255,255,0.22)" : "rgba(255,180,195,0.5)";
-    ctx.lineWidth = 1.8;
-    rr(ctx, -btnW / 2, -btnH / 2, btnW, btnH, 33);
+    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = "rgba(255, 245, 200, 0.65)";
+    ctx.strokeText("STEP 3", 0, 0);
+    ctx.restore();
+
+    // Glowing cyan accent line
+    const lw = 380 * lineP;
+    if (lw > 2) {
+      ctx.save();
+      ctx.strokeStyle = COLORS.cyan;
+      ctx.shadowColor = COLORS.cyan;
+      ctx.shadowBlur = 16;
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-lw / 2, 86);
+      ctx.lineTo(lw / 2, 86);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Subtitle pill: "Code → Live Website"
+    if (subP > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = alpha * subP;
+      ctx.translate(0, 134 + (1 - subP) * 28);
+
+      const pw = 420;
+      const ph = 54;
+      ctx.fillStyle = "rgba(17, 22, 31, 0.9)";
+      ctx.strokeStyle = "rgba(0, 240, 255, 0.5)";
+      ctx.lineWidth = 2;
+      rr(ctx, -pw / 2, -ph / 2, pw, ph, 27);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.font = "700 28px system-ui, -apple-system, 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = COLORS.white;
+      ctx.fillText("Code → Live Website", 0, 1);
+      ctx.restore();
+    }
+
+    ctx.restore();
+    drawBurst(slamBurst, invLerp(0.14, 0.85, t));
+  }
+
+  // ==================== PHASE 2: CODE -> LIVE WEBSITE TRANSFORM ====================
+  function drawGithubCodeCard(x, y, scale, alpha) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.globalAlpha = alpha;
+
+    const cw = 240;
+    const ch = 196;
+
+    ctx.shadowColor = "rgba(0, 240, 255, 0.35)";
+    ctx.shadowBlur = 24;
+    ctx.fillStyle = COLORS.cardBg;
+    ctx.strokeStyle = COLORS.cyan;
+    ctx.lineWidth = 2.6;
+    rr(ctx, -cw / 2, -ch / 2, cw, ch, 18);
+    ctx.fill();
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // Header bar
+    ctx.fillStyle = "#161E2B";
+    rr(ctx, -cw / 2 + 2, -ch / 2 + 2, cw - 4, 38, 16);
+    ctx.fill();
+    ctx.fillRect(-cw / 2 + 2, -ch / 2 + 24, cw - 4, 16);
+
+    ["#FF5F56", "#FFBD2E", "#27C93F"].forEach((c, i) => {
+      ctx.fillStyle = c;
+      ctx.beginPath();
+      ctx.arc(-cw / 2 + 20 + i * 16, -ch / 2 + 21, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Code lines
+    const lines = [
+      { w: 72, c: COLORS.cyan, x: 0 },
+      { w: 128, c: COLORS.amber, x: 14 },
+      { w: 96, c: COLORS.emerald, x: 14 },
+      { w: 148, c: "#7FB6FF", x: 14 },
+      { w: 60, c: COLORS.cyan, x: 0 }
+    ];
+    lines.forEach((ln, i) => {
+      ctx.fillStyle = ln.c;
+      rr(ctx, -cw / 2 + 24 + ln.x, -ch / 2 + 56 + i * 18, ln.w, 8, 4);
+      ctx.fill();
+    });
+
+    // Label pill: "GitHub Code"
+    ctx.fillStyle = "rgba(0, 240, 255, 0.14)";
+    ctx.strokeStyle = "rgba(0, 240, 255, 0.55)";
+    ctx.lineWidth = 1.5;
+    rr(ctx, -84, ch / 2 - 42, 168, 28, 14);
+    ctx.fill();
     ctx.stroke();
 
-    ctx.font = "900 26px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    ctx.font = "800 15px ui-monospace, SFMono-Regular, Menlo, monospace";
     ctx.fillStyle = COLORS.white;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(subscribed ? "✓ SUBSCRIBED" : "SUBSCRIBE", 0, 1);
+    ctx.fillText("GitHub Code", 0, ch / 2 - 28);
+    ctx.restore();
+  }
+
+  function drawLiveWebsiteCard(x, y, scale, alpha, liveP) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.globalAlpha = alpha;
+
+    const cw = 300;
+    const ch = 224;
+    const accent = liveP > 0.2 ? COLORS.emerald : COLORS.cyan;
+
+    ctx.shadowColor = liveP > 0.2 ? "rgba(0, 230, 118, 0.52)" : "rgba(0, 240, 255, 0.25)";
+    ctx.shadowBlur = liveP > 0.2 ? 34 : 20;
+    ctx.fillStyle = COLORS.cardBg;
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 3;
+    rr(ctx, -cw / 2, -ch / 2, cw, ch, 20);
+    ctx.fill();
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // Browser top chrome bar
+    ctx.fillStyle = "#161E2B";
+    rr(ctx, -cw / 2 + 2, -ch / 2 + 2, cw - 4, 38, 18);
+    ctx.fill();
+    ctx.fillRect(-cw / 2 + 2, -ch / 2 + 24, cw - 4, 16);
+
+    ["#FF5F56", "#FFBD2E", "#27C93F"].forEach((c, i) => {
+      ctx.fillStyle = c;
+      ctx.beginPath();
+      ctx.arc(-cw / 2 + 20 + i * 16, -ch / 2 + 21, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // URL bar
+    ctx.fillStyle = "#0B0F17";
+    rr(ctx, -cw / 2 + 76, -ch / 2 + 10, 196, 22, 11);
+    ctx.fill();
+    ctx.font = "600 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.fillStyle = liveP > 0.2 ? COLORS.emerald : COLORS.muted;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(liveP > 0.2 ? "🔒 your-site.vercel.app" : "building...", -cw / 2 + 88, -ch / 2 + 21);
+
+    // Simulated live webpage UI blocks
+    const blockAlpha = lerp(0.28, 1.0, liveP);
+    ctx.save();
+    ctx.globalAlpha = alpha * blockAlpha;
+    // Hero banner block
+    const heroGrad = ctx.createLinearGradient(-122, -52, 122, 12);
+    heroGrad.addColorStop(0, "rgba(0, 240, 255, 0.25)");
+    heroGrad.addColorStop(1, "rgba(0, 230, 118, 0.22)");
+    ctx.fillStyle = heroGrad;
+    rr(ctx, -122, -54, 244, 62, 10);
+    ctx.fill();
+
+    // Small mock UI rows inside hero
+    ctx.fillStyle = COLORS.white;
+    rr(ctx, -104, -38, 110, 10, 5);
+    ctx.fill();
+    ctx.fillStyle = COLORS.cyan;
+    rr(ctx, -104, -20, 74, 8, 4);
+    ctx.fill();
+
+    // Mini cards row
+    for (let i = 0; i < 3; i++) {
+      ctx.fillStyle = "#182230";
+      rr(ctx, -122 + i * 84, 20, 76, 36, 8);
+      ctx.fill();
+    }
     ctx.restore();
 
-    // Ringing golden bell icon beside subscribed pill
-    if (subscribed) {
-      const bellT = t - 7.00;
-      const bellPop = easeOutBack(invLerp(7.00, 7.28, t), 1.8);
-      const decay = Math.exp(-bellT * 2.1);
-      const ringAngle = Math.sin(bellT * 28.0) * 0.48 * decay;
-      const bx = 122;
-      const by = 18;
+    // Bottom status badge: "LIVE WEBSITE ✓"
+    const badgeW = 208;
+    const badgeH = 34;
+    ctx.fillStyle = liveP > 0.2 ? COLORS.emerald : "rgba(0, 240, 255, 0.14)";
+    rr(ctx, -badgeW / 2, ch / 2 - 48, badgeW, badgeH, 17);
+    ctx.fill();
 
-      // Animated sound arcs around bell
-      if (bellT < 1.2) {
-        ctx.save();
-        ctx.strokeStyle = COLORS.amber;
-        ctx.lineWidth = 2.6;
-        ctx.lineCap = "round";
-        ctx.globalAlpha = (1 - bellT / 1.2) * 0.85;
-        ctx.beginPath();
-        ctx.arc(bx, by - 2, 32, -0.5, 0.5);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(bx, by - 2, 32, Math.PI - 0.5, Math.PI + 0.5);
-        ctx.stroke();
-        ctx.restore();
+    ctx.font = "900 17px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = liveP > 0.2 ? "#041A0E" : COLORS.cyan;
+    ctx.fillText(liveP > 0.2 ? "LIVE WEBSITE ✓" : "CONVERTING...", 0, ch / 2 - 30);
+
+    ctx.restore();
+  }
+
+  function drawPhase2(t) {
+    if (t < 2.15 || t > 5.05) return;
+
+    const enter = easeOutBack(invLerp(2.18, 2.66, t), 1.35);
+    const exit = invLerp(4.52, 4.98, t);
+    const fadeOut = 1 - easeInCubic(exit);
+
+    const codeX = lerp(280, 505, clamp(enter, 0, 1.1)) - easeInCubic(exit) * 60;
+    const webX = lerp(1120, 935, clamp(enter, 0, 1.1)) + easeInCubic(exit) * 60;
+    const cy = 355 + Math.sin(t * 2.8) * 3;
+
+    // Glowing cyan energy arrow shooting from GitHub Code -> Live Website
+    const shootP = easeInOutCubic(invLerp(2.74, 3.44, t));
+    const ax1 = codeX + 126;
+    const ax2 = webX - 156;
+
+    if (shootP > 0.01) {
+      const tipX = lerp(ax1, ax2, shootP);
+      ctx.save();
+      ctx.globalAlpha = fadeOut;
+
+      // Energy beam trail
+      const beamGrad = ctx.createLinearGradient(ax1, cy, tipX, cy);
+      beamGrad.addColorStop(0, "rgba(0, 240, 255, 0.15)");
+      beamGrad.addColorStop(0.65, COLORS.cyan);
+      beamGrad.addColorStop(1, COLORS.white);
+      ctx.strokeStyle = beamGrad;
+      ctx.shadowColor = COLORS.cyan;
+      ctx.shadowBlur = 18;
+      ctx.lineWidth = 7;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(ax1, cy);
+      ctx.lineTo(tipX, cy);
+      ctx.stroke();
+
+      // Arrow head
+      ctx.fillStyle = COLORS.cyan;
+      ctx.beginPath();
+      ctx.moveTo(tipX + 14, cy);
+      ctx.lineTo(tipX - 8, cy - 13);
+      ctx.lineTo(tipX - 8, cy + 13);
+      ctx.closePath();
+      ctx.fill();
+
+      // Traveling spark dots after arrival
+      if (shootP > 0.95) {
+        for (let i = 0; i < 3; i++) {
+          const pt = (t * 1.4 + i * 0.33) % 1;
+          const sx = lerp(ax1, ax2, pt);
+          ctx.fillStyle = COLORS.white;
+          ctx.beginPath();
+          ctx.arc(sx, cy, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
+      ctx.restore();
+    }
 
-      drawBellIcon(bx, by - 2, 0.82 * bellPop, ringAngle, COLORS.amber);
+    const liveP = invLerp(3.38, 3.85, t);
+    const webBounce =
+      t >= 3.38 && t <= 3.88
+        ? 1 + 0.09 * Math.sin(invLerp(3.38, 3.88, t) * Math.PI)
+        : 1.0;
+
+    drawGithubCodeCard(codeX, cy, clamp(enter, 0, 1.05), fadeOut);
+    drawLiveWebsiteCard(webX, cy, clamp(enter, 0, 1.05) * webBounce, fadeOut, liveP);
+
+    drawBurst(liveBurst, invLerp(3.40, 4.08, t));
+  }
+
+  // ==================== PHASE 3: VERCEL.COM REVEAL ====================
+  function drawPhase3(t) {
+    if (t < 4.78) return;
+
+    const enterP = invLerp(4.82, 5.34, t);
+    const scale = easeOutBack(enterP, 1.55);
+    const bob = Math.sin((t - 4.8) * 2.6) * 5;
+    const cx = 775;
+    const cy = 352 + bob;
+
+    // Expanding monochrome-cyan halo ring
+    const ringP = invLerp(4.82, 5.65, t);
+    if (ringP > 0 && ringP < 1) {
+      ctx.save();
+      ctx.strokeStyle = COLORS.white;
+      ctx.globalAlpha = (1 - ringP) * 0.65;
+      ctx.lineWidth = lerp(8, 1.5, ringP);
+      ctx.beginPath();
+      ctx.arc(cx, 352, lerp(60, 310, easeOutCubic(ringP)), 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+
+    const cw = 540;
+    const ch = 312;
+
+    // Sleek monochrome-and-cyan card
+    ctx.shadowColor = "rgba(0, 240, 255, 0.36)";
+    ctx.shadowBlur = 42;
+    const bgGrad = ctx.createLinearGradient(-cw / 2, -ch / 2, cw / 2, ch / 2);
+    bgGrad.addColorStop(0, "#141820");
+    bgGrad.addColorStop(0.55, "#0B0E14");
+    bgGrad.addColorStop(1, "#090B10");
+    ctx.fillStyle = bgGrad;
+    rr(ctx, -cw / 2, -ch / 2, cw, ch, 28);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    // High-contrast white + cyan border
+    const borderGrad = ctx.createLinearGradient(-cw / 2, -ch / 2, cw / 2, ch / 2);
+    borderGrad.addColorStop(0, COLORS.white);
+    borderGrad.addColorStop(0.55, COLORS.cyan);
+    borderGrad.addColorStop(1, COLORS.emerald);
+    ctx.strokeStyle = borderGrad;
+    ctx.lineWidth = 3.2;
+    rr(ctx, -cw / 2, -ch / 2, cw, ch, 28);
+    ctx.stroke();
+
+    // Diagonal light sheen sweep
+    const sheenP = invLerp(5.32, 6.28, t);
+    if (sheenP > 0 && sheenP < 1) {
+      ctx.save();
+      rr(ctx, -cw / 2 + 2, -ch / 2 + 2, cw - 4, ch - 4, 26);
+      ctx.clip();
+      const sx = lerp(-cw * 0.9, cw * 0.9, sheenP);
+      const sg = ctx.createLinearGradient(sx - 60, -ch / 2, sx + 60, ch / 2);
+      sg.addColorStop(0, "rgba(255,255,255,0)");
+      sg.addColorStop(0.5, "rgba(255,255,255,0.16)");
+      sg.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = sg;
+      ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
+      ctx.restore();
+    }
+
+    // Crisp monochrome badge ring behind Vercel triangle
+    ctx.save();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(0, -68, 56 + Math.sin(t * 4) * 2.5, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Clean vector white triangle logo (Vercel style)
+    ctx.shadowColor = "rgba(255, 255, 255, 0.6)";
+    ctx.shadowBlur = 22;
+    ctx.fillStyle = COLORS.white;
+    ctx.beginPath();
+    ctx.moveTo(0, -108);
+    ctx.lineTo(46, -34);
+    ctx.lineTo(-46, -34);
+    ctx.closePath();
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.restore();
+
+    // Bold white text "vercel.com"
+    ctx.font = "900 58px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.shadowColor = "rgba(255, 255, 255, 0.22)";
+    ctx.shadowBlur = 14;
+    ctx.fillStyle = COLORS.white;
+    ctx.fillText("vercel.com", 0, 26);
+    ctx.shadowBlur = 0;
+
+    // Emerald-green pill: "₹0 Free Live Hosting"
+    const pillIn = easeOutBack(invLerp(5.48, 5.92, t), 1.7);
+    if (pillIn > 0.01) {
+      ctx.save();
+      ctx.translate(0, 96);
+      ctx.scale(pillIn, pillIn);
+
+      const pw = 308;
+      const ph = 48;
+      ctx.shadowColor = "rgba(0, 230, 118, 0.52)";
+      ctx.shadowBlur = 22;
+      ctx.fillStyle = COLORS.emerald;
+      rr(ctx, -pw / 2, -ph / 2, pw, ph, 24);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      ctx.font = "800 22px system-ui, -apple-system, 'Segoe UI', sans-serif";
+      ctx.fillStyle = "#041A0E";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("₹0 Free Live Hosting", 0, 1);
+      ctx.restore();
     }
 
     ctx.restore();
-
-    drawBurst(subBurst, invLerp(7.00, 7.68, t));
+    drawBurst(vercelBurst, invLerp(4.88, 5.75, t));
   }
 
   // ==================== CHARACTER MASCOT (BOTTOM-LEFT) ====================
@@ -1303,8 +1244,8 @@
     const bob = Math.sin(t * 2.8) * 5.5;
     const blinkCycle = t % 3.4;
     const isBlinking = blinkCycle > 3.18 && blinkCycle < 3.34;
-    const pointBoost = t < 2.8 ? -0.10 : t < 5.2 ? 0.02 : -0.05;
-    const armBounce = Math.sin(t * 5.4) * 0.045;
+    const pointBoost = t < 2.2 ? -0.08 : t < 4.8 ? 0.03 : -0.10;
+    const armBounce = Math.sin(t * 5.3) * 0.045;
 
     mctx.save();
     mctx.translate(185, 232 + bob);
@@ -1394,7 +1335,7 @@
     mctx.ellipse(0, -34, 65, 72, 0, 0, Math.PI * 2);
     mctx.fill();
 
-    // Cheeks
+    // Blush cheeks
     mctx.fillStyle = "rgba(255, 118, 130, 0.24)";
     mctx.beginPath();
     mctx.ellipse(-34, -12, 12, 7, 0, 0, Math.PI * 2);
@@ -1428,7 +1369,7 @@
     mctx.strokeStyle = "#1A1F2B";
     mctx.lineWidth = 4.5;
     mctx.lineCap = "round";
-    const browLift = mouthOpen * 3.5 + (t < 2.6 ? 2.5 : 0);
+    const browLift = mouthOpen * 3.5;
     mctx.beginPath();
     mctx.moveTo(-34, -46 - browLift);
     mctx.quadraticCurveTo(-22, -52 - browLift, -12, -46 - browLift);
@@ -1572,9 +1513,8 @@
     ctx.fillRect(0, H - 5, W, 5);
     const grad = ctx.createLinearGradient(0, 0, W, 0);
     grad.addColorStop(0, COLORS.amber);
-    grad.addColorStop(0.38, COLORS.emerald);
-    grad.addColorStop(0.72, COLORS.cyan);
-    grad.addColorStop(1, COLORS.ytred);
+    grad.addColorStop(0.5, COLORS.cyan);
+    grad.addColorStop(1, COLORS.emerald);
     ctx.fillStyle = grad;
     ctx.fillRect(0, H - 5, W * pct, 5);
     ctx.restore();
@@ -1593,7 +1533,7 @@
     ctx.save();
     ctx.translate(shakeX, shakeY);
     drawBackground(t);
-    drawTopBadge(t);
+    drawTopStepBadge(t);
     drawPhase1(t);
     drawPhase2(t);
     drawPhase3(t);
@@ -1691,7 +1631,7 @@
     activeMimeType = detectSupportedMp4Mime();
     if (!activeMimeType) {
       showNotice(
-        "Direct MP4 download is not supported by this browser's MediaRecorder. Use an updated Chrome, Edge, or Safari browser to export step2-complete-cta.mp4 without falling back to .webm.",
+        "Direct MP4 download is not supported by this browser's MediaRecorder. Use an updated Chrome, Edge, or Safari browser to export step3-vercel-intro.mp4 without falling back to .webm.",
         "err"
       );
       return;
@@ -1757,7 +1697,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "step2-complete-cta.mp4";
+      a.download = "step3-vercel-intro.mp4";
       document.body.appendChild(a);
       a.click();
       setTimeout(() => {
@@ -1771,7 +1711,7 @@
       downloadBtn.textContent = "⬇ DOWNLOAD MP4";
       playBtn.disabled = false;
       showNotice(
-        `Saved step2-complete-cta.mp4 (${(blob.size / (1024 * 1024)).toFixed(2)} MB • ${activeMimeType})`,
+        `Saved step3-vercel-intro.mp4 (${(blob.size / (1024 * 1024)).toFixed(2)} MB • ${activeMimeType})`,
         "ok"
       );
     };
@@ -1782,7 +1722,7 @@
         if (recorder && recorder.state !== "inactive") {
           recorder.stop();
         }
-      }, 260);
+      }, 240);
     });
   }
 
@@ -1832,9 +1772,9 @@
     }
   });
 
-  // Initial crisp preview frame (celebration moment)
+  // Initial crisp preview frame
   currentTime = 0.0;
-  renderFrame(1.1);
+  renderFrame(0.95);
   updateUI();
 })();
 </script>
